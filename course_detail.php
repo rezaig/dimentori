@@ -1,0 +1,258 @@
+<?php
+$courses = require __DIR__ . '/data/courses.php';
+$courseId = $_GET['course'] ?? 'javascript-fundamentals';
+$course = is_string($courseId) ? ($courses[$courseId] ?? null) : null;
+
+function escapeCourse(string $value): string
+{
+  return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+}
+
+if ($course === null) {
+  http_response_code(404);
+}
+$pageTitle = $course[0] ?? 'Course not found';
+$lessons = [];
+if ($courseId === 'javascript-fundamentals') {
+  require __DIR__ . '/data/javascript_fundamentals.php';
+}
+
+$reviews = $courseId === 'javascript-fundamentals' ? [
+  ['Maya Putri', 'MP', 5, 'The examples made it easy to see when to use let and const. I liked trying each exercise in the browser console.'],
+  ['Dimas Ardi', 'DA', 4, 'The quizzes helped me check my understanding. I would have liked another practice exercise on conditional logic.'],
+] : [];
+$rating = $reviews ? array_sum(array_column($reviews, 2)) / count($reviews) : null;
+
+$objectives = [
+  'javascript-fundamentals' => ['Declare variables with let and const.', 'Identify primitive and reference types.', 'Inspect values with typeof.', 'Write branching logic with if and else.'],
+  'getting-started-with-go' => ['Set up Go and run a program from the terminal.', 'Use packages, imports, variables, and basic types.'],
+  'working-with-javascript-arrays' => ['Transform arrays with map and select items with filter.', 'Aggregate data with reduce.'],
+  'functions-in-go' => ['Define functions with typed parameters.', 'Return multiple values from a function.'],
+  'javascript-and-the-dom' => ['Select elements and update their text and attributes.', 'Respond to user actions with browser event listeners.'],
+  'error-handling-in-go' => ['Handle returned errors and wrap them with context.', 'Check wrapped errors with errors.Is and errors.As.'],
+];
+$requirements = [
+  'javascript-fundamentals' => 'A web browser with developer tools. No programming experience required.',
+  'getting-started-with-go' => 'A computer where you can install Go and use a terminal.',
+  'working-with-javascript-arrays' => 'Familiarity with JavaScript variables, functions, and basic arrays.',
+  'functions-in-go' => 'Go installed and familiarity with variables and basic types.',
+  'javascript-and-the-dom' => 'Basic JavaScript and HTML, plus a browser with developer tools.',
+  'error-handling-in-go' => 'Familiarity with Go functions and multiple return values.',
+];
+$materialIcons = [
+  'video' => 'fa-circle-play',
+  'text' => 'fa-file-lines',
+  'quiz' => 'fa-circle-question',
+];
+$counts = ['video' => 0, 'text' => 0, 'quiz' => 0];
+$included = $lessons
+  ? ['video' => 12, 'exercise' => 8, 'quiz' => 5, 'text' => 4]
+  : ['video' => 0, 'exercise' => 0, 'quiz' => 0, 'text' => 0];
+$preview = null;
+foreach ($lessons as $lesson) {
+  foreach ($lesson['materials'] as $item) {
+    $counts[$item['type']]++;
+    if ($item['type'] === 'video') {
+      $preview ??= $item;
+    }
+  }
+}
+
+include 'partials/header.php';
+include 'partials/nav.php';
+?>
+
+<main class="container-fluid overflow-visible">
+  <div class="container-inner">
+    <a class="learn-back" href="home.php#courses-heading">← Back to courses</a>
+    <?php if ($course === null): ?>
+      <h1 class="display-5 mt-3">Course not found</h1>
+      <p>Choose a course from the catalog.</p>
+    <?php else: ?>
+      <?php [, $thumbnail, , $level, $description] = $course; ?>
+      <div class="course-detail-grid mt-3">
+        <header class="course-detail-heading">
+          <h1 class="display-5 mb-3"><?= escapeCourse($pageTitle) ?></h1>
+          <p class="lead mb-3"><?= escapeCourse($description) ?></p>
+          <div class="d-flex flex-wrap align-items-center column-gap-3 row-gap-1">
+            <a class="learn-back" href="#course-reviews">
+              <span aria-hidden="true"><?= $rating === null ? '☆' : '★' ?></span>
+              <?= $rating === null ? 'No ratings yet' : number_format($rating, 1) . ' / 5 (' . count($reviews) . ' reviews)' ?>
+            </a>
+            <span class="text-yellow"><i class="fa-solid fa-signal me-1" aria-hidden="true"></i> <?= escapeCourse($level) ?></span>
+          </div>
+        </header>
+
+        <aside class="card course-preview-card" aria-label="Course preview">
+          <div class="ratio ratio-16x9">
+            <img class="object-fit-cover" src="assets/img/<?= escapeCourse($thumbnail) ?>" alt="">
+            <?php if ($preview !== null): ?>
+              <button class="course-preview-button" type="button" id="course-preview-open" aria-haspopup="dialog">
+                <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+                <span>Preview this course</span>
+              </button>
+            <?php endif; ?>
+          </div>
+          <div class="course-detail-panel">
+            <?php if ($lessons): ?>
+              <a class="btn btn-brown btn-lg w-100 mb-4" href="learn.php">Start learning</a>
+            <?php else: ?>
+              <p class="mb-4">Course preview and lessons are coming soon.</p>
+            <?php endif; ?>
+            <h2 class="h5">This course includes</h2>
+            <ul class="course-icon-list mb-0">
+              <li><i class="fa-solid fa-circle-play" aria-hidden="true"></i> <?= $included['video'] ?> videos</li>
+              <li><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> <?= $included['exercise'] ?> practice exercises</li>
+              <li><i class="fa-solid fa-circle-question" aria-hidden="true"></i> <?= $included['quiz'] ?> quizzes</li>
+              <li><i class="fa-solid fa-file-lines" aria-hidden="true"></i> <?= $included['text'] ?> articles</li>
+              <li><i class="fa-solid fa-certificate" aria-hidden="true"></i> Certificate of completion · Coming soon</li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="course-detail-content">
+          <section class="course-detail-panel course-objectives">
+            <h2 class="h4">What you'll learn</h2>
+            <ul class="course-icon-list mb-0">
+              <?php foreach ($objectives[$courseId] as $objective): ?>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i> <?= escapeCourse($objective) ?></li>
+              <?php endforeach; ?>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="h4">Course content</h2>
+            <?php if ($lessons): ?>
+              <p><?= count($lessons) ?> sections · <?= array_sum($counts) ?> lectures · 21h 45m total length</p>
+              <div class="course-curriculum">
+                <?php foreach ($lessons as $lessonId => $lesson): ?>
+                  <details<?= $lessonId === array_key_first($lessons) ? ' open' : '' ?>>
+                    <summary>
+                      <span><?= escapeCourse($lesson['title']) ?></span>
+                    </summary>
+                    <ul class="course-icon-list mb-0">
+                      <?php foreach ($lesson['materials'] as $item): ?>
+                        <li>
+                          <i class="fa-solid <?= $materialIcons[$item['type']] ?>" aria-hidden="true"></i>
+                          <span><?= escapeCourse($item['title']) ?></span>
+                          <i class="fa-solid fa-lock ms-auto" aria-hidden="true"></i>
+                          <span class="visually-hidden">Locked</span>
+                        </li>
+                      <?php endforeach; ?>
+                    </ul>
+                  </details>
+                <?php endforeach; ?>
+              </div>
+            <?php else: ?>
+              <p class="mb-0">The curriculum is coming soon.</p>
+            <?php endif; ?>
+          </section>
+
+          <section>
+            <h2 class="h4">Requirements</h2>
+            <ul class="mb-0"><li><?= escapeCourse($requirements[$courseId]) ?></li></ul>
+          </section>
+
+          <section>
+            <h2 class="h4">Description</h2>
+            <?php if ($courseId === 'javascript-fundamentals'): ?>
+              <p>Start by choosing between let and const, then explore how JavaScript represents values. In the final section, use conditions to control which part of a program runs.</p>
+              <p class="mb-0">Each section pairs a video with a short coding exercise and a quiz so you can apply what you learned.</p>
+            <?php else: ?>
+              <p class="mb-0"><?= escapeCourse($description) ?></p>
+            <?php endif; ?>
+          </section>
+
+          <section aria-labelledby="course-instructor">
+            <h2 class="h4" id="course-instructor">Instructor</h2>
+            <div class="course-detail-panel">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <img class="course-instructor-avatar rounded-circle object-fit-cover" src="assets/img/user.jpg" width="64" height="64" alt="">
+                <div>
+                  <h3 class="h5 mb-1">Raka Pratama</h3>
+                  <p class="mb-0">Software Engineer &amp; Programming Instructor</p>
+                </div>
+              </div>
+              <p>Raka builds web applications with JavaScript and Go. In his courses, learners write small programs, debug common mistakes, and practice one concept at a time.</p>
+              <ul class="list-unstyled d-flex flex-wrap mb-0" aria-label="Instructor social media">
+                <li>
+                  <a class="btn btn-link-brown fs-5 px-2" href="https://www.linkedin.com/" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li>
+                  <a class="btn btn-link-brown fs-5 px-2" href="https://github.com/" aria-label="GitHub">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li>
+                  <a class="btn btn-link-brown fs-5 px-2" href="https://www.youtube.com/" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="course-reviews" aria-labelledby="course-reviews-heading">
+            <h2 class="h4" id="course-reviews-heading">Ratings &amp; reviews</h2>
+            <?php if ($rating !== null): ?>
+              <?php $ratingStars = (int) round($rating * 2); ?>
+              <p class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="course-stars" aria-hidden="true"><?= str_repeat('★', intdiv($ratingStars, 2)) ?><?php if ($ratingStars % 2): ?><i class="fa-solid fa-star-half-stroke"></i><?php endif; ?><?= str_repeat('☆', intdiv(10 - $ratingStars, 2)) ?></span>
+                <strong><?= number_format($rating, 1) ?> / 5</strong>
+                <span>· <?= count($reviews) ?> reviews</span>
+              </p>
+              <div class="row row-cols-1 row-cols-md-2 g-3">
+                <?php foreach ($reviews as [$reviewer, $initials, $score, $comment]): ?>
+                  <div class="col">
+                    <article class="course-detail-panel h-100">
+                      <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="course-review-avatar" aria-hidden="true"><?= escapeCourse($initials) ?></span>
+                        <h3 class="h6 mb-0"><?= escapeCourse($reviewer) ?></h3>
+                      </div>
+                      <p class="mb-2">
+                        <span class="course-stars" aria-hidden="true"><?= str_repeat('★', $score) . str_repeat('☆', 5 - $score) ?></span>
+                        <span class="visually-hidden"><?= $score ?> out of 5 stars</span>
+                      </p>
+                      <p class="mb-0"><?= escapeCourse($comment) ?></p>
+                    </article>
+                  </div>
+                <?php endforeach; ?>
+              </div>
+            <?php else: ?>
+              <p class="course-detail-panel mb-0"><span class="course-stars" aria-hidden="true">☆☆☆☆☆</span> No reviews yet</p>
+            <?php endif; ?>
+          </section>
+        </div>
+      </div>
+
+      <?php if ($preview !== null): ?>
+        <?php $previewUrl = 'https://www.youtube-nocookie.com/embed/' . $videoId . '?' . http_build_query([
+          'start' => $preview['start'],
+          'end' => $preview['end'],
+        ]); ?>
+        <dialog class="course-preview-dialog" id="course-preview" aria-labelledby="course-preview-title">
+          <div class="d-flex justify-content-between align-items-center gap-3 p-3">
+            <h2 class="h5 mb-0" id="course-preview-title"><?= escapeCourse($preview['title']) ?></h2>
+            <form method="dialog"><button type="submit" class="btn-close btn-close-white" aria-label="Close preview" autofocus></button></form>
+          </div>
+          <div class="ratio ratio-16x9 bg-dark">
+            <iframe data-src="<?= escapeCourse($previewUrl) ?>" title="<?= escapeCourse($preview['title']) ?>" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </dialog>
+        <script>
+          const coursePreview = document.getElementById('course-preview');
+          const previewFrame = coursePreview.querySelector('iframe');
+          document.getElementById('course-preview-open').addEventListener('click', () => {
+            previewFrame.src = previewFrame.dataset.src;
+            coursePreview.showModal();
+          });
+          coursePreview.addEventListener('close', () => previewFrame.removeAttribute('src'));
+        </script>
+      <?php endif; ?>
+    <?php endif; ?>
+  </div>
+</main>
+
+<?php include 'partials/footer.php'; ?>
