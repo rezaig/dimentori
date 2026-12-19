@@ -235,11 +235,11 @@ a[href] {
     padding: 1.5rem;
 }
 
-.home-courses .course-card .card-title {
+.course-card .card-title {
     font-size: 1.5rem;
 }
 
-.home-courses .course-card-description {
+.course-card .course-card-description {
     font-size: 1.125rem;
 }
 
@@ -570,6 +570,11 @@ a[href] {
     color: #F8F6F7 !important;
     background-color: var(--color-primary) !important;
 }
+
+.course-pagination .page-link[aria-current="page"] {
+    color: var(--color-secondary) !important;
+}
+
 .disabled > .page-link {
     color: #b2b2b2 !important;
 }
@@ -823,5 +828,59 @@ a[href] {
         grid-area: 1 / 2 / span 2;
         position: sticky;
         top: 1.5rem;
+    }
+}
+
+.course-layout .btn-brown {
+    border: 2px solid var(--color-primary);
+}
+
+.course-filter-panel > summary {
+    cursor: pointer;
+}
+
+.course-filter-panel[open] > summary .fa-angle-down {
+    transform: rotate(180deg);
+}
+
+.course-filters,
+.course-sort {
+    --course-filter-color: #F8F6F7;
+}
+
+.course-sort .form-select {
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23F8F6F7' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+    border-color: var(--course-filter-color);
+}
+
+.course-filters .btn-outline-light {
+    --bs-btn-color: var(--course-filter-color);
+    --bs-btn-border-color: var(--course-filter-color);
+    --bs-btn-hover-color: #29172e;
+    --bs-btn-hover-bg: var(--course-filter-color);
+    --bs-btn-hover-border-color: var(--course-filter-color);
+    --bs-btn-focus-shadow-rgb: 248, 246, 247;
+    --bs-btn-active-color: #29172e;
+    --bs-btn-active-bg: var(--course-filter-color);
+    --bs-btn-active-border-color: var(--course-filter-color);
+}
+
+.course-filters .course-filter-reset {
+    --course-filter-color: var(--color-secondary);
+    --bs-btn-hover-color: var(--bs-btn-color);
+    --bs-btn-hover-bg: var(--bs-btn-bg);
+    --bs-btn-hover-border-color: var(--bs-btn-border-color);
+    --bs-btn-focus-shadow-rgb: 252, 234, 63;
+}
+
+@media (min-width: 1200px) {
+    .course-list .course-card {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .course-list .course-card .ratio {
+        flex: 0 0 50%;
+        max-width: 26rem;
     }
 }
