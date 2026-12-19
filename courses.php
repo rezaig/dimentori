@@ -60,7 +60,7 @@ include __DIR__ . '/partials/nav.php';
       <h1 class="display-5 mb-0">All courses</h1>
       <div class="d-flex flex-wrap align-items-center gap-3">
         <p class="mb-0"><?= $total ?> <?= $total === 1 ? 'course' : 'courses' ?></p>
-        <div class="btn-group course-layout" role="group" aria-label="Course layout">
+        <div class="btn-group course-layout d-none d-xl-inline-flex" role="group" aria-label="Course layout">
           <?php foreach (['grid' => ['Grid', 'fa-table-cells-large'], 'list' => ['List', 'fa-list']] as $view => [$label, $icon]): ?>
             <a class="btn <?= $layout === $view ? 'btn-brown active' : 'btn-outline-brown' ?>" href="<?= $url($view, $page) ?>" aria-label="<?= $label ?>" title="<?= $label ?>"<?= $layout === $view ? ' aria-current="true"' : '' ?>>
               <i class="fa-solid <?= $icon ?>" aria-hidden="true"></i>
@@ -90,40 +90,51 @@ include __DIR__ . '/partials/nav.php';
           <noscript><button class="btn btn-brown mt-2" type="submit">Sort courses</button></noscript>
         </form>
 
-        <form method="get" action="courses.php" class="course-filters" aria-labelledby="course-filters">
-          <h2 id="course-filters" class="h5 mb-3 d-flex align-items-center gap-2 text-yellow">
+        <details class="course-filter-panel" open>
+          <summary id="course-filters" class="h5 mb-3 d-flex align-items-center gap-2 text-yellow">
             <i class="fa-solid fa-filter" aria-hidden="true"></i>
             Filters
-          </h2>
-          <input type="hidden" name="layout" value="<?= $layout ?>">
-          <input type="hidden" name="sort" value="<?= $sort ?>">
-          <?php foreach ($fields as $name => [$label, $options]): ?>
-            <details class="border-top border-light border-opacity-25 py-3" open>
-              <summary class="fs-5 fw-normal"><span class="ms-1"><?= $label ?></span></summary>
-              <fieldset class="mt-2">
-                <legend class="visually-hidden"><?= $label ?></legend>
-                <?php foreach ($options as $value => $option): ?>
-                  <?php $optionId = 'filter-' . $name . '-' . strtolower($value); ?>
-                  <div class="form-check">
-                    <input class="form-check-input" type="checkbox" id="<?= $escape($optionId) ?>" name="<?= $name ?>[]" value="<?= $escape($value) ?>"<?= in_array($value, $selection[$name], true) ? ' checked' : '' ?>>
-                    <label class="form-check-label" for="<?= $escape($optionId) ?>"><?= $escape($option) ?></label>
-                  </div>
-                <?php endforeach; ?>
-              </fieldset>
-            </details>
-          <?php endforeach; ?>
-          <div class="d-flex flex-wrap align-items-center gap-3">
-            <button class="btn btn-brown" type="submit">Apply filters</button>
-            <a class="btn btn-outline-light course-filter-reset" href="courses.php?layout=<?= $layout ?>&amp;sort=<?= $sort ?>">Reset</a>
-          </div>
-        </form>
+            <i class="fa-solid fa-angle-down ms-auto" aria-hidden="true"></i>
+          </summary>
+          <form method="get" action="courses.php" class="course-filters" aria-labelledby="course-filters">
+            <input type="hidden" name="layout" value="<?= $layout ?>">
+            <input type="hidden" name="sort" value="<?= $sort ?>">
+            <?php foreach ($fields as $name => [$label, $options]): ?>
+              <details class="border-top border-light border-opacity-25 py-3" open>
+                <summary class="fs-5 fw-normal"><span class="ms-1"><?= $label ?></span></summary>
+                <fieldset class="mt-2">
+                  <legend class="visually-hidden"><?= $label ?></legend>
+                  <?php foreach ($options as $value => $option): ?>
+                    <?php $optionId = 'filter-' . $name . '-' . strtolower($value); ?>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="<?= $escape($optionId) ?>" name="<?= $name ?>[]" value="<?= $escape($value) ?>"<?= in_array($value, $selection[$name], true) ? ' checked' : '' ?>>
+                      <label class="form-check-label" for="<?= $escape($optionId) ?>"><?= $escape($option) ?></label>
+                    </div>
+                  <?php endforeach; ?>
+                </fieldset>
+              </details>
+            <?php endforeach; ?>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <button class="btn btn-brown" type="submit">Apply filters</button>
+              <a class="btn btn-outline-light course-filter-reset" href="courses.php?layout=<?= $layout ?>&amp;sort=<?= $sort ?>">Reset</a>
+            </div>
+          </form>
+        </details>
+        <script>
+          const filterPanel = document.querySelector(".course-filter-panel");
+          const desktopLayout = window.matchMedia("(min-width: 1200px)");
+          filterPanel.open = desktopLayout.matches;
+          desktopLayout.addEventListener("change", ({ matches }) => {
+            filterPanel.open = matches;
+          });
+        </script>
       </aside>
 
       <section class="col-md-8 col-lg-9" aria-label="Course results">
         <?php if ($total === 0): ?>
           <p class="border rounded-3 p-4">No courses match these filters.</p>
         <?php else: ?>
-          <div class="row g-3 row-cols-1 <?= $layout === 'grid' ? 'row-cols-sm-2' : 'course-list' ?>">
+          <div class="row g-3 row-cols-1 row-cols-sm-2<?= $layout === 'list' ? ' row-cols-xl-1 course-list' : '' ?>">
             <?php foreach ($visibleCourses as $courseId => $course): ?>
               <div class="col">
                 <?php include __DIR__ . '/partials/course_card.php'; ?>

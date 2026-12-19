@@ -835,6 +835,14 @@ a[href] {
     border: 2px solid var(--color-primary);
 }
 
+.course-filter-panel > summary {
+    cursor: pointer;
+}
+
+.course-filter-panel[open] > summary .fa-angle-down {
+    transform: rotate(180deg);
+}
+
 .course-filters,
 .course-sort {
     --course-filter-color: #F8F6F7;
@@ -865,18 +873,14 @@ a[href] {
     --bs-btn-focus-shadow-rgb: 252, 234, 63;
 }
 
-.course-list .course-card {
-    flex-direction: row;
-    align-items: flex-start;
-}
+@media (min-width: 1200px) {
+    .course-list .course-card {
+        flex-direction: row;
+        align-items: flex-start;
+    }
 
-.course-list .course-card .ratio {
-    flex: 0 0 42%;
-    max-width: 26rem;
-}
-
-@media (min-width: 768px) {
     .course-list .course-card .ratio {
-        flex-basis: 50%;
+        flex: 0 0 50%;
+        max-width: 26rem;
     }
 }
