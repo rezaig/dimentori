@@ -18,22 +18,12 @@ require __DIR__ . '/partials/nav.php';
       <?php if ($receipt === null): ?>
         <h1 class="display-5 mt-3">Receipt not found</h1>
       <?php else: ?>
-        <section class="my-courses-panel purchase-receipt mt-3" aria-labelledby="receipt-heading">
-          <h1 class="display-5 mb-2" id="receipt-heading">Sample course receipt</h1>
-          <dl class="mb-4">
-            <dt>Receipt number</dt>
-            <dd><?= accountEscape($receiptId) ?></dd>
-            <dt>Course</dt>
-            <dd><?= accountEscape($receipt['course_title']) ?></dd>
-            <dt>Date</dt>
-            <dd><?= accountEscape($receipt['purchased_on']) ?></dd>
-            <dt>Total price</dt>
-            <dd><?= accountEscape($receipt['total_price']) ?></dd>
-            <dt>Payment method</dt>
-            <dd><?= accountEscape($receipt['payment_method']) ?></dd>
-          </dl>
-          <button class="btn btn-brown d-print-none" type="button" onclick="window.print()">Print receipt</button>
-        </section>
+        <?php
+        $documentTitle = 'Receipt';
+        $documentNumber = $receiptId;
+        $purchase = $receipt;
+        require __DIR__ . '/partials/purchase_document.php';
+        ?>
       <?php endif; ?>
     <?php else: ?>
       <h1 class="display-5 mb-2" id="purchase-history-heading">Purchase History</h1>
@@ -42,11 +32,11 @@ require __DIR__ . '/partials/nav.php';
         <table class="table purchase-history-table align-middle mb-0">
           <thead>
             <tr>
-              <th scope="col">Course</th>
+              <th scope="col"><span class="visually-hidden">Course</span></th>
               <th scope="col">Date</th>
               <th scope="col">Total price</th>
               <th scope="col">Payment method</th>
-              <th scope="col">Receipt/Invoice</th>
+              <th scope="col"><span class="visually-hidden">Receipt and invoice</span></th>
             </tr>
           </thead>
           <tbody>
@@ -59,7 +49,10 @@ require __DIR__ . '/partials/nav.php';
                 <td class="text-nowrap"><?= accountEscape($purchase['total_price']) ?></td>
                 <td><?= accountEscape($purchase['payment_method']) ?></td>
                 <td>
-                  <a class="learn-back text-nowrap" href="purchase_history.php?receipt=<?= rawurlencode((string) $id) ?>" aria-label="View receipt for <?= accountEscape($purchase['course_title']) ?>">View receipt</a>
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <a class="btn btn-sm purchase-history-action" href="purchase_history.php?receipt=<?= rawurlencode((string) $id) ?>" aria-label="Receipt for <?= accountEscape($purchase['course_title']) ?>">Receipt</a>
+                    <a class="btn btn-sm purchase-history-action" href="invoice.php?purchase=<?= rawurlencode((string) $id) ?>" aria-label="Invoice for <?= accountEscape($purchase['course_title']) ?>">Invoice</a>
+                  </div>
                 </td>
               </tr>
             <?php endforeach; ?>

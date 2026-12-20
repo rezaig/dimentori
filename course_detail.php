@@ -12,20 +12,30 @@ if ($course === null) {
   http_response_code(404);
 }
 $pageTitle = $course[0] ?? 'Course not found';
+$isGoCourse = $courseId === 'getting-started-with-go';
 $lessons = [];
 if ($courseId === 'javascript-fundamentals') {
   require __DIR__ . '/data/javascript_fundamentals.php';
+} elseif ($isGoCourse) {
+  require __DIR__ . '/data/getting_started_with_go.php';
 }
 
-$reviews = $courseId === 'javascript-fundamentals' ? [
-  ['Maya Putri', 'MP', 5, 'The examples made it easy to see when to use let and const. I liked trying each exercise in the browser console.'],
-  ['Dimas Ardi', 'DA', 4, 'The quizzes helped me check my understanding. I would have liked another practice exercise on conditional logic.'],
-] : [];
+$reviews = match ($courseId) {
+  'javascript-fundamentals' => [
+    ['Maya Putri', 'MP', 5, 'The examples made it easy to see when to use let and const. I liked trying each exercise in the browser console.'],
+    ['Dimas Ardi', 'DA', 4, 'The quizzes helped me check my understanding. I would have liked another practice exercise on conditional logic.'],
+  ],
+  'getting-started-with-go' => [
+    ['Nadia Putri', 'NP', 5, 'Running the first program from the terminal helped me understand how packages and imports fit together.'],
+    ['Arif Wibowo', 'AW', 4, 'The slice and map exercises made the differences clear. I would have liked one more example using range.'],
+  ],
+  default => [],
+};
 $rating = $reviews ? array_sum(array_column($reviews, 2)) / count($reviews) : null;
 
 $objectives = [
   'javascript-fundamentals' => ['Declare variables with let and const.', 'Identify primitive and reference types.', 'Inspect values with typeof.', 'Write branching logic with if and else.'],
-  'getting-started-with-go' => ['Set up Go and run a program from the terminal.', 'Use packages, imports, variables, and basic types.'],
+  'getting-started-with-go' => ['Set up Go and run a program from the terminal.', 'Use packages, imports, variables, and basic types.', 'Store and look up values with slices and maps.', 'Write conditions, loops, and functions.'],
   'working-with-javascript-arrays' => ['Transform arrays with map and select items with filter.', 'Aggregate data with reduce.'],
   'functions-in-go' => ['Define functions with typed parameters.', 'Return multiple values from a function.'],
   'javascript-and-the-dom' => ['Select elements and update their text and attributes.', 'Respond to user actions with browser event listeners.'],
@@ -49,14 +59,22 @@ $included = $lessons
   ? ['video' => 12, 'exercise' => 8, 'quiz' => 5, 'text' => 4]
   : ['video' => 0, 'exercise' => 0, 'quiz' => 0, 'text' => 0];
 $preview = null;
+$videoSeconds = 0;
 foreach ($lessons as $lesson) {
   foreach ($lesson['materials'] as $item) {
     $counts[$item['type']]++;
     if ($item['type'] === 'video') {
       $preview ??= $item;
+      $videoSeconds += $item['end'] - $item['start'];
     }
   }
 }
+if ($isGoCourse) {
+  $included = ['video' => $counts['video'], 'exercise' => $counts['text'], 'quiz' => $counts['quiz'], 'text' => 0];
+}
+$courseLength = $isGoCourse
+  ? sprintf('%dh %02dm', intdiv($videoSeconds, 3600), intdiv($videoSeconds % 3600, 60))
+  : '21h 45m';
 
 include 'partials/header.php';
 include 'partials/nav.php';
@@ -94,7 +112,10 @@ include 'partials/nav.php';
             <?php endif; ?>
           </div>
           <div class="course-detail-panel">
-            <?php if ($lessons): ?>
+            <?php if (isset($course['checkout_price'])): ?>
+              <p class="h3 mb-3"><?= escapeCourse($course['checkout_price']) ?></p>
+              <a class="btn btn-brown btn-lg w-100 mb-4" href="checkout.php?course=<?= rawurlencode($courseId) ?>">Buy now</a>
+            <?php elseif ($lessons): ?>
               <a class="btn btn-brown btn-lg w-100 mb-4" href="learn.php">Start learning</a>
             <?php else: ?>
               <p class="mb-4">Course preview and lessons are coming soon.</p>
@@ -104,7 +125,9 @@ include 'partials/nav.php';
               <li><i class="fa-solid fa-circle-play" aria-hidden="true"></i> <?= $included['video'] ?> videos</li>
               <li><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> <?= $included['exercise'] ?> practice exercises</li>
               <li><i class="fa-solid fa-circle-question" aria-hidden="true"></i> <?= $included['quiz'] ?> quizzes</li>
-              <li><i class="fa-solid fa-file-lines" aria-hidden="true"></i> <?= $included['text'] ?> articles</li>
+              <?php if (!$isGoCourse): ?>
+                <li><i class="fa-solid fa-file-lines" aria-hidden="true"></i> <?= $included['text'] ?> articles</li>
+              <?php endif; ?>
               <li><i class="fa-solid fa-certificate" aria-hidden="true"></i> Certificate of completion<?= $lessons ? '' : ' · Coming soon' ?></li>
             </ul>
           </div>
@@ -123,7 +146,7 @@ include 'partials/nav.php';
           <section>
             <h2 class="h4">Course content</h2>
             <?php if ($lessons): ?>
-              <p><?= count($lessons) ?> sections · <?= array_sum($counts) ?> lectures · 21h 45m total length</p>
+              <p><?= count($lessons) ?> sections · <?= array_sum($counts) ?> lectures · <?= $courseLength ?> total length</p>
               <div class="course-curriculum">
                 <?php foreach ($lessons as $lessonId => $lesson): ?>
                   <details<?= $lessonId === array_key_first($lessons) ? ' open' : '' ?>>
@@ -158,6 +181,9 @@ include 'partials/nav.php';
             <?php if ($courseId === 'javascript-fundamentals'): ?>
               <p>Start by choosing between let and const, then explore how JavaScript represents values. In the final section, use conditions to control which part of a program runs.</p>
               <p class="mb-0">Each section pairs a video with a short coding exercise and a quiz so you can apply what you learned.</p>
+            <?php elseif ($isGoCourse): ?>
+              <p>Run your first Go program from the terminal, then use variables, slices, and maps to store data. Practice controlling how your program runs with conditions and loops, and move repeated logic into functions.</p>
+              <p class="mb-0">Each section pairs a video with a short coding exercise and a quiz.</p>
             <?php else: ?>
               <p class="mb-0"><?= escapeCourse($description) ?></p>
             <?php endif; ?>
