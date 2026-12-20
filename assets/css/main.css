@@ -579,11 +579,11 @@ a[href] {
     color: #b2b2b2 !important;
 }
 
-.container-inner-header .site-account-links a {
+.container-inner-header .site-account-links > a {
     color: var(--color-secondary) !important;
 }
 
-.container-inner-header .site-account-links .btn-link-brown {
+.container-inner-header .site-account-links > .btn-link-brown {
     border: 2px solid var(--color-secondary) !important;
 }
 
