@@ -12,7 +12,6 @@
         <div class="col-6 col-lg-3 ms-lg-auto">
           <h4>Dimentori</h4>
           <a href="">Courses</a> <br>
-          <a href="">Subscribe</a> <br>
           <a href="">Blog</a> <br>
           <a href="">Privacy Policy</a>
         </div>
