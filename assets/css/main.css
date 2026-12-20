@@ -923,16 +923,31 @@ a[href] {
     border-bottom: 0;
 }
 
+.purchase-history-action {
+    --bs-btn-border-width: 2px;
+    --bs-btn-border-color: var(--color-secondary);
+    --bs-btn-color: var(--color-secondary);
+    --bs-btn-hover-border-color: var(--color-secondary);
+    --bs-btn-hover-color: var(--color-secondary);
+    --bs-btn-active-border-color: var(--color-secondary);
+    --bs-btn-active-color: var(--color-secondary);
+}
+
+.purchase-history-action:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
 @media print {
-    body:has(.purchase-receipt) {
+    body:has(.purchase-document) {
         background: #fff;
     }
 
-    body:has(.purchase-receipt) > :is(.site-nav, div:has(> .footer)) {
+    body:has(.purchase-document) > :is(.site-nav, div:has(> .footer)) {
         display: none;
     }
 
-    .purchase-receipt {
+    .purchase-document {
         border: 0;
         background: #fff;
         color: #000;
