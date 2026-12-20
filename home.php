@@ -83,7 +83,11 @@
       <div class="col d-flex flex-column gap-3">
         <div class="card">
           <div class="card-body">
-            <p class="testimonial">"Lorem ipsum dolor sit amet consectetur, adipisicing elit. Accusantium amet, harum dicta impedit in exercitationem, animi tenetur ad modi inventore, architecto vitae voluptas similique voluptate deleniti. Repellendus laborum quidem tenetur."</p>
+            <p class="testimonial mb-2">"Lorem ipsum dolor sit amet consectetur, adipisicing elit. Accusantium amet, harum dicta impedit in exercitationem, animi tenetur ad modi inventore, architecto vitae voluptas similique voluptate deleniti. Repellendus laborum quidem tenetur."</p>
+            <p class="mb-4">
+              <span class="course-stars" aria-hidden="true">★★★★★</span>
+              <span class="visually-hidden">5 out of 5 stars</span>
+            </p>
             <div class="d-flex justify-content-start align-items-center">
               <img src="./assets/img/user.jpg" class="testi-user-photo rounded-circle" alt="">
               <div>
@@ -95,7 +99,11 @@
         </div>
         <div class="card">
           <div class="card-body">
-            <p class="testimonial">"Amet consectetur adipisicing elit. Eligendi, ipsum quod nulla ex explicabo eveniet in! Ipsum voluptatum earum distinctio dolorem delectus suscipit, nemo quis, nobis molestiae iste maiores repellat"</p>
+            <p class="testimonial mb-2">"Amet consectetur adipisicing elit. Eligendi, ipsum quod nulla ex explicabo eveniet in! Ipsum voluptatum earum distinctio dolorem delectus suscipit, nemo quis, nobis molestiae iste maiores repellat"</p>
+            <p class="mb-4">
+              <span class="course-stars" aria-hidden="true">★★★★☆</span>
+              <span class="visually-hidden">4 out of 5 stars</span>
+            </p>
             <div class="d-flex justify-content-start align-items-center">
               <img src="./assets/img/user.jpg" class="testi-user-photo rounded-circle" alt="">
               <div>
@@ -109,7 +117,11 @@
       <div class="col d-flex flex-column gap-3">
         <div class="card">
           <div class="card-body">
-            <p class="testimonial">"Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aliquam iusto maiores dolore ullam modi illum obcaecati eligendi consectetur."</p>
+            <p class="testimonial mb-2">"Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aliquam iusto maiores dolore ullam modi illum obcaecati eligendi consectetur."</p>
+            <p class="mb-4">
+              <span class="course-stars" aria-hidden="true">★★★★★</span>
+              <span class="visually-hidden">5 out of 5 stars</span>
+            </p>
             <div class="d-flex justify-content-start align-items-center">
               <img src="./assets/img/user.jpg" class="testi-user-photo rounded-circle" alt="">
               <div>
@@ -121,7 +133,11 @@
         </div>
         <div class="card">
           <div class="card-body">
-            <p class="testimonial">"Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nulla tenetur nemo ullam quisquam magni enim aperiam dolor, vero voluptatibus omnis, hic libero ea similique ut totam illo quo. Repudiandae, voluptatibus. Totam minus, saepe mollitia dicta asperiores voluptatibus, autem eum inventore officia repellat nam fuga aliquam vero? Animi sed sunt odio expedita molestiae."</p>
+            <p class="testimonial mb-2">"Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nulla tenetur nemo ullam quisquam magni enim aperiam dolor, vero voluptatibus omnis, hic libero ea similique ut totam illo quo. Repudiandae, voluptatibus. Totam minus, saepe mollitia dicta asperiores voluptatibus, autem eum inventore officia repellat nam fuga aliquam vero? Animi sed sunt odio expedita molestiae."</p>
+            <p class="mb-4">
+              <span class="course-stars" aria-hidden="true">★★★★★</span>
+              <span class="visually-hidden">5 out of 5 stars</span>
+            </p>
             <div class="d-flex justify-content-start align-items-center">
               <img src="./assets/img/user.jpg" class="testi-user-photo rounded-circle" alt="">
               <div>
@@ -135,7 +151,11 @@
       <div class="col d-flex flex-column gap-3">
         <div class="card">
           <div class="card-body">
-            <p class="testimonial">"Repudiandae recusandae dolorem quibusdam debitis quas suscipit praesentium in nesciunt commodi. Provident enim doloremque sit natus. Itaque sapiente vitae quidem esse quas?"</p>
+            <p class="testimonial mb-2">"Repudiandae recusandae dolorem quibusdam debitis quas suscipit praesentium in nesciunt commodi. Provident enim doloremque sit natus. Itaque sapiente vitae quidem esse quas?"</p>
+            <p class="mb-4">
+              <span class="course-stars" aria-hidden="true">★★★★☆</span>
+              <span class="visually-hidden">4 out of 5 stars</span>
+            </p>
             <div class="d-flex justify-content-start align-items-center">
               <img src="./assets/img/user.jpg" class="testi-user-photo rounded-circle" alt="">
               <div>
@@ -147,7 +167,11 @@
         </div>
         <div class="card">
           <div class="card-body">
-            <p class="testimonial">"Quis, explicabo voluptatibus! Doloremque doloribus, maiores, iure similique vel expedita excepturi dolor cupiditate inventore, assumenda exercitationem. Placeat, excepturi"</p>
+            <p class="testimonial mb-2">"Quis, explicabo voluptatibus! Doloremque doloribus, maiores, iure similique vel expedita excepturi dolor cupiditate inventore, assumenda exercitationem. Placeat, excepturi"</p>
+            <p class="mb-4">
+              <span class="course-stars" aria-hidden="true">★★★★★</span>
+              <span class="visually-hidden">5 out of 5 stars</span>
+            </p>
             <div class="d-flex justify-content-start align-items-center">
               <img src="./assets/img/user.jpg" class="testi-user-photo rounded-circle" alt="">
               <div>
