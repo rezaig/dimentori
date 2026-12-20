@@ -1,4 +1,6 @@
 <?php
+require __DIR__ . '/includes/account.php';
+
 $pageTitle = 'JavaScript Fundamentals';
 require __DIR__ . '/data/javascript_fundamentals.php';
 
@@ -18,7 +20,12 @@ $materialIcons = [
   'quiz' => 'fa-circle-question',
 ];
 $materialType = $material['type'];
-$quizSubmitted = $materialType === 'quiz' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
+$courseId = 'javascript-fundamentals';
+$learningAccount = currentLearner();
+$enrolled = isset($learningAccount['courses'][$courseId]);
+$action = $_POST['action'] ?? null;
+$quizSubmitted = $materialType === 'quiz' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+  && ($action === null || $action === 'check-answer');
 $selectedAnswer = null;
 if ($quizSubmitted) {
   $answer = $_POST['answer'] ?? null;
@@ -37,6 +44,25 @@ function learnMaterialUrl(string $lessonId, string $materialId): string
   return 'learn.php?' . http_build_query(['lesson' => $lessonId, 'material' => $materialId]) . '#course-material';
 }
 
+$currentUrl = learnMaterialUrl($lessonId, $materialId);
+$markComplete = $enrolled && $materialType !== 'quiz' && $action === 'complete';
+if ($enrolled && ($markComplete || $quizSubmitted)) {
+  if (!validAccountPost()) {
+    http_response_code(403);
+    exit('This request has expired. Reload the lesson and try again.');
+  }
+
+  if ($markComplete || $selectedAnswer === $material['answer']) {
+    $_SESSION['learner']['courses'][$courseId][$lessonId][$materialId] ??= date('Y-m-d');
+  }
+
+  if ($markComplete) {
+    header('Location: ' . $currentUrl, true, 303);
+    exit;
+  }
+}
+$materialCompleted = isset($_SESSION['learner']['courses'][$courseId][$lessonId][$materialId]);
+
 $materialTitles = [];
 foreach ($lessons as $key => $courseLesson) {
   foreach ($courseLesson['materials'] as $itemKey => $item) {
@@ -44,7 +70,7 @@ foreach ($lessons as $key => $courseLesson) {
   }
 }
 $materialUrls = array_keys($materialTitles);
-$currentIndex = array_search(learnMaterialUrl($lessonId, $materialId), $materialUrls, true);
+$currentIndex = array_search($currentUrl, $materialUrls, true);
 $previousUrl = $materialUrls[$currentIndex - 1] ?? null;
 $nextUrl = $materialUrls[$currentIndex + 1] ?? null;
 
@@ -88,7 +114,10 @@ include 'partials/nav.php';
                   <?php endforeach; ?>
                 </div>
               </fieldset>
-              <button class="btn btn-outline-brown" type="submit">Check answer</button>
+              <?php if ($enrolled): ?>
+                <input type="hidden" name="token" value="<?= accountEscape(accountToken()) ?>">
+              <?php endif; ?>
+              <button class="btn btn-outline-brown" name="action" value="check-answer" type="submit">Check answer</button>
               <?php if ($quizSubmitted): ?>
                 <p class="mt-3 mb-0" role="status">
                   <?php if ($selectedAnswer === null): ?>
@@ -110,6 +139,14 @@ include 'partials/nav.php';
             </div>
           <?php endif; ?>
           <footer class="learn-content-body pt-0">
+            <?php if ($materialCompleted): ?>
+              <p class="fw-semibold mb-3" role="status">✓ Material completed</p>
+            <?php elseif ($enrolled && $materialType !== 'quiz'): ?>
+              <form class="mb-3" method="post" action="<?= escapeLearn($currentUrl) ?>">
+                <input type="hidden" name="token" value="<?= accountEscape(accountToken()) ?>">
+                <button class="btn btn-outline-brown" name="action" value="complete" type="submit">Mark as complete</button>
+              </form>
+            <?php endif; ?>
             <nav class="learn-material-nav d-flex flex-wrap gap-2" aria-label="Material navigation">
               <?php if ($previousUrl !== null): ?>
                 <a class="text-decoration-underline" href="<?= escapeLearn($previousUrl) ?>" rel="prev"><span aria-hidden="true">←</span> Previous: <?= escapeLearn($materialTitles[$previousUrl]) ?></a>
