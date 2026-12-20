@@ -22,24 +22,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
   ) {
     $error = 'Use at least 8 characters and at most 72 bytes for your new password.';
   } else {
-    $revision = (int) $account['credential_revision'];
-    $passwordHash = password_hash($newPassword, PASSWORD_DEFAULT);
-    $update = accountDatabase()->prepare(
-      'UPDATE learner_account SET password_hash = ?, credential_revision = credential_revision + 1
-       WHERE id = 1 AND credential_revision = ?'
-    );
-    $update->execute([$passwordHash, $revision]);
-
-    if ($update->rowCount() === 1) {
-      session_regenerate_id(true);
-      $_SESSION['learner']['credential_revision'] = $revision + 1;
-      $_SESSION['credentials_saved'] = true;
-      unset($_SESSION['account_token']);
-      header('Location: my_account.php', true, 303);
-      exit;
-    }
-
-    $error = 'Your account changed in another session. Log in again to make changes.';
+    $_SESSION['demo_account']['password_hash'] = password_hash($newPassword, PASSWORD_DEFAULT);
+    session_regenerate_id(true);
+    $_SESSION['credentials_saved'] = true;
+    unset($_SESSION['account_token']);
+    header('Location: account.php', true, 303);
+    exit;
   }
 }
 
