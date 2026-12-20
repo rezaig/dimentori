@@ -31,7 +31,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
   }
 }
 
-$pageTitle = 'Account';
+$pageTitle = 'Account Settings';
 require __DIR__ . '/partials/header.php';
 require __DIR__ . '/partials/nav.php';
 ?>

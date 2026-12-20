@@ -4,8 +4,8 @@
     <p><?= accountEscape($learner['name']) ?></p>
   </div>
 
-  <nav class="account-settings-nav" aria-label="Profile settings">
-    <a href="profile.php"<?= $pageTitle === 'Profile' ? ' aria-current="page"' : '' ?>>Profile</a>
-    <a href="account.php"<?= $pageTitle === 'Account' ? ' aria-current="page"' : '' ?>>Account</a>
+  <nav class="account-settings-nav" aria-label="Account navigation">
+    <a href="profile.php"<?= $pageTitle === 'Edit Profile' ? ' aria-current="page"' : '' ?>>Edit Profile</a>
+    <a href="account.php"<?= $pageTitle === 'Account Settings' ? ' aria-current="page"' : '' ?>>Account Settings</a>
   </nav>
 </aside>
