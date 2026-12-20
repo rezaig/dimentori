@@ -38,7 +38,7 @@
           <a class="nav-link" href="/courses.php"<?= ($pageTitle ?? '') === 'All courses' ? ' aria-current="page"' : '' ?>>Courses</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#">Blog</a>
+          <a class="nav-link" href="/blog.php"<?= ($pageTitle ?? '') === 'Blog' ? ' aria-current="page"' : '' ?>>Blog</a>
         </li>
       </ul>
       <form class="my-3 my-xl-0 ms-xl-auto" role="search">
