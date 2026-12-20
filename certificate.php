@@ -69,6 +69,6 @@ $size = count($objects) + 1;
 $pdf .= "xref\n0 $size\n$xref" . "trailer\n<< /Size $size /Root 1 0 R >>\nstartxref\n$xrefOffset\n%%EOF\n";
 
 header('Content-Type: application/pdf');
-header('Content-Disposition: attachment; filename="javascript-fundamentals-certificate.pdf"');
+header('Content-Disposition: inline; filename="javascript-fundamentals-certificate.pdf"');
 header('Content-Length: ' . strlen($pdf));
 echo $pdf;

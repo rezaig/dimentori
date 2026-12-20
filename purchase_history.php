@@ -36,7 +36,7 @@ require __DIR__ . '/partials/nav.php';
               <th scope="col">Date</th>
               <th scope="col">Total price</th>
               <th scope="col">Payment method</th>
-              <th scope="col"><span class="visually-hidden">Receipt and invoice</span></th>
+              <th scope="col"><span class="visually-hidden">Invoice</span></th>
             </tr>
           </thead>
           <tbody>
@@ -49,10 +49,7 @@ require __DIR__ . '/partials/nav.php';
                 <td class="text-nowrap"><?= accountEscape($purchase['total_price']) ?></td>
                 <td><?= accountEscape($purchase['payment_method']) ?></td>
                 <td>
-                  <div class="d-flex flex-wrap align-items-center gap-2">
-                    <a class="btn btn-sm purchase-history-action" href="purchase_history.php?receipt=<?= rawurlencode((string) $id) ?>" aria-label="Receipt for <?= accountEscape($purchase['course_title']) ?>">Receipt</a>
-                    <a class="btn btn-sm purchase-history-action" href="invoice.php?purchase=<?= rawurlencode((string) $id) ?>" aria-label="Invoice for <?= accountEscape($purchase['course_title']) ?>">Invoice</a>
-                  </div>
+                  <a class="btn btn-sm purchase-history-action" href="invoice.php?purchase=<?= rawurlencode((string) $id) ?>" aria-label="Invoice for <?= accountEscape($purchase['course_title']) ?>">Invoice</a>
                 </td>
               </tr>
             <?php endforeach; ?>

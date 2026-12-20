@@ -966,13 +966,6 @@ a[href] {
     border-radius: .75rem;
 }
 
-@media (min-width: 576px) {
-    .my-course {
-        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-        align-items: start;
-    }
-}
-
 .my-course-progress {
     height: .5rem;
     background-color: #654867;
@@ -980,14 +973,6 @@ a[href] {
 
 .my-course-progress .progress-bar {
     background-color: var(--color-secondary);
-}
-
-.my-certificate {
-    padding: 1.25rem .75rem;
-    border: 4px double #ab7e37;
-    border-radius: .5rem;
-    background: #fcf7ed;
-    color: #322139;
 }
 
 .account-settings {
