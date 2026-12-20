@@ -35,6 +35,12 @@ require __DIR__ . '/header.php';
             autocomplete="<?= $authPage === 'signup' ? 'new-password' : 'current-password' ?>" required>
         </div>
       <?php endif; ?>
+      <?php if ($authPage === 'signup'): ?>
+        <div>
+          <label for="auth-confirm-password" class="form-label">Confirm password</label>
+          <input id="auth-confirm-password" class="form-control" type="password" autocomplete="new-password" required>
+        </div>
+      <?php endif; ?>
       <button type="submit" class="btn auth-submit"><?= $authButton ?></button>
       <p class="auth-feedback" id="auth-feedback" role="status"><?php
         if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
@@ -53,12 +59,23 @@ require __DIR__ . '/header.php';
       <?php endif; ?>
     </p>
   </section>
+  <p class="small text-center mb-0">Copyright &copy; 2024 Dimentori</p>
 </main>
 <?php if ($authPage !== 'login'): ?>
   <script>
     document.getElementById('auth-form').addEventListener('submit', (event) => {
       event.preventDefault();
-      document.getElementById('auth-feedback').textContent = <?= json_encode($authFeedback) ?>;
+      const feedback = document.getElementById('auth-feedback');
+      <?php if ($authPage === 'signup'): ?>
+        const password = document.getElementById('auth-password');
+        const confirmation = document.getElementById('auth-confirm-password');
+        if (password.value !== confirmation.value) {
+          feedback.textContent = 'Passwords do not match.';
+          confirmation.focus();
+          return;
+        }
+      <?php endif; ?>
+      feedback.textContent = <?= json_encode($authFeedback) ?>;
     });
   </script>
 <?php endif; ?>

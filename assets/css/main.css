@@ -593,12 +593,14 @@ a[href] {
     min-height: 100svh;
     display: grid;
     place-items: center;
+    align-content: center;
+    gap: 1rem;
     padding: clamp(1rem, 5vw, 5rem);
 }
 
 .auth-panel {
     width: min(100%, 33rem);
-    padding: clamp(1rem, 3.5vw, 2.75rem);
+    padding: clamp(.875rem, 3vw, 2rem);
     border: 1px solid #72516f;
     border-radius: 1.75rem;
     background: #fffafd;
