@@ -61,15 +61,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
   }
 
   if ($error === null) {
-    $update = accountDatabase()->prepare(
-      'UPDATE learner_account SET full_name = ?, biography = ?, photo = COALESCE(?, photo) WHERE id = 1'
-    );
-    $update->bindValue(1, $fullName);
-    $update->bindValue(2, $biography);
-    $update->bindValue(3, $photo, $photo === null ? PDO::PARAM_NULL : PDO::PARAM_LOB);
-    $update->execute();
+    $_SESSION['demo_account']['full_name'] = $fullName;
+    $_SESSION['demo_account']['biography'] = $biography;
+    if ($photo !== null) {
+      $_SESSION['demo_account']['photo'] = $photo;
+    }
     $_SESSION['profile_saved'] = true;
-    header('Location: my_profile.php', true, 303);
+    header('Location: profile.php', true, 303);
     exit;
   }
 }

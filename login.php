@@ -27,7 +27,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     ) {
       session_regenerate_id(true);
       $_SESSION['learner'] = [
-        'credential_revision' => (int) $account['credential_revision'],
         'courses' => ['javascript-fundamentals' => []],
       ];
       unset($_SESSION['account_token']);

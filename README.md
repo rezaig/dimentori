@@ -1,7 +1,8 @@
 # dimentori
 
-Run the site with `php -S 127.0.0.1:8001` from the project root.
+Run the site with `php -S 127.0.0.1:8000` from the project root.
 
-Profile and account settings use PHP's PDO SQLite, mbstring, and GD extensions. GD needs JPEG, PNG, and WebP support.
-The SQLite database is created in a private directory beside the project. To use a different location, set
-`DIMENTORI_ACCOUNT_STORAGE` to a writable directory outside the web root.
+Log in to the mockup with `demo@dimentori.com` and password `demo1234`.
+Profile changes, uploaded photos, password changes, and course progress are scoped to the current PHP session and reset on logout.
+
+Profile and account forms use PHP's mbstring extension. Photo uploads use GD with JPEG, PNG, and WebP support.

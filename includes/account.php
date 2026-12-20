@@ -1,12 +1,21 @@
 <?php
-require_once __DIR__ . '/account_store.php';
-
 session_start([
   'use_strict_mode' => true,
   'cookie_httponly' => true,
   'cookie_samesite' => 'Lax',
   'cookie_secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
 ]);
+
+function accountDetails(): array
+{
+  return ($_SESSION['demo_account'] ?? []) + [
+    'email' => 'demo@dimentori.com',
+    'password_hash' => '$2y$10$ms91Dn2mHD1P8hn0BnuzyevhDGYc3Xhi8z5Frj1fu/z7YyauEYPFG',
+    'full_name' => 'Demo Learner',
+    'biography' => '',
+    'photo' => null,
+  ];
+}
 
 function accountEscape(string $value): string
 {
@@ -33,14 +42,10 @@ function currentLearner(): ?array
   }
 
   $account = accountDetails();
-  if (($_SESSION['learner']['credential_revision'] ?? 1) !== (int) $account['credential_revision']) {
-    unset($_SESSION['learner'], $_SESSION['account_token']);
-    return null;
-  }
-
-  $_SESSION['learner']['name'] = $account['full_name'];
-  $_SESSION['learner']['has_photo'] = (bool) $account['has_photo'];
-  return $_SESSION['learner'];
+  return [
+    'name' => $account['full_name'],
+    'has_photo' => $account['photo'] !== null,
+  ] + $_SESSION['learner'];
 }
 
 function requireAccount(): array
