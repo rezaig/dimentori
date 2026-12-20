@@ -46,17 +46,20 @@ function learnMaterialUrl(string $lessonId, string $materialId): string
 
 $currentUrl = learnMaterialUrl($lessonId, $materialId);
 $markComplete = $enrolled && $materialType !== 'quiz' && $action === 'complete';
-if ($enrolled && ($markComplete || $quizSubmitted)) {
+$markUncompleted = $enrolled && $action === 'uncomplete';
+if ($enrolled && ($markComplete || $markUncompleted || $quizSubmitted)) {
   if (!validAccountPost()) {
     http_response_code(403);
     exit('This request has expired. Reload the lesson and try again.');
   }
 
-  if ($markComplete || $selectedAnswer === $material['answer']) {
+  if ($markUncompleted) {
+    unset($_SESSION['learner']['courses'][$courseId][$lessonId][$materialId]);
+  } elseif ($markComplete || $selectedAnswer === $material['answer']) {
     $_SESSION['learner']['courses'][$courseId][$lessonId][$materialId] ??= date('Y-m-d');
   }
 
-  if ($markComplete) {
+  if ($markComplete || $markUncompleted) {
     header('Location: ' . $currentUrl, true, 303);
     exit;
   }
@@ -139,12 +142,14 @@ include 'partials/nav.php';
             </div>
           <?php endif; ?>
           <footer class="learn-content-body pt-0">
-            <?php if ($materialCompleted): ?>
-              <p class="fw-semibold mb-3" role="status">✓ Material completed</p>
-            <?php elseif ($enrolled && $materialType !== 'quiz'): ?>
+            <?php if ($enrolled && ($materialCompleted || $materialType !== 'quiz')): ?>
               <form class="mb-3" method="post" action="<?= escapeLearn($currentUrl) ?>">
                 <input type="hidden" name="token" value="<?= accountEscape(accountToken()) ?>">
-                <button class="btn btn-outline-brown" name="action" value="complete" type="submit">Mark as complete</button>
+                <?php if ($materialCompleted): ?>
+                  <button class="btn btn-outline-brown" name="action" value="uncomplete" type="submit">Mark as uncompleted</button>
+                <?php else: ?>
+                  <button class="btn btn-outline-brown" name="action" value="complete" type="submit">Mark as completed</button>
+                <?php endif; ?>
               </form>
             <?php endif; ?>
             <nav class="learn-material-nav d-flex flex-wrap gap-2" aria-label="Material navigation">
