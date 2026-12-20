@@ -884,3 +884,240 @@ a[href] {
         max-width: 26rem;
     }
 }
+
+.site-nav {
+    position: relative;
+    z-index: 10;
+    overflow: visible;
+}
+
+.site-profile .dropdown-toggle {
+    color: #F8F6F7;
+}
+
+.site-profile .dropdown-header {
+    max-width: min(14rem, 65vw);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.my-courses-panel {
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid #72516f;
+    border-radius: 1.25rem;
+    background: #322139;
+}
+
+.my-courses-secondary {
+    color: #ded0e1;
+}
+
+.purchase-history-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #fff;
+    --bs-table-border-color: #72516f;
+    min-width: 42rem;
+}
+
+.purchase-history-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+@media print {
+    body:has(.purchase-receipt) {
+        background: #fff;
+    }
+
+    body:has(.purchase-receipt) > :is(.site-nav, div:has(> .footer)) {
+        display: none;
+    }
+
+    .purchase-receipt {
+        border: 0;
+        background: #fff;
+        color: #000;
+    }
+}
+
+.my-course {
+    display: grid;
+    gap: 1rem;
+}
+
+.my-course-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: .75rem;
+}
+
+@media (min-width: 576px) {
+    .my-course {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: start;
+    }
+}
+
+.my-course-progress {
+    height: .5rem;
+    background-color: #654867;
+}
+
+.my-course-progress .progress-bar {
+    background-color: var(--color-secondary);
+}
+
+.my-certificate {
+    padding: 1.25rem .75rem;
+    border: 4px double #ab7e37;
+    border-radius: .5rem;
+    background: #fcf7ed;
+    color: #322139;
+}
+
+.account-settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid #72516f;
+    border-radius: 1.25rem;
+    background: #fcf8fc;
+    color: #29182a;
+}
+
+.account-settings-sidebar {
+    min-width: 0;
+    padding: 1.25rem;
+    border-radius: 1.2rem 1.2rem 0 0;
+    background: #322139;
+    color: #f8f6f7;
+}
+
+.account-settings-identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.account-settings-identity p {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.account-settings-avatar {
+    flex: 0 0 auto;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 2px solid #a67d9e;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.account-settings-nav {
+    display: flex;
+    gap: .5rem;
+}
+
+.account-settings-nav a {
+    display: block;
+    padding: .625rem .875rem;
+    border-radius: .5rem;
+    color: #f8f6f7;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.account-settings-nav a:hover {
+    background: #46304b;
+}
+
+.account-settings-nav a[aria-current="page"] {
+    background: #503652;
+    color: var(--color-secondary);
+}
+
+.account-settings-header {
+    padding: 1.5rem 1rem;
+    border-bottom: 1px solid #e1d2df;
+    text-align: center;
+}
+
+.account-settings-header h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.account-settings-form {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 39rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.account-settings-form .form-label {
+    font-weight: 500;
+}
+
+.account-settings-form .form-control {
+    min-height: 2.75rem;
+    border-color: #bba8b7;
+}
+
+.account-settings-form input[type="file"] {
+    --file-input-padding-y: .5625rem;
+    padding-block: var(--file-input-padding-y);
+}
+
+.account-settings-form input[type="file"]::file-selector-button {
+    padding-block: var(--file-input-padding-y);
+    margin-block: calc(-1 * var(--file-input-padding-y));
+}
+
+.account-settings-form .form-control:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 .2rem rgb(171 7 108 / 14%);
+}
+
+.account-settings-form .btn {
+    justify-self: start;
+}
+
+.account-settings-group {
+    padding-top: 1.25rem;
+    border-top: 1px solid #e1d2df;
+}
+
+.account-field-help {
+    margin: .5rem 0 0;
+    color: #645366;
+    font-size: .875rem;
+}
+
+@media (min-width: 768px) {
+    .account-settings {
+        grid-template-columns: minmax(12rem, 22%) minmax(0, 1fr);
+    }
+
+    .account-settings-sidebar {
+        padding: 2rem 1.25rem;
+        border-radius: 1.2rem 0 0 1.2rem;
+    }
+
+    .account-settings-identity {
+        flex-direction: column;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .account-settings-avatar {
+        width: 6.5rem;
+        height: 6.5rem;
+    }
+
+    .account-settings-nav {
+        flex-direction: column;
+    }
+}

@@ -1,13 +1,35 @@
-<nav class="container-fluid" aria-label="Main navigation">
+<?php $navLearner = currentLearner(); ?>
+<nav class="container-fluid site-nav" aria-label="Main navigation">
   <div class="container-inner-header navbar navbar-expand-xl navbar-dark p-0 gap-3">
     <a class="navbar-brand logo p-0 me-0 me-xl-4 text-decoration-none" href="/home.php">
       <img src="./assets/img/logo.png" alt="">
       Dimentori
     </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler order-2" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse gap-3" id="site-menu">
+    <?php if ($navLearner !== null): ?>
+      <div class="dropdown site-profile order-1 order-xl-2 ms-auto ms-xl-0">
+        <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+          <img class="rounded-circle object-fit-cover" src="<?= accountEscape(profilePhotoUrl($navLearner)) ?>" width="40" height="40" alt="">
+        </button>
+        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+          <li><span class="dropdown-header"><?= accountEscape($navLearner['name']) ?></span></li>
+          <li><a class="dropdown-item" href="my_courses.php"<?= ($pageTitle ?? '') === 'My Courses' ? ' aria-current="page"' : '' ?>>My Courses</a></li>
+          <li><a class="dropdown-item" href="purchase_history.php"<?= ($pageTitle ?? '') === 'Purchase History' ? ' aria-current="page"' : '' ?>>Purchase History</a></li>
+          <li><a class="dropdown-item" href="profile.php"<?= ($pageTitle ?? '') === 'Profile' ? ' aria-current="page"' : '' ?>>Profile</a></li>
+          <li><a class="dropdown-item" href="account.php"<?= ($pageTitle ?? '') === 'Account' ? ' aria-current="page"' : '' ?>>Account</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <form action="account_session.php" method="post">
+              <input type="hidden" name="token" value="<?= accountEscape(accountToken()) ?>">
+              <button class="dropdown-item" name="action" value="logout" type="submit">Log out</button>
+            </form>
+          </li>
+        </ul>
+      </div>
+    <?php endif; ?>
+    <div class="collapse navbar-collapse gap-3 order-3 order-xl-1" id="site-menu">
       <ul class="navbar-nav gap-xl-3">
         <li class="nav-item">
           <a class="nav-link" href="/courses.php"<?= ($pageTitle ?? '') === 'All courses' ? ' aria-current="page"' : '' ?>>Courses</a>
@@ -22,10 +44,12 @@
       <form class="my-3 my-xl-0 ms-xl-auto" role="search">
         <input class="form-control form-control-lg input-circle" type="search" placeholder="Search for topics" aria-label="Search">
       </form>
-      <div class="d-flex flex-wrap gap-2 site-account-links">
-        <a class="btn btn-link-brown btn-lg" href="signup.php">Sign Up</a>
-        <a class="btn btn-brown btn-lg" href="login.php">Login</a>
-      </div>
+      <?php if ($navLearner === null): ?>
+        <div class="d-flex flex-wrap gap-2 site-account-links">
+          <a class="btn btn-link-brown btn-lg" href="signup.php">Sign Up</a>
+          <a class="btn btn-brown btn-lg" href="login.php">Login</a>
+        </div>
+      <?php endif; ?>
     </div>
   </div>
 </nav>

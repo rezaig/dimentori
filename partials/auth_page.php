@@ -9,8 +9,10 @@ require __DIR__ . '/header.php';
     <h1 id="auth-heading"><?= $authHeading ?></h1>
     <p class="auth-description"><?= $authDescription ?></p>
 
-    <!-- Preview fields omit names so a native form submission sends no field values. -->
     <form method="post" id="auth-form" class="auth-form">
+      <?php if ($authPage === 'login'): ?>
+        <input type="hidden" name="token" value="<?= accountEscape(accountToken()) ?>">
+      <?php endif; ?>
       <?php if ($authPage === 'signup'): ?>
         <div>
           <label for="auth-name" class="form-label">Full name</label>
@@ -19,7 +21,7 @@ require __DIR__ . '/header.php';
       <?php endif; ?>
       <div>
         <label for="auth-email" class="form-label">Email address</label>
-        <input id="auth-email" class="form-control" type="email" autocomplete="email" required>
+        <input id="auth-email" class="form-control" type="email" autocomplete="email"<?= $authPage === 'login' ? ' name="email"' : '' ?> required>
       </div>
       <?php if ($authPage !== 'forgot_password'): ?>
         <div>
@@ -29,7 +31,7 @@ require __DIR__ . '/header.php';
               <a href="forgot_password.php">Forgot password?</a>
             <?php endif; ?>
           </div>
-          <input id="auth-password" class="form-control" type="password"
+          <input id="auth-password" class="form-control" type="password"<?= $authPage === 'login' ? ' name="password"' : '' ?>
             autocomplete="<?= $authPage === 'signup' ? 'new-password' : 'current-password' ?>" required>
         </div>
       <?php endif; ?>
@@ -52,11 +54,13 @@ require __DIR__ . '/header.php';
     </p>
   </section>
 </main>
-<script>
-  document.getElementById('auth-form').addEventListener('submit', (event) => {
-    event.preventDefault();
-    document.getElementById('auth-feedback').textContent = <?= json_encode($authFeedback) ?>;
-  });
-</script>
+<?php if ($authPage !== 'login'): ?>
+  <script>
+    document.getElementById('auth-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      document.getElementById('auth-feedback').textContent = <?= json_encode($authFeedback) ?>;
+    });
+  </script>
+<?php endif; ?>
 </body>
 </html>

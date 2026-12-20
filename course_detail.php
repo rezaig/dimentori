@@ -105,7 +105,7 @@ include 'partials/nav.php';
               <li><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> <?= $included['exercise'] ?> practice exercises</li>
               <li><i class="fa-solid fa-circle-question" aria-hidden="true"></i> <?= $included['quiz'] ?> quizzes</li>
               <li><i class="fa-solid fa-file-lines" aria-hidden="true"></i> <?= $included['text'] ?> articles</li>
-              <li><i class="fa-solid fa-certificate" aria-hidden="true"></i> Certificate of completion · Coming soon</li>
+              <li><i class="fa-solid fa-certificate" aria-hidden="true"></i> Certificate of completion<?= $lessons ? '' : ' · Coming soon' ?></li>
             </ul>
           </div>
         </aside>
