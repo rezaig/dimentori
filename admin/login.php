@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
   if (($_POST['email'] ?? '') === 'admin@dimentori.test' && ($_POST['password'] ?? '') === 'demo-admin') {
     session_regenerate_id(true);
-    $_SESSION['admin'] = true;
+    $_SESSION = ['admin' => true];
     go('index.php');
   }
   $error = 'Incorrect email or password.';
