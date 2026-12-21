@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/includes/account.php';
+$learningAccount = requireAccount();
 
 $pageTitle = 'JavaScript Fundamentals';
 require __DIR__ . '/data/javascript_fundamentals.php';
@@ -21,7 +22,6 @@ $materialIcons = [
 ];
 $materialType = $material['type'];
 $courseId = 'javascript-fundamentals';
-$learningAccount = currentLearner();
 $enrolled = isset($learningAccount['courses'][$courseId]);
 $action = $_POST['action'] ?? null;
 $quizSubmitted = $materialType === 'quiz' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
