@@ -1,0 +1,19 @@
+.admin { color-scheme: dark; }
+.admin-header { background: #221426; border-bottom: 1px solid #49364d; }
+.admin a { color: #f3acd8; }
+.admin-header a { text-decoration: none; color: #e5d7e6; }
+.admin-header a[aria-current], .admin-brand span { color: #fcea3f; }
+.admin-brand { font-size: 1.25rem; font-weight: 700; }
+.admin-panel { background: #2b1d30; border: 1px solid #49364d; border-radius: 1rem; padding: clamp(1rem, 3vw, 1.75rem); }
+.admin-muted { color: #d7c6d9; }
+.login-panel { max-width: 28rem; }
+.admin .admin-primary { background: #fcea3f; border-color: #fcea3f; color: #231824; font-weight: 600; }
+.admin .admin-primary:hover { background: #fff17c; border-color: #fff17c; }
+.admin .form-control, .admin .form-select { background-color: #201424; border-color: #785f7b; color: #fff; }
+.admin label > .form-control, .admin label > .form-select { margin-top: .35rem; }
+.admin summary { cursor: pointer; }
+.chart-frame { position: relative; height: clamp(16rem, 38vw, 24rem); }
+.admin-thumb { width: 4rem; aspect-ratio: 16 / 10; object-fit: cover; border-radius: .4rem; }
+.admin .table-dark { --bs-table-bg: #2b1d30; --bs-table-border-color: #49364d; }
+.admin-section { background: #251828; }
+.admin-lecture + .admin-lecture { border-top: 1px solid #49364d; }
