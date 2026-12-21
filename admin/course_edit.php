@@ -2,7 +2,6 @@
 require __DIR__ . '/catalog.php';
 $active = 'courses.php';
 $id = inputText($_GET, 'id');
-$images = ['thumb-1.webp', 'thumb-2.webp', 'thumb-3.webp', 'thumb-4.webp'];
 $levels = ['Beginner', 'Intermediate', 'Advanced'];
 $types = ['video' => 'Video', 'text' => 'Text or exercise', 'quiz' => 'Quiz'];
 
@@ -17,7 +16,7 @@ if (array_key_exists('id', $_GET) && !isset($catalog[$id])) {
 $title = $id === '' ? 'Add course' : 'Edit course';
 $course = $catalog[$id] ?? [
   'title' => '', 'topic' => '', 'level' => 'Beginner', 'description' => '',
-  'image' => $images[0], 'pricing' => 'Free', 'price' => '', 'sections' => [],
+  'image' => 'thumb-1.webp', 'pricing' => 'Free', 'price' => '', 'sections' => [],
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -26,8 +25,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     notifyAdmin('Course deleted from the demo catalog.', 'courses.php');
   }
 
-  foreach (['title', 'topic', 'level', 'description', 'image', 'pricing', 'price'] as $field) {
+  foreach (['title', 'topic', 'level', 'description', 'price'] as $field) {
     $course[$field] = inputText($_POST, $field);
+  }
+  $course['pricing'] = ($_POST['free_course'] ?? '') === '1' ? 'Free' : 'Paid';
+  $upload = $_FILES['thumbnail'] ?? null;
+  $uploadError = null;
+  if ($upload && $upload['error'] !== UPLOAD_ERR_NO_FILE) {
+    $file = $upload['tmp_name'];
+    $allowedTypes = [IMAGETYPE_JPEG => 'image/jpeg', IMAGETYPE_PNG => 'image/png', IMAGETYPE_WEBP => 'image/webp'];
+    $dimensions = $upload['error'] === UPLOAD_ERR_OK && $upload['size'] <= 2 * 1024 * 1024 && is_uploaded_file($file)
+      ? @getimagesize($file)
+      : false;
+    if (!$dimensions || !isset($allowedTypes[$dimensions[2]])) {
+      $uploadError = 'Upload a JPG, PNG, or WebP image up to 2 MB.';
+    } elseif (($bytes = file_get_contents($file)) !== false) {
+      $course['thumbnail'] = 'data:' . $allowedTypes[$dimensions[2]] . ';base64,' . base64_encode($bytes);
+      $course['image'] = '';
+    } else {
+      $uploadError = 'The thumbnail could not be read. Try uploading it again.';
+    }
   }
   $sections = json_decode(inputText($_POST, 'sections'), true);
   $valid = is_array($sections) && array_is_list($sections);
@@ -53,16 +70,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $course['sections'][] = ['title' => $titleValue, 'lectures' => $lectures];
   }
 
-  if (!$valid || $course['title'] === '' || $course['description'] === ''
+  if ($uploadError || !$valid || $course['title'] === '' || $course['description'] === ''
     || !in_array($course['topic'], $topics, true) || !in_array($course['level'], $levels, true)
-    || !in_array($course['image'], $images, true) || !in_array($course['pricing'], ['Free', 'Paid'], true)
-    || ($course['pricing'] === 'Paid' && !preg_match('/^[1-9][0-9]{0,8}$/D', $course['price']))) {
-    $error = 'Check the required fields, curriculum titles, and price for paid courses.';
+    || (($course['pricing'] === 'Paid' || $course['price'] !== '')
+      && !preg_match('/^[1-9][0-9]{0,8}$/D', $course['price']))) {
+    $error = $uploadError ?? 'Check the required fields, curriculum titles, and price for paid courses.';
+    $course['thumbnail'] = $catalog[$id]['thumbnail'] ?? null;
+    $course['image'] = $catalog[$id]['image'] ?? 'thumb-1.webp';
     http_response_code(422);
   } else {
-    if ($course['pricing'] === 'Free') {
-      $course['price'] = '';
-    }
     $catalog[$id ?: 'demo-' . bin2hex(random_bytes(6))] = $course;
     notifyAdmin('Course saved in the demo session.', 'courses.php');
   }
@@ -73,35 +89,42 @@ require __DIR__ . '/header.php';
 <h1 class="mt-3 mb-4"><?= e($title) ?></h1>
 <?php if (isset($error)): ?><p class="alert alert-danger" role="alert"><?= e($error) ?></p><?php endif; ?>
 <?php if (!$topics): ?><p class="alert alert-warning">Add a topic before saving a course. <a href="topics.php">Manage topics</a></p><?php endif; ?>
-<form method="post" id="course-form">
+<form method="post" enctype="multipart/form-data" id="course-form">
   <?php tokenField(); ?>
   <input type="hidden" name="sections" id="sections-data" value="<?= e(json_encode($course['sections'])) ?>">
   <section class="admin-panel mb-3">
     <h2 class="h5 mb-3">Course details</h2>
     <div class="row g-3">
       <label class="col-12">Title<input class="form-control" name="title" value="<?= e($course['title']) ?>" required></label>
-      <label class="col-md-6">Topic<select class="form-select" name="topic" required>
+      <label class="col-12">Description<textarea class="form-control" name="description" rows="3" required><?= e($course['description']) ?></textarea></label>
+      <div class="col-12">
+        <label class="d-block mb-2" for="thumbnail-upload">Thumbnail</label>
+        <div class="thumbnail-dropzone position-relative" id="thumbnail-dropzone">
+          <input class="visually-hidden" type="file" name="thumbnail" id="thumbnail-upload" accept="image/jpeg,image/png,image/webp" aria-describedby="thumbnail-help">
+          <img class="admin-thumb" id="image-preview" src="<?= e(thumbnailSource($course)) ?>" alt="Thumbnail preview">
+          <label class="stretched-link" for="thumbnail-upload">Choose or drop a thumbnail</label>
+          <small class="admin-muted" id="thumbnail-help">JPG, PNG, or WebP · Up to 2 MB</small>
+          <small id="thumbnail-filename" aria-live="polite" hidden></small>
+        </div>
+      </div>
+      <label class="col-6">Topic<select class="form-select" name="topic" required>
         <option value="">Select a topic</option>
         <?php foreach ($topics as $topic): ?>
           <option <?= $topic === $course['topic'] ? 'selected' : '' ?>><?= e($topic) ?></option>
         <?php endforeach; ?>
       </select></label>
-      <label class="col-md-6">Level<select class="form-select" name="level">
+      <label class="col-6">Level<select class="form-select" name="level">
         <?php foreach ($levels as $level): ?>
           <option <?= $level === $course['level'] ? 'selected' : '' ?>><?= e($level) ?></option>
         <?php endforeach; ?>
       </select></label>
-      <label class="col-12">Description<textarea class="form-control" name="description" rows="3" required><?= e($course['description']) ?></textarea></label>
-      <label class="col-md-4">Thumbnail<select class="form-select" name="image" id="course-image">
-        <?php foreach ($images as $image): ?>
-          <option <?= $image === $course['image'] ? 'selected' : '' ?>><?= e($image) ?></option>
-        <?php endforeach; ?>
-      </select><img class="admin-thumb mt-2" id="image-preview" src="../assets/img/<?= e($course['image']) ?>" alt="Thumbnail preview"></label>
-      <label class="col-md-4">Pricing<select class="form-select" name="pricing" id="pricing">
-        <option value="Free" <?= $course['pricing'] === 'Free' ? 'selected' : '' ?>>Free</option>
-        <option value="Paid" <?= $course['pricing'] === 'Paid' ? 'selected' : '' ?>>Paid</option>
-      </select></label>
-      <label class="col-md-4" id="price-field">Price (Rp)<input class="form-control" type="number" min="1" max="999999999" name="price" value="<?= e($course['price']) ?>"></label>
+      <div class="col-md-6 d-grid gap-3 align-content-start">
+        <label class="d-block">Price (Rp)<input class="form-control" type="number" min="1" max="999999999" name="price" id="course-price" value="<?= e($course['price']) ?>"></label>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="free_course" id="free-course" value="1" <?= $course['pricing'] === 'Free' ? 'checked' : '' ?>>
+          <label class="form-check-label" for="free-course">Set as free course</label>
+        </div>
+      </div>
     </div>
   </section>
   <section class="admin-panel mb-3">

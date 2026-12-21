@@ -37,6 +37,11 @@ if (!isset($_SESSION['catalog'])) {
 $catalog =& $_SESSION['catalog'];
 $topics =& $_SESSION['topics'];
 
+function thumbnailSource(array $course): string
+{
+  return $course['thumbnail'] ?? '../assets/img/' . $course['image'];
+}
+
 function notifyAdmin(string $message, string $page): void
 {
   $_SESSION['notice'] = $message;

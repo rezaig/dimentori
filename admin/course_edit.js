@@ -53,18 +53,45 @@ form.addEventListener('submit', () => {
   })));
 });
 
-const pricing = document.querySelector('#pricing');
-const priceField = document.querySelector('#price-field');
-function updatePriceField() {
-  const paid = pricing.value === 'Paid';
-  priceField.hidden = !paid;
-  priceField.querySelector('input').disabled = !paid;
-  priceField.querySelector('input').required = paid;
-}
-pricing.addEventListener('change', updatePriceField);
-updatePriceField();
+const price = document.querySelector('#course-price');
+const freeCourse = document.querySelector('#free-course');
+price.required = !freeCourse.checked;
+freeCourse.addEventListener('change', () => {
+  price.required = !freeCourse.checked;
+});
 
-const image = document.querySelector('#course-image');
-image.addEventListener('change', () => {
-  document.querySelector('#image-preview').src = '../assets/img/' + image.value;
+const upload = document.querySelector('#thumbnail-upload');
+const dropzone = document.querySelector('#thumbnail-dropzone');
+const filename = document.querySelector('#thumbnail-filename');
+const preview = document.querySelector('#image-preview');
+const currentThumbnail = preview.getAttribute('src');
+let uploadPreview;
+
+function updateThumbnailPreview() {
+  if (uploadPreview) URL.revokeObjectURL(uploadPreview);
+  const file = upload.files[0];
+  uploadPreview = file ? URL.createObjectURL(file) : null;
+  preview.src = uploadPreview || currentThumbnail;
+  filename.textContent = file?.name ?? '';
+  filename.hidden = !file;
+}
+
+upload.addEventListener('change', updateThumbnailPreview);
+dropzone.addEventListener('dragover', event => {
+  if (!event.dataTransfer.types.includes('Files')) return;
+  event.preventDefault();
+  dropzone.classList.add('is-dragging');
+});
+dropzone.addEventListener('dragleave', event => {
+  if (!dropzone.contains(event.relatedTarget)) dropzone.classList.remove('is-dragging');
+});
+dropzone.addEventListener('drop', event => {
+  event.preventDefault();
+  dropzone.classList.remove('is-dragging');
+  const file = event.dataTransfer.files[0];
+  if (!file) return;
+  const selection = new DataTransfer();
+  selection.items.add(file);
+  upload.files = selection.files;
+  updateThumbnailPreview();
 });

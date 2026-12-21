@@ -24,7 +24,7 @@ require __DIR__ . '/header.php';
             ?>
             <tr>
               <th scope="row"><div class="d-flex align-items-center gap-2">
-                <img class="admin-thumb" src="../assets/img/<?= e($course['image']) ?>" alt="">
+                <img class="admin-thumb" src="<?= e(thumbnailSource($course)) ?>" alt="">
                 <span><?= e($course['title']) ?></span>
               </div></th>
               <td><?= e($course['topic']) ?></td><td><?= e($course['level']) ?></td>

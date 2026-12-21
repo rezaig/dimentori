@@ -13,6 +13,21 @@
 .admin summary { cursor: pointer; }
 .chart-frame { position: relative; height: clamp(16rem, 38vw, 24rem); }
 .admin-thumb { width: 4rem; aspect-ratio: 16 / 10; object-fit: cover; border-radius: .4rem; }
+.thumbnail-dropzone {
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  padding: 1rem;
+  border: 1px dashed #ad8daf;
+  border-radius: .75rem;
+  background: #251828;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.thumbnail-dropzone label { color: #f3acd8; font-weight: 600; cursor: pointer; }
+.thumbnail-dropzone .admin-thumb { display: block; width: 25%; aspect-ratio: 16 / 9; object-fit: contain; }
+.thumbnail-dropzone:hover, .thumbnail-dropzone.is-dragging { border-color: #fcea3f; background: #39243c; }
+.thumbnail-dropzone:focus-within { outline: 2px solid #fcea3f; outline-offset: 3px; }
 .admin .table-dark { --bs-table-bg: #2b1d30; --bs-table-border-color: #49364d; }
 .admin-section { background: #251828; }
 .admin-lecture + .admin-lecture { border-top: 1px solid #49364d; }
