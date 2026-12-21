@@ -23,7 +23,7 @@ function requireAdmin(): void
 $_SESSION['token'] ??= bin2hex(random_bytes(32));
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['token'] ?? null) !== $_SESSION['token']) {
   http_response_code(403);
-  exit('Formulir kedaluwarsa. Muat ulang halaman.');
+  exit('This form has expired. Reload the page.');
 }
 
 function tokenField(): void

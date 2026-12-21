@@ -15,9 +15,9 @@ if (!isset($_SESSION['catalog'])) {
       $lectures = [];
       foreach ($section['materials'] as $material) {
         $content = match ($material['type']) {
-          'video' => "YouTube: $videoId\n" . ($material['start'] ?? 0) . '–' . ($material['end'] ?? 0) . " detik\n" . ($material['description'] ?? ''),
+          'video' => "YouTube: $videoId\n" . ($material['start'] ?? 0) . '–' . ($material['end'] ?? 0) . " seconds\n" . ($material['description'] ?? ''),
           'text' => implode("\n\n", $material['paragraphs'] ?? []) . "\n\n" . ($material['code'] ?? ''),
-          'quiz' => ($material['question'] ?? '') . "\n" . implode("\n", $material['options'] ?? []) . "\nJawaban: " . (($material['answer'] ?? 0) + 1) . "\n" . ($material['explanation'] ?? ''),
+          'quiz' => ($material['question'] ?? '') . "\n" . implode("\n", $material['options'] ?? []) . "\nAnswer: " . (($material['answer'] ?? 0) + 1) . "\n" . ($material['explanation'] ?? ''),
           default => '',
         };
         $lectures[] = ['title' => $material['title'], 'type' => $material['type'], 'content' => trim($content)];

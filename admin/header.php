@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,14 +17,14 @@
         Dimentori
       </a>
       <?php if (!empty($_SESSION['admin'])): ?>
-        <nav class="d-flex gap-3" aria-label="Navigasi admin">
-          <?php foreach (['index.php' => 'Dashboard', 'courses.php' => 'Kursus', 'topics.php' => 'Topik'] as $url => $label): ?>
+        <nav class="d-flex gap-3" aria-label="Admin navigation">
+          <?php foreach (['index.php' => 'Dashboard', 'courses.php' => 'Courses', 'topics.php' => 'Topics'] as $url => $label): ?>
             <a href="<?= $url ?>" <?= ($active ?? '') === $url ? 'aria-current="page"' : '' ?>><?= $label ?></a>
           <?php endforeach; ?>
         </nav>
         <form method="post" action="login.php">
           <?php tokenField(); ?>
-          <button class="btn btn-outline-light btn-sm" name="logout" value="1">Keluar</button>
+          <button class="btn btn-outline-light btn-sm" name="logout" value="1">Log out</button>
         </form>
       <?php endif; ?>
     </div>
