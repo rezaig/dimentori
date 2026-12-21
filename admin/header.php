@@ -12,7 +12,10 @@
 <body class="admin">
   <header class="admin-header">
     <div class="container d-flex flex-wrap align-items-center gap-3 py-3">
-      <a class="admin-brand me-auto" href="index.php">Dimentori <span>Admin</span></a>
+      <a class="navbar-brand logo p-0 me-auto" href="index.php">
+        <img src="../assets/img/logo.png" alt="">
+        Dimentori
+      </a>
       <?php if (!empty($_SESSION['admin'])): ?>
         <nav class="d-flex gap-3" aria-label="Navigasi admin">
           <?php foreach (['index.php' => 'Dashboard', 'courses.php' => 'Kursus', 'topics.php' => 'Topik'] as $url => $label): ?>

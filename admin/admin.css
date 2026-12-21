@@ -2,8 +2,7 @@
 .admin-header { background: #221426; border-bottom: 1px solid #49364d; }
 .admin a { color: #f3acd8; }
 .admin-header a { text-decoration: none; color: #e5d7e6; }
-.admin-header a[aria-current], .admin-brand span { color: #fcea3f; }
-.admin-brand { font-size: 1.25rem; font-weight: 700; }
+.admin-header a[aria-current] { color: #fcea3f; }
 .admin-panel { background: #2b1d30; border: 1px solid #49364d; border-radius: 1rem; padding: clamp(1rem, 3vw, 1.75rem); }
 .admin-muted { color: #d7c6d9; }
 .login-panel { max-width: 28rem; }
