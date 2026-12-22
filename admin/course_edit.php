@@ -18,12 +18,14 @@ $course = $catalog[$id] ?? [
   'image' => 'thumb-1.webp', 'pricing' => 'Free', 'price' => '', 'sections' => [],
 ];
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  if ($id !== '' && isset($_POST['delete'])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
+  if ($id !== '' && ($_POST['delete_confirmation'] ?? '') === 'delete') {
     unset($catalog[$id]);
     notifyAdmin('Course deleted from the demo catalog.', 'courses.php');
   }
-
+  $error = 'Type delete to confirm course deletion.';
+  http_response_code(422);
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
   foreach (['title', 'topic', 'level', 'description', 'price'] as $field) {
     $course[$field] = inputText($_POST, $field);
   }
@@ -119,13 +121,25 @@ require __DIR__ . '/header.php';
 </form>
 <?php if ($id !== ''): ?>
   <details class="admin-panel mt-4">
-    <summary>Delete course</summary>
-    <form method="post" class="mt-3">
-      <?php tokenField(); ?>
-      <p>Delete this course and all its sections and lectures from the demo catalog?</p>
-      <button class="btn btn-outline-danger" name="delete" value="1">Confirm deletion</button>
-    </form>
+    <summary>Danger zone</summary>
+    <div class="d-flex mt-3">
+      <button class="btn btn-outline-danger" id="open-delete-course" type="button">Delete course</button>
+    </div>
   </details>
+  <dialog class="admin-panel delete-dialog" id="delete-course-dialog" aria-labelledby="delete-course-title">
+    <h2 class="h5" id="delete-course-title">Delete course?</h2>
+    <p>This will delete the course and all its sections and lectures from the demo catalog.</p>
+    <form method="post">
+      <?php tokenField(); ?>
+      <label for="delete-confirmation">Type <strong>delete</strong> to confirm.</label>
+      <input class="form-control mt-2" id="delete-confirmation" name="delete_confirmation" type="text"
+        required pattern="delete" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button class="btn btn-outline-light" id="cancel-delete-course" type="button" autofocus>Cancel</button>
+        <button class="btn btn-outline-danger" name="delete" value="1" disabled>Delete course</button>
+      </div>
+    </form>
+  </dialog>
 <?php endif; ?>
 <script src="course_edit.js"></script>
 <?php require __DIR__ . '/footer.php'; ?>

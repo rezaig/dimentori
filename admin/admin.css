@@ -36,3 +36,6 @@
 .thumbnail-dropzone:focus-within { outline: 2px solid #fcea3f; outline-offset: 3px; }
 .admin .table-dark { --bs-table-bg: #2b1d30; --bs-table-border-color: #49364d; }
 .admin-section { background: #251828; }
+
+.delete-dialog { width: min(28rem, calc(100% - 2rem)); color: #fff; }
+.delete-dialog::backdrop { background: rgb(0 0 0 / 65%); }

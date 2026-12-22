@@ -57,7 +57,7 @@ require __DIR__ . '/header.php';
       <input type="hidden" name="original" value="<?= e($topic) ?>">
       <label class="flex-grow-1"><?= e($topic) ?> · <?= $used ?> <?= $used === 1 ? 'course' : 'courses' ?><input class="form-control" name="name" value="<?= e($topic) ?>" maxlength="100" required></label>
       <button class="btn btn-outline-light">Save</button>
-      <?php if (!$used): ?><button class="btn btn-outline-danger" name="delete" value="1" formnovalidate>Delete</button><?php endif; ?>
+      <?php if (!$used): ?><button class="btn btn-outline-danger" name="delete" value="1" data-delete-confirm="Delete this topic?" formnovalidate>Delete</button><?php endif; ?>
     </form>
   <?php endforeach; ?>
 </div>
