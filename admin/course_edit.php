@@ -3,7 +3,6 @@ require __DIR__ . '/catalog.php';
 $active = 'courses.php';
 $id = inputText($_GET, 'id');
 $levels = ['Beginner', 'Intermediate', 'Advanced'];
-$types = ['video' => 'Video', 'text' => 'Text or exercise', 'quiz' => 'Quiz'];
 
 if (array_key_exists('id', $_GET) && !isset($catalog[$id])) {
   http_response_code(404);
@@ -56,18 +55,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $titleValue = inputText($section, 'title');
     $valid = $valid && $titleValue !== '';
-    $lectures = [];
-    foreach ($section['lectures'] as $lecture) {
-      if (!is_array($lecture)) {
-        $valid = false;
-        break;
-      }
-      $lectureTitle = inputText($lecture, 'title');
-      $type = inputText($lecture, 'type');
-      $valid = $valid && $lectureTitle !== '' && isset($types[$type]);
-      $lectures[] = ['title' => $lectureTitle, 'type' => $type, 'content' => inputText($lecture, 'content')];
-    }
-    $course['sections'][] = ['title' => $titleValue, 'lectures' => $lectures];
+    $lectures = normalizeLectures($section['lectures']);
+    $valid = $valid && $lectures !== null;
+    $course['sections'][] = ['title' => $titleValue, 'lectures' => $lectures ?? []];
   }
 
   if ($uploadError || !$valid || $course['title'] === '' || $course['description'] === ''
@@ -79,7 +69,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $course['image'] = $catalog[$id]['image'] ?? 'thumb-1.webp';
     http_response_code(422);
   } else {
-    $catalog[$id ?: 'demo-' . bin2hex(random_bytes(6))] = $course;
+    $id = $id ?: 'demo-' . bin2hex(random_bytes(6));
+    $catalog[$id] = $course;
+    $manageSection = inputText($_POST, 'manage_section');
+    if (ctype_digit($manageSection) && isset($course['sections'][$manageSection])) {
+      go('lectures.php?id=' . rawurlencode($id) . '&section=' . $manageSection);
+    }
+    if (isset($_POST['add_section'])) {
+      notifyAdmin('Section added.', 'course_edit.php?id=' . rawurlencode($id) . '#section-' . array_key_last($course['sections']));
+    }
     notifyAdmin('Course saved in the demo session.', 'courses.php');
   }
 }
@@ -87,11 +85,13 @@ require __DIR__ . '/header.php';
 ?>
 <a href="courses.php">← Courses</a>
 <h1 class="mt-3 mb-4"><?= e($title) ?></h1>
+<?php adminNotice(); ?>
 <?php if (isset($error)): ?><p class="alert alert-danger" role="alert"><?= e($error) ?></p><?php endif; ?>
 <?php if (!$topics): ?><p class="alert alert-warning">Add a topic before saving a course. <a href="topics.php">Manage topics</a></p><?php endif; ?>
 <form method="post" enctype="multipart/form-data" id="course-form">
   <?php tokenField(); ?>
   <input type="hidden" name="sections" id="sections-data" value="<?= e(json_encode($course['sections'])) ?>">
+  <input type="hidden" name="pending_section" id="pending-section" value="<?= isset($error) ? e(inputText($_POST, 'pending_section')) : '-1' ?>">
   <section class="admin-panel mb-3">
     <h2 class="h5 mb-3">Course details</h2>
     <div class="row g-3">
@@ -132,6 +132,7 @@ require __DIR__ . '/header.php';
       <h2 class="h5 mb-0">Curriculum</h2>
       <button class="btn btn-outline-light btn-sm" id="add-section" type="button">Add section</button>
     </div>
+    <p class="admin-muted mt-3 mb-0">Opening Manage lectures saves the course first.</p>
     <p class="admin-muted mt-3 mb-0" id="empty-sections">No sections yet.</p>
     <div id="sections" class="d-grid gap-3 mt-3"></div>
     <noscript><p class="alert alert-warning">Enable JavaScript to edit the curriculum.</p></noscript>
@@ -152,27 +153,18 @@ require __DIR__ . '/header.php';
   </details>
 <?php endif; ?>
 <template id="section-template">
-  <fieldset class="admin-section rounded border border-secondary p-3">
-    <legend class="float-none w-auto h6 px-2">Section</legend>
-    <label class="d-block">Section title<input class="form-control" data-field="title" required></label>
-    <div class="lectures mt-3"></div>
-    <div class="d-flex flex-wrap gap-2 mt-3">
-      <button class="btn btn-outline-light btn-sm add-lecture" type="button">Add lecture</button>
-      <button class="btn btn-outline-danger btn-sm remove-section" type="button">Remove section</button>
+  <details class="admin-section rounded border border-secondary p-3">
+    <summary class="fw-semibold">Section</summary>
+    <div class="mt-3">
+      <label class="d-block">Section title<input class="form-control" data-field="title" required></label>
+      <p class="lecture-count admin-muted mt-3 mb-0"></p>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button class="btn btn-outline-light btn-sm manage-lectures" type="submit" name="manage_section">Manage lectures</button>
+        <button class="btn btn-outline-danger btn-sm remove-section" type="button">Delete section</button>
+        <button class="btn admin-primary btn-sm confirm-section" type="submit" name="add_section" value="1">Add section</button>
+      </div>
     </div>
-  </fieldset>
-</template>
-<template id="lecture-template">
-  <div class="admin-lecture py-3">
-    <div class="row g-2">
-      <label class="col-md-8">Lecture title<input class="form-control" data-field="title" required></label>
-      <label class="col-md-4">Type<select class="form-select" data-field="type">
-        <?php foreach ($types as $value => $label): ?><option value="<?= e($value) ?>"><?= e($label) ?></option><?php endforeach; ?>
-      </select></label>
-      <label class="col-12">Content<textarea class="form-control" rows="3" data-field="content"></textarea></label>
-    </div>
-    <button class="btn btn-outline-danger btn-sm mt-2 remove-lecture" type="button">Remove lecture</button>
-  </div>
+  </details>
 </template>
 <script src="course_edit.js"></script>
 <?php require __DIR__ . '/footer.php'; ?>

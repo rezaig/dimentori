@@ -60,3 +60,29 @@ function inputText(array $input, string $key): string
 {
   return is_string($input[$key] ?? null) ? trim($input[$key]) : '';
 }
+
+function lectureTypes(): array
+{
+  return ['video' => 'Video', 'text' => 'Text or exercise', 'quiz' => 'Quiz'];
+}
+
+function normalizeLectures($items): ?array
+{
+  if (!is_array($items) || !array_is_list($items)) {
+    return null;
+  }
+  $types = lectureTypes();
+  $lectures = [];
+  foreach ($items as $item) {
+    if (!is_array($item)) {
+      return null;
+    }
+    $title = inputText($item, 'title');
+    $type = inputText($item, 'type');
+    if ($title === '' || !isset($types[$type])) {
+      return null;
+    }
+    $lectures[] = ['title' => $title, 'type' => $type, 'content' => inputText($item, 'content')];
+  }
+  return $lectures;
+}

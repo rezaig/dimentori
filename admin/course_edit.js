@@ -1,36 +1,35 @@
 const form = document.querySelector('#course-form');
 const sections = document.querySelector('#sections');
 const data = document.querySelector('#sections-data');
+const pendingSection = document.querySelector('#pending-section');
 const empty = document.querySelector('#empty-sections');
 const addSectionButton = document.querySelector('#add-section');
 const sectionTemplate = document.querySelector('#section-template');
-const lectureTemplate = document.querySelector('#lecture-template');
+const sectionLectures = new WeakMap();
 
 function field(container, name) {
   return container.querySelector('[data-field="' + name + '"]');
 }
 
-function addLecture(section, lecture = {title: '', type: 'video', content: ''}) {
-  const row = lectureTemplate.content.firstElementChild.cloneNode(true);
-  for (const name of ['title', 'type', 'content']) {
-    field(row, name).value = lecture[name];
-  }
-  row.querySelector('.remove-lecture').addEventListener('click', () => {
-    row.remove();
-    section.querySelector('.add-lecture').focus();
-  });
-  section.querySelector('.lectures').append(row);
-  return row;
-}
-
-function addSection(info = {title: '', lectures: []}) {
+function addSection(info, pending = false) {
   const section = sectionTemplate.content.firstElementChild.cloneNode(true);
   field(section, 'title').value = info.title;
-  info.lectures.forEach(lecture => addLecture(section, lecture));
-  section.querySelector('.add-lecture').addEventListener('click', () => {
-    field(addLecture(section), 'title').focus();
-  });
-  section.querySelector('.remove-section').addEventListener('click', () => {
+  sectionLectures.set(section, info.lectures);
+  const count = info.lectures.length;
+  section.querySelector('.lecture-count').textContent = count + (count === 1 ? ' lecture' : ' lectures');
+  const title = field(section, 'title');
+  const summary = section.querySelector('summary');
+  const updateSummary = () => {
+    summary.textContent = title.value.trim() || 'Section';
+  };
+  title.addEventListener('input', updateSummary);
+  updateSummary();
+  const removeButton = section.querySelector('.remove-section');
+  section.querySelector('.manage-lectures').hidden = pending;
+  removeButton.hidden = pending;
+  section.querySelector('.confirm-section').hidden = !pending;
+  section.classList.toggle('pending-section', pending);
+  removeButton.addEventListener('click', () => {
     section.remove();
     empty.hidden = sections.childElementCount > 0;
     addSectionButton.focus();
@@ -40,16 +39,29 @@ function addSection(info = {title: '', lectures: []}) {
   return section;
 }
 
-JSON.parse(data.value).forEach(addSection);
-addSectionButton.addEventListener('click', () => field(addSection(), 'title').focus());
-form.addEventListener('submit', () => {
-  data.value = JSON.stringify(Array.from(sections.children, section => ({
+JSON.parse(data.value).forEach((info, index) => {
+  const card = addSection(info, String(index) === pendingSection.value);
+  card.id = 'section-' + index;
+  card.open = location.hash === '#' + card.id || card.classList.contains('pending-section');
+});
+addSectionButton.addEventListener('click', () => {
+  const card = sections.querySelector('.pending-section') ?? addSection({title: '', lectures: []}, true);
+  card.open = true;
+  field(card, 'title').focus();
+});
+form.addEventListener('invalid', event => {
+  const card = event.target.closest('details');
+  if (card) card.open = true;
+}, true);
+form.addEventListener('submit', event => {
+  const currentSections = Array.from(sections.children);
+  pendingSection.value = currentSections.indexOf(sections.querySelector('.pending-section'));
+  if (event.submitter?.name === 'manage_section') {
+    event.submitter.value = currentSections.indexOf(event.submitter.closest('details'));
+  }
+  data.value = JSON.stringify(currentSections.map(section => ({
     title: field(section, 'title').value,
-    lectures: Array.from(section.querySelector('.lectures').children, lecture => ({
-      title: field(lecture, 'title').value,
-      type: field(lecture, 'type').value,
-      content: field(lecture, 'content').value
-    }))
+    lectures: sectionLectures.get(section)
   })));
 });
 
