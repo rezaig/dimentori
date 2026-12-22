@@ -45,38 +45,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $uploadError = 'The thumbnail could not be read. Try uploading it again.';
     }
   }
-  $sections = json_decode(inputText($_POST, 'sections'), true);
-  $valid = is_array($sections) && array_is_list($sections);
-  $course['sections'] = [];
-  foreach ($valid ? $sections : [] as $section) {
-    if (!is_array($section) || !is_array($section['lectures'] ?? null)) {
-      $valid = false;
-      break;
-    }
-    $titleValue = inputText($section, 'title');
-    $valid = $valid && $titleValue !== '';
-    $lectures = normalizeLectures($section['lectures']);
-    $valid = $valid && $lectures !== null;
-    $course['sections'][] = ['title' => $titleValue, 'lectures' => $lectures ?? []];
-  }
-
-  if ($uploadError || !$valid || $course['title'] === '' || $course['description'] === ''
+  if ($uploadError || $course['title'] === '' || $course['description'] === ''
     || !in_array($course['topic'], $topics, true) || !in_array($course['level'], $levels, true)
     || (($course['pricing'] === 'Paid' || $course['price'] !== '')
       && !preg_match('/^[1-9][0-9]{0,8}$/D', $course['price']))) {
-    $error = $uploadError ?? 'Check the required fields, curriculum titles, and price for paid courses.';
+    $error = $uploadError ?? 'Check the required fields and price for paid courses.';
     $course['thumbnail'] = $catalog[$id]['thumbnail'] ?? null;
     $course['image'] = $catalog[$id]['image'] ?? 'thumb-1.webp';
     http_response_code(422);
   } else {
     $id = $id ?: 'demo-' . bin2hex(random_bytes(6));
     $catalog[$id] = $course;
-    $manageSection = inputText($_POST, 'manage_section');
-    if (ctype_digit($manageSection) && isset($course['sections'][$manageSection])) {
-      go('lectures.php?id=' . rawurlencode($id) . '&section=' . $manageSection);
-    }
-    if (isset($_POST['add_section'])) {
-      notifyAdmin('Section added.', 'course_edit.php?id=' . rawurlencode($id) . '#section-' . array_key_last($course['sections']));
+    if (isset($_POST['manage_curriculum'])) {
+      go('curriculum.php?id=' . rawurlencode($id));
     }
     notifyAdmin('Course saved in the demo session.', 'courses.php');
   }
@@ -90,8 +71,6 @@ require __DIR__ . '/header.php';
 <?php if (!$topics): ?><p class="alert alert-warning">Add a topic before saving a course. <a href="topics.php">Manage topics</a></p><?php endif; ?>
 <form method="post" enctype="multipart/form-data" id="course-form">
   <?php tokenField(); ?>
-  <input type="hidden" name="sections" id="sections-data" value="<?= e(json_encode($course['sections'])) ?>">
-  <input type="hidden" name="pending_section" id="pending-section" value="<?= isset($error) ? e(inputText($_POST, 'pending_section')) : '-1' ?>">
   <section class="admin-panel mb-3">
     <h2 class="h5 mb-3">Course details</h2>
     <div class="row g-3">
@@ -127,16 +106,15 @@ require __DIR__ . '/header.php';
       </div>
     </div>
   </section>
-  <section class="admin-panel mb-3">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <h2 class="h5 mb-0">Curriculum</h2>
-      <button class="btn btn-outline-light btn-sm" id="add-section" type="button">Add section</button>
-    </div>
-    <p class="admin-muted mt-3 mb-0">Opening Manage lectures saves the course first.</p>
-    <p class="admin-muted mt-3 mb-0" id="empty-sections">No sections yet.</p>
-    <div id="sections" class="d-grid gap-3 mt-3"></div>
-    <noscript><p class="alert alert-warning">Enable JavaScript to edit the curriculum.</p></noscript>
-  </section>
+  <?php if ($id !== ''): ?>
+    <section class="admin-panel mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div>
+        <h2 class="h5 mb-1">Curriculum</h2>
+        <p class="admin-muted mb-0">Opening the curriculum saves the course first.</p>
+      </div>
+      <button class="btn btn-outline-light" name="manage_curriculum" value="1">Manage curriculum</button>
+    </section>
+  <?php endif; ?>
   <div class="d-flex flex-wrap gap-2">
     <button class="btn admin-primary">Save course</button>
     <a class="btn btn-outline-light" href="courses.php">Cancel</a>
@@ -152,19 +130,5 @@ require __DIR__ . '/header.php';
     </form>
   </details>
 <?php endif; ?>
-<template id="section-template">
-  <details class="admin-section rounded border border-secondary p-3">
-    <summary class="fw-semibold">Section</summary>
-    <div class="mt-3">
-      <label class="d-block">Section title<input class="form-control" data-field="title" required></label>
-      <p class="lecture-count admin-muted mt-3 mb-0"></p>
-      <div class="d-flex flex-wrap gap-2 mt-3">
-        <button class="btn btn-outline-light btn-sm manage-lectures" type="submit" name="manage_section">Manage lectures</button>
-        <button class="btn btn-outline-danger btn-sm remove-section" type="button">Delete section</button>
-        <button class="btn admin-primary btn-sm confirm-section" type="submit" name="add_section" value="1">Add section</button>
-      </div>
-    </div>
-  </details>
-</template>
 <script src="course_edit.js"></script>
 <?php require __DIR__ . '/footer.php'; ?>

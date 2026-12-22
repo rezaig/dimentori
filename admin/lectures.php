@@ -3,7 +3,7 @@ require __DIR__ . '/catalog.php';
 $active = 'courses.php';
 $id = inputText($_GET, 'id');
 $sectionIndex = inputText($_GET, 'section');
-$courseUrl = 'course_edit.php?id=' . rawurlencode($id);
+$curriculumUrl = 'curriculum.php?id=' . rawurlencode($id);
 $section = ctype_digit($sectionIndex) ? ($catalog[$id]['sections'][$sectionIndex] ?? null) : null;
 $title = $section === null ? 'Section not found' : 'Manage lectures';
 
@@ -35,7 +35,7 @@ if ($section === null):
   <h1>Section not found</h1>
   <a href="courses.php">Back to courses</a>
 <?php else: ?>
-  <a href="<?= e($courseUrl) ?>">← Back to course</a>
+  <a href="<?= e($curriculumUrl) ?>">← Back to curriculum</a>
   <h1 class="mt-3">Manage lectures</h1>
   <p class="admin-muted mb-4"><?= e($catalog[$id]['title']) ?> · <?= e($section['title']) ?></p>
   <?php adminNotice(); ?>

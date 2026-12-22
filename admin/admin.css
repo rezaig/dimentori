@@ -1,7 +1,7 @@
 .admin { color-scheme: dark; }
 .admin-header { background: #221426; border-bottom: 1px solid #49364d; }
 .admin a { color: #f3acd8; }
-.admin .remove-lecture {
+.admin .remove-lecture, .admin .remove-section {
   --bs-btn-color: #f3acd8;
   --bs-btn-hover-color: #f3acd8;
   --bs-btn-active-color: #f3acd8;
