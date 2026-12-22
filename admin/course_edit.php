@@ -108,10 +108,7 @@ require __DIR__ . '/header.php';
   </section>
   <?php if ($id !== ''): ?>
     <section class="admin-panel mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
-      <div>
-        <h2 class="h5 mb-1">Curriculum</h2>
-        <p class="admin-muted mb-0">Opening the curriculum saves the course first.</p>
-      </div>
+      <h2 class="h5 mb-0">Curriculum</h2>
       <button class="btn btn-outline-light" name="manage_curriculum" value="1">Manage curriculum</button>
     </section>
   <?php endif; ?>
