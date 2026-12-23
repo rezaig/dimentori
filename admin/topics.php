@@ -48,15 +48,15 @@ require __DIR__ . '/header.php';
 <?php if (isset($error)): ?><p class="alert alert-danger" role="alert"><?= e($error) ?></p><?php endif; ?>
 <div class="admin-panel mb-3">
   <h2 class="h5"><?= $isEditing ? 'Edit topic' : 'Add topic' ?></h2>
-  <form method="post" class="d-grid gap-2">
+  <form method="post" class="d-flex align-items-end gap-2">
     <?php tokenField(); ?>
     <?php if ($isEditing): ?>
       <input type="hidden" name="original" value="<?= e($editTopic) ?>">
     <?php endif; ?>
     <label class="flex-grow-1">Topic name<input class="form-control" name="name" value="<?= e($name ?? ($isEditing ? $editTopic : '')) ?>" maxlength="100" required></label>
-    <div class="d-flex gap-2">
-    <button class="btn admin-primary"><?= $isEditing ? 'Save' : 'Add' ?></button>
-    <?php if ($isEditing): ?><a class="btn btn-outline-light" href="topics.php">Cancel</a><?php endif; ?>
+    <div class="d-flex justify-content-end gap-2">
+      <button class="btn admin-primary"><?= $isEditing ? 'Save' : 'Add' ?></button>
+      <?php if ($isEditing): ?><a class="btn btn-outline-light" href="topics.php">Cancel</a><?php endif; ?>
     </div>
   </form>
 </div>

@@ -28,7 +28,7 @@ for (const select of document.querySelectorAll('[data-tag-select]')) {
 
       const remove = document.createElement('button');
       remove.type = 'button';
-      remove.className = 'btn btn-link text-white p-0 border-0 lh-1';
+      remove.className = 'btn btn-link text-white text-decoration-none p-0 border-0 lh-1';
       remove.textContent = '×';
       remove.setAttribute('aria-label', 'Remove ' + option.text);
       remove.addEventListener('click', () => {

@@ -93,14 +93,14 @@ require __DIR__ . '/header.php';
           <small id="thumbnail-filename" aria-live="polite" hidden></small>
         </div>
       </div>
-      <label class="col-6">Category<select class="form-select" name="category" id="course-category" required>
+      <label class="col-6">Category<select class="form-select mt-2" name="category" id="course-category" required>
         <option value="">Select a category</option>
         <?php foreach ($categories as $category): ?>
           <option value="<?= e($category) ?>" <?= $category === $course['category'] ? 'selected' : '' ?>><?= e($category) ?></option>
         <?php endforeach; ?>
       </select></label>
-      <fieldset class="col-12">
-        <legend class="fs-6">Topics</legend>
+      <fieldset class="col-6">
+        <legend class="fs-6 mb-2">Topics</legend>
         <select class="form-select" name="topics[]" multiple aria-label="Topics"
           data-tag-select="Add a topic">
           <?php foreach ($topics as $topic): ?>
