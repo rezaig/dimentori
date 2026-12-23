@@ -36,6 +36,22 @@ if (!isset($_SESSION['catalog'])) {
 }
 $catalog =& $_SESSION['catalog'];
 $topics =& $_SESSION['topics'];
+if (!isset($_SESSION['categories'])) {
+  $_SESSION['categories'] = ['Programming'];
+  foreach ($catalog as &$course) {
+    $course['category'] = 'Programming';
+    $course['topics'] = [$course['topic']];
+    unset($course['topic']);
+  }
+  unset($course);
+}
+$categories =& $_SESSION['categories'];
+
+function inputChoices(array $input, string $key): array
+{
+  $values = $input[$key] ?? [];
+  return is_array($values) ? array_values(array_unique(array_filter($values, 'is_string'))) : [];
+}
 
 function thumbnailSource(array $course): string
 {

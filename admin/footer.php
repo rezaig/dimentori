@@ -15,5 +15,6 @@
     </form>
   </dialog>
   <script src="delete_confirmation.js"></script>
+  <script src="tag_select.js"></script>
 </body>
 </html>

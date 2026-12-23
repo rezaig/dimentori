@@ -1,7 +1,7 @@
 .admin { color-scheme: dark; }
 .admin-header { background: #221426; border-bottom: 1px solid #49364d; }
 .admin a:not(.btn, .admin-header a) { color: #f3acd8; }
-.admin .remove-lecture, .admin .remove-section, .admin .remove-topic {
+.admin .remove-lecture, .admin .remove-section, .admin .remove-topic, .admin .remove-category {
   --bs-btn-color: #f3acd8;
   text-underline-offset: .3em;
 }
@@ -50,3 +50,4 @@
 
 .delete-dialog { width: min(28rem, calc(100% - 2rem)); color: #fff; }
 .delete-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.admin [data-tag-select][hidden] { display: none; }

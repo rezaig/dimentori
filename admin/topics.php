@@ -3,12 +3,19 @@ require __DIR__ . '/catalog.php';
 $active = 'topics.php';
 $title = 'Topics';
 
+$usedTopics = [];
+foreach ($catalog as $course) {
+  foreach ($course['topics'] as $topic) {
+    $usedTopics[$topic] = true;
+  }
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $original = inputText($_POST, 'original');
   $name = inputText($_POST, 'name');
   $index = array_search($original, $topics, true);
   if (isset($_POST['delete'])) {
-    if ($index === false || in_array($original, array_column($catalog, 'topic'), true)) {
+    if ($index === false || isset($usedTopics[$original])) {
       $error = 'Remove this topic from its courses before deleting it.';
     } else {
       array_splice($topics, $index, 1);
@@ -24,9 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
       $topics[$index] = $name;
       foreach ($catalog as &$course) {
-        if ($course['topic'] === $original) {
-          $course['topic'] = $name;
-        }
+        $course['topics'] = array_map(static fn($topic) => $topic === $original ? $name : $topic, $course['topics']);
       }
       unset($course);
     }
@@ -43,14 +48,16 @@ require __DIR__ . '/header.php';
 <?php if (isset($error)): ?><p class="alert alert-danger" role="alert"><?= e($error) ?></p><?php endif; ?>
 <div class="admin-panel mb-3">
   <h2 class="h5"><?= $isEditing ? 'Edit topic' : 'Add topic' ?></h2>
-  <form method="post" class="d-flex flex-wrap align-items-end gap-2">
+  <form method="post" class="d-grid gap-2">
     <?php tokenField(); ?>
     <?php if ($isEditing): ?>
       <input type="hidden" name="original" value="<?= e($editTopic) ?>">
     <?php endif; ?>
     <label class="flex-grow-1">Topic name<input class="form-control" name="name" value="<?= e($name ?? ($isEditing ? $editTopic : '')) ?>" maxlength="100" required></label>
+    <div class="d-flex gap-2">
     <button class="btn admin-primary"><?= $isEditing ? 'Save' : 'Add' ?></button>
     <?php if ($isEditing): ?><a class="btn btn-outline-light" href="topics.php">Cancel</a><?php endif; ?>
+    </div>
   </form>
 </div>
 <div class="admin-panel">
@@ -58,12 +65,11 @@ require __DIR__ . '/header.php';
   <?php if (!$topics): ?>
     <p class="mb-0">No topics yet.</p>
   <?php else: ?>
-    <?php $usedTopics = array_column($catalog, 'topic'); ?>
     <div class="table-responsive">
       <table class="table table-dark align-middle mb-0">
         <tbody>
           <?php foreach ($topics as $topic): ?>
-            <?php $used = in_array($topic, $usedTopics, true); ?>
+            <?php $used = isset($usedTopics[$topic]); ?>
             <tr>
               <th scope="row"><?= e($topic) ?></th>
               <td class="text-nowrap">

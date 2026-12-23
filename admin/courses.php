@@ -15,7 +15,7 @@ require __DIR__ . '/header.php';
   <?php else: ?>
     <div class="table-responsive">
       <table class="table table-dark align-middle mb-0">
-        <thead><tr><th scope="col"><span class="visually-hidden">Course</span></th><th scope="col">Topic</th><th scope="col">Level</th><th scope="col">Price</th><th scope="col">Content</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+        <thead><tr><th scope="col"><span class="visually-hidden">Course</span></th><th scope="col">Category</th><th scope="col">Topics</th><th scope="col">Level</th><th scope="col">Price</th><th scope="col">Content</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
         <tbody>
           <?php foreach ($catalog as $id => $course): ?>
             <?php
@@ -27,7 +27,7 @@ require __DIR__ . '/header.php';
                 <img class="admin-thumb" src="<?= e(thumbnailSource($course)) ?>" alt="">
                 <span><?= e($course['title']) ?></span>
               </div></th>
-              <td><?= e($course['topic']) ?></td><td><?= e($course['level']) ?></td>
+              <td><?= e($course['category']) ?></td><td><?= e(implode(', ', $course['topics'])) ?></td><td><?= e($course['level']) ?></td>
               <td class="text-nowrap"><?= $course['pricing'] === 'Free' ? 'Free' : ($course['price'] === '' ? 'Not set' : 'Rp ' . number_format((int) $course['price'], 0, ',', '.')) ?></td>
               <td><?= $sectionCount ?> <?= $sectionCount === 1 ? 'section' : 'sections' ?><br><?= $lectureCount ?> <?= $lectureCount === 1 ? 'lecture' : 'lectures' ?></td>
               <td><a class="btn btn-sm btn-outline-light" href="course_edit.php?id=<?= e($id) ?>" aria-label="Edit <?= e($course['title']) ?>">Edit</a></td>
