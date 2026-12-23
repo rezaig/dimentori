@@ -18,7 +18,7 @@ if ($course === null) {
   $action = inputText($_POST, 'section_action');
   $sectionTitle = inputText($_POST, 'title');
 
-  if ($action === 'delete' && $exists) {
+  if ($action === 'delete' && $exists && ($_POST['delete_confirmation'] ?? '') === 'delete') {
     array_splice($sections, (int) $index, 1);
     notifyAdmin('Section deleted.', $curriculumUrl);
   }
@@ -33,7 +33,9 @@ if ($course === null) {
     $newTitle = $sectionTitle;
     $showNewSection = true;
   }
-  $error = 'The section could not be updated. Enter a section title and try again.';
+  $error = $action === 'delete' && $exists
+    ? 'Type delete to confirm section deletion.'
+    : 'The section could not be updated. Enter a section title and try again.';
   http_response_code(422);
 }
 
@@ -67,7 +69,7 @@ require __DIR__ . '/header.php';
             <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
               <a class="btn btn-outline-light btn-sm" href="lectures.php?id=<?= e(rawurlencode($id)) ?>&amp;section=<?= $index ?>">Manage lectures</a>
               <button class="btn admin-primary btn-sm" name="section_action" value="save">Save section</button>
-              <button class="btn btn-link btn-sm text-decoration-underline ms-auto remove-section" name="section_action" value="delete" formnovalidate>Delete section</button>
+              <button class="btn btn-link btn-sm text-decoration-underline ms-auto remove-section" name="section_action" value="delete" data-delete-requires-text data-delete-confirm="Delete this section and all its lectures?" formnovalidate>Delete section</button>
             </div>
           </form>
         </details>

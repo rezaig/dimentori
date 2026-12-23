@@ -42,7 +42,7 @@ if ($section === null):
   <?php if (isset($error)): ?><p class="alert alert-danger" role="alert"><?= e($error) ?></p><?php endif; ?>
   <form method="post" id="lecture-form">
     <?php tokenField(); ?>
-    <input type="hidden" name="lectures" id="lectures-data" value="<?= e(json_encode($section['lectures'])) ?>">
+    <input type="hidden" name="lectures" id="lectures-data" value="<?= e(json_encode(array_map('lectureEditorData', $section['lectures']))) ?>">
     <input type="hidden" name="lecture_index" id="lecture-index">
     <input type="hidden" name="lecture" id="lecture-data">
     <section class="admin-panel mb-3">
@@ -63,12 +63,37 @@ if ($section === null):
         <label class="col-md-4">Type<select class="form-select" data-field="type">
           <?php foreach (lectureTypes() as $value => $label): ?><option value="<?= e($value) ?>"><?= e($label) ?></option><?php endforeach; ?>
         </select></label>
-        <label class="col-12">Content<textarea class="form-control" rows="3" data-field="content"></textarea></label>
+        <label class="col-md-6" data-types="video">YouTube ID
+          <input class="form-control" data-field="youtube_id">
+        </label>
+        <label class="col-md-6" data-types="video">Video duration (seconds)
+          <input class="form-control" type="number" min="0" step="1" data-field="duration">
+        </label>
+        <label class="col-12" data-types="video text">Content<textarea class="form-control" rows="3" data-field="content"></textarea></label>
+        <label class="col-12" data-types="quiz">Question
+          <textarea class="form-control" rows="2" data-field="question"></textarea>
+        </label>
+        <?php foreach (str_split('ABCD') as $option): ?>
+          <label class="col-md-6" data-types="quiz">Option <?= $option ?>
+            <input class="form-control" data-field="option_<?= strtolower($option) ?>">
+          </label>
+        <?php endforeach; ?>
+        <label class="col-12" data-types="quiz">Answer
+          <select class="form-select" data-field="answer">
+            <option value="">Select an option</option>
+            <?php foreach (str_split('ABCD') as $option): ?>
+              <option value="<?= $option ?>"><?= $option ?></option>
+            <?php endforeach; ?>
+          </select>
+        </label>
+        <label class="col-12" data-types="quiz">Explanation
+          <textarea class="form-control" rows="3" data-field="explanation"></textarea>
+        </label>
       </div>
       <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
         <button class="btn admin-primary btn-sm" type="submit" name="lecture_action" value="save" formnovalidate>Save lecture</button>
         <button class="btn btn-outline-light btn-sm cancel-lecture" type="button">Cancel</button>
-        <button class="btn btn-link btn-sm text-decoration-underline ms-auto remove-lecture" type="submit" name="lecture_action" value="remove" formnovalidate>Remove lecture</button>
+        <button class="btn btn-link btn-sm text-decoration-underline ms-auto remove-lecture" type="submit" name="lecture_action" value="remove" data-delete-confirm="Remove this lecture?" formnovalidate>Remove lecture</button>
       </div>
     </div>
   </details>

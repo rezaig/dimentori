@@ -9,15 +9,23 @@ function field(row, name) {
   return row.querySelector('[data-field="' + name + '"]');
 }
 
-const lectureFields = ['title', 'type', 'content'];
-
 function addLecture(lecture, index = 'new') {
   const pending = index === 'new';
   const row = lectureTemplate.content.firstElementChild.cloneNode(true);
   row.dataset.index = index;
-  const restore = () => {
-    for (const name of lectureFields) field(row, name).value = lecture[name];
+  const fields = row.querySelectorAll('[data-field]');
+  const type = field(row, 'type');
+  const updateFields = () => {
+    for (const label of row.querySelectorAll('[data-types]')) {
+      label.hidden = !label.dataset.types.split(' ').includes(type.value);
+      label.querySelector('[data-field]').disabled = label.hidden;
+    }
   };
+  const restore = () => {
+    for (const input of fields) input.value = lecture[input.dataset.field] ?? '';
+    updateFields();
+  };
+  type.addEventListener('change', updateFields);
   restore();
   const title = field(row, 'title');
   const summary = row.querySelector('summary');
@@ -63,17 +71,19 @@ form.addEventListener('submit', event => {
     event.preventDefault();
     return;
   }
+  const fields = [...row.querySelectorAll('[data-field]:enabled')];
   if (button.value === 'save') {
     const title = field(row, 'title');
-    if (!title.value.trim()) {
+    title.value = title.value.trim();
+    const invalid = fields.find(input => !input.validity.valid);
+    if (invalid) {
       event.preventDefault();
-      title.value = '';
-      title.reportValidity();
+      invalid.reportValidity();
       return;
     }
+    document.querySelector('#lecture-data').value = JSON.stringify(
+      Object.fromEntries(fields.map(input => [input.dataset.field, input.value]))
+    );
   }
   document.querySelector('#lecture-index').value = row.dataset.index;
-  document.querySelector('#lecture-data').value = JSON.stringify(
-    Object.fromEntries(lectureFields.map(name => [name, field(row, name).value]))
-  );
 });

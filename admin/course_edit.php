@@ -14,19 +14,22 @@ if (array_key_exists('id', $_GET) && !isset($catalog[$id])) {
 }
 $title = $id === '' ? 'Add course' : 'Edit course';
 $course = $catalog[$id] ?? [
-  'title' => '', 'topic' => '', 'level' => 'Beginner', 'description' => '',
+  'title' => '', 'category' => '', 'topics' => [], 'level' => 'Beginner', 'description' => '',
   'image' => 'thumb-1.webp', 'pricing' => 'Free', 'price' => '', 'sections' => [],
 ];
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  if ($id !== '' && isset($_POST['delete'])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
+  if ($id !== '' && ($_POST['delete_confirmation'] ?? '') === 'delete') {
     unset($catalog[$id]);
     notifyAdmin('Course deleted from the demo catalog.', 'courses.php');
   }
-
-  foreach (['title', 'topic', 'level', 'description', 'price'] as $field) {
+  $error = 'Type delete to confirm course deletion.';
+  http_response_code(422);
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  foreach (['title', 'category', 'level', 'description', 'price'] as $field) {
     $course[$field] = inputText($_POST, $field);
   }
+  $course['topics'] = inputChoices($_POST, 'topics');
   $course['pricing'] = ($_POST['free_course'] ?? '') === '1' ? 'Free' : 'Paid';
   $upload = $_FILES['thumbnail'] ?? null;
   $uploadError = null;
@@ -45,11 +48,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $uploadError = 'The thumbnail could not be read. Try uploading it again.';
     }
   }
+  $invalidClassification = !in_array($course['category'], $categories, true) || !$course['topics']
+    || array_diff($course['topics'], $topics);
   if ($uploadError || $course['title'] === '' || $course['description'] === ''
-    || !in_array($course['topic'], $topics, true) || !in_array($course['level'], $levels, true)
+    || $invalidClassification || !in_array($course['level'], $levels, true)
     || (($course['pricing'] === 'Paid' || $course['price'] !== '')
       && !preg_match('/^[1-9][0-9]{0,8}$/D', $course['price']))) {
-    $error = $uploadError ?? 'Check the required fields and price for paid courses.';
+    $error = $uploadError ?? ($invalidClassification
+      ? 'Select a category and at least one topic.'
+      : 'Check the required fields and price for paid courses.');
     $course['thumbnail'] = $catalog[$id]['thumbnail'] ?? null;
     $course['image'] = $catalog[$id]['image'] ?? 'thumb-1.webp';
     http_response_code(422);
@@ -86,12 +93,22 @@ require __DIR__ . '/header.php';
           <small id="thumbnail-filename" aria-live="polite" hidden></small>
         </div>
       </div>
-      <label class="col-6">Topic<select class="form-select" name="topic" required>
-        <option value="">Select a topic</option>
-        <?php foreach ($topics as $topic): ?>
-          <option <?= $topic === $course['topic'] ? 'selected' : '' ?>><?= e($topic) ?></option>
+      <label class="col-6">Category<select class="form-select mt-2" name="category" id="course-category" required>
+        <option value="">Select a category</option>
+        <?php foreach ($categories as $category): ?>
+          <option value="<?= e($category) ?>" <?= $category === $course['category'] ? 'selected' : '' ?>><?= e($category) ?></option>
         <?php endforeach; ?>
       </select></label>
+      <fieldset class="col-6">
+        <legend class="fs-6 mb-2">Topics</legend>
+        <select class="form-select" name="topics[]" multiple aria-label="Topics"
+          data-tag-select="Add a topic">
+          <?php foreach ($topics as $topic): ?>
+            <option value="<?= e($topic) ?>"
+              <?= in_array($topic, $course['topics'], true) ? 'selected' : '' ?>><?= e($topic) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </fieldset>
       <label class="col-6">Level<select class="form-select" name="level">
         <?php foreach ($levels as $level): ?>
           <option <?= $level === $course['level'] ? 'selected' : '' ?>><?= e($level) ?></option>
@@ -119,13 +136,25 @@ require __DIR__ . '/header.php';
 </form>
 <?php if ($id !== ''): ?>
   <details class="admin-panel mt-4">
-    <summary>Delete course</summary>
-    <form method="post" class="mt-3">
-      <?php tokenField(); ?>
-      <p>Delete this course and all its sections and lectures from the demo catalog?</p>
-      <button class="btn btn-outline-danger" name="delete" value="1">Confirm deletion</button>
-    </form>
+    <summary>Danger zone</summary>
+    <div class="d-flex mt-3">
+      <button class="btn btn-outline-danger" id="open-delete-course" type="button">Delete course</button>
+    </div>
   </details>
+  <dialog class="admin-panel delete-dialog" id="delete-course-dialog" aria-labelledby="delete-course-title">
+    <h2 class="h5" id="delete-course-title">Delete course?</h2>
+    <p>This will delete the course and all its sections and lectures from the demo catalog.</p>
+    <form method="post">
+      <?php tokenField(); ?>
+      <label for="delete-confirmation">Type <strong>delete</strong> to confirm.</label>
+      <input class="form-control mt-2" id="delete-confirmation" name="delete_confirmation" type="text"
+        required pattern="delete" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button class="btn btn-outline-light" id="cancel-delete-course" type="button" autofocus>Cancel</button>
+        <button class="btn btn-outline-danger" name="delete" value="1" disabled>Delete course</button>
+      </div>
+    </form>
+  </dialog>
 <?php endif; ?>
 <script src="course_edit.js"></script>
 <?php require __DIR__ . '/footer.php'; ?>
