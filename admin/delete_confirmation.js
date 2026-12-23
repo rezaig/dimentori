@@ -1,4 +1,6 @@
 const sharedDeleteDialog = document.querySelector('#delete-dialog');
+const deleteTitle = document.querySelector('#delete-dialog-title');
+const deleteCancelButton = sharedDeleteDialog.querySelector('button[value="cancel"]');
 const deleteMessage = document.querySelector('#delete-dialog-message');
 const deleteField = document.querySelector('#delete-dialog-field');
 const deleteInput = document.querySelector('#delete-dialog-confirmation');
@@ -23,7 +25,11 @@ document.addEventListener('submit', event => {
   deleteInput.disabled = !requiresText;
   deleteInput.required = requiresText;
   deleteInput.value = '';
-  deleteConfirmButton.disabled = requiresText;
+  const blocked = submitter.hasAttribute('data-delete-blocked');
+  deleteTitle.textContent = blocked ? 'Topic in use' : 'Confirm deletion';
+  deleteCancelButton.textContent = blocked ? 'Close' : 'Cancel';
+  deleteConfirmButton.hidden = blocked;
+  deleteConfirmButton.disabled = requiresText || blocked;
   deleteMessage.textContent = message;
   sharedDeleteDialog.returnValue = '';
   sharedDeleteDialog.showModal();
@@ -33,7 +39,7 @@ sharedDeleteDialog.addEventListener('close', () => {
   const submitter = pendingSubmitter;
   pendingSubmitter = null;
   const form = submitter?.form;
-  if (sharedDeleteDialog.returnValue !== 'confirm' || !form) return;
+  if (sharedDeleteDialog.returnValue !== 'confirm' || !form || submitter.hasAttribute('data-delete-blocked')) return;
 
   const confirmation = document.createElement('input');
   if (!deleteInput.disabled) {

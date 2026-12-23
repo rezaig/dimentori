@@ -63,7 +63,29 @@ function inputText(array $input, string $key): string
 
 function lectureTypes(): array
 {
-  return ['video' => 'Video', 'text' => 'Text or exercise', 'quiz' => 'Quiz'];
+  return ['video' => 'Video', 'text' => 'Text', 'quiz' => 'Quiz'];
+}
+
+function lectureEditorData(array $lecture): array
+{
+  $content = $lecture['content'] ?? '';
+  if ($lecture['type'] === 'video' && !isset($lecture['youtube_id'])
+    && preg_match('/\AYouTube: ([^\n]*)\n(\d+)–(\d+) seconds(?:\n|\z)(.*)\z/s', $content, $parts)) {
+    $lecture['youtube_id'] = $parts[1];
+    $lecture['duration'] = max(0, (int) $parts[3] - (int) $parts[2]);
+    $lecture['content'] = $parts[4];
+  }
+  if ($lecture['type'] === 'quiz' && !isset($lecture['question'])) {
+    $parts = explode("\n", $content, 7);
+    if (count($parts) >= 6 && preg_match('/\AAnswer: ([1-4])\z/', $parts[5], $answer)) {
+      [$lecture['question'], $lecture['option_a'], $lecture['option_b'], $lecture['option_c'], $lecture['option_d']] = $parts;
+      $lecture['answer'] = 'ABCD'[(int) $answer[1] - 1];
+      $lecture['explanation'] = $parts[6] ?? '';
+    } else {
+      $lecture['question'] = $content;
+    }
+  }
+  return $lecture;
 }
 
 function normalizeLectures($items): ?array
@@ -82,7 +104,20 @@ function normalizeLectures($items): ?array
     if ($title === '' || !isset($types[$type])) {
       return null;
     }
-    $lectures[] = ['title' => $title, 'type' => $type, 'content' => inputText($item, 'content')];
+    $lecture = ['title' => $title, 'type' => $type];
+    $fields = match ($type) {
+      'video' => ['youtube_id', 'duration', 'content'],
+      'text' => ['content'],
+      'quiz' => ['question', 'option_a', 'option_b', 'option_c', 'option_d', 'answer', 'explanation'],
+    };
+    foreach ($fields as $field) {
+      $lecture[$field] = inputText($item, $field);
+    }
+    if (($type === 'video' && $lecture['duration'] !== '' && !ctype_digit($lecture['duration']))
+      || ($type === 'quiz' && !in_array($lecture['answer'], ['', 'A', 'B', 'C', 'D'], true))) {
+      return null;
+    }
+    $lectures[] = $lecture;
   }
   return $lectures;
 }

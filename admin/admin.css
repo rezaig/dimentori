@@ -1,10 +1,8 @@
 .admin { color-scheme: dark; }
 .admin-header { background: #221426; border-bottom: 1px solid #49364d; }
-.admin a { color: #f3acd8; }
-.admin .remove-lecture, .admin .remove-section {
+.admin a:not(.btn, .admin-header a) { color: #f3acd8; }
+.admin .remove-lecture, .admin .remove-section, .admin .remove-topic {
   --bs-btn-color: #f3acd8;
-  --bs-btn-hover-color: #f3acd8;
-  --bs-btn-active-color: #f3acd8;
   text-underline-offset: .3em;
 }
 .admin-header a { text-decoration: none; color: #e5d7e6; }
@@ -12,8 +10,21 @@
 .admin-panel { background: #2b1d30; border: 1px solid #49364d; border-radius: 1rem; padding: clamp(1rem, 3vw, 1.75rem); }
 .admin-muted { color: #d7c6d9; }
 .login-panel { max-width: 28rem; }
-.admin .admin-primary { background: #fcea3f; border-color: #fcea3f; color: #231824; font-weight: 600; }
-.admin .admin-primary:hover { background: #fff17c; border-color: #fff17c; }
+.admin .admin-primary {
+  --bs-btn-bg: #fcea3f;
+  --bs-btn-border-color: #fcea3f;
+  --bs-btn-color: #231824;
+  font-weight: 600;
+}
+.admin .btn {
+  --bs-btn-hover-color: var(--bs-btn-color);
+  --bs-btn-hover-bg: var(--bs-btn-bg);
+  --bs-btn-hover-border-color: var(--bs-btn-border-color);
+  --bs-btn-active-color: var(--bs-btn-color);
+  --bs-btn-active-bg: var(--bs-btn-bg);
+  --bs-btn-active-border-color: var(--bs-btn-border-color);
+  --bs-btn-active-shadow: none;
+}
 .admin .form-control, .admin .form-select { background-color: #201424; border-color: #785f7b; color: #fff; }
 .admin label > .form-control, .admin label > .form-select { margin-top: .35rem; }
 .admin summary { cursor: pointer; }

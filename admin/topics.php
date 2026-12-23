@@ -33,6 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     notifyAdmin('Topic saved.', 'topics.php');
   }
 }
+$editTopic = inputText($_GET, 'edit');
+$isEditing = in_array($editTopic, $topics, true);
 require __DIR__ . '/header.php';
 ?>
 <h1>Topics</h1>
@@ -40,25 +42,43 @@ require __DIR__ . '/header.php';
 <?php adminNotice(); ?>
 <?php if (isset($error)): ?><p class="alert alert-danger" role="alert"><?= e($error) ?></p><?php endif; ?>
 <div class="admin-panel mb-3">
-  <h2 class="h5">Add topic</h2>
+  <h2 class="h5"><?= $isEditing ? 'Edit topic' : 'Add topic' ?></h2>
   <form method="post" class="d-flex flex-wrap align-items-end gap-2">
     <?php tokenField(); ?>
-    <label class="flex-grow-1">Topic name<input class="form-control" name="name" maxlength="100" required></label>
-    <button class="btn admin-primary">Add</button>
+    <?php if ($isEditing): ?>
+      <input type="hidden" name="original" value="<?= e($editTopic) ?>">
+    <?php endif; ?>
+    <label class="flex-grow-1">Topic name<input class="form-control" name="name" value="<?= e($name ?? ($isEditing ? $editTopic : '')) ?>" maxlength="100" required></label>
+    <button class="btn admin-primary"><?= $isEditing ? 'Save' : 'Add' ?></button>
+    <?php if ($isEditing): ?><a class="btn btn-outline-light" href="topics.php">Cancel</a><?php endif; ?>
   </form>
 </div>
 <div class="admin-panel">
   <h2 class="h5 mb-3">Topic list</h2>
-  <?php if (!$topics): ?><p class="mb-0">No topics yet.</p><?php endif; ?>
-  <?php foreach ($topics as $topic): ?>
-    <?php $used = count(array_keys(array_column($catalog, 'topic'), $topic, true)); ?>
-    <form method="post" class="d-flex flex-wrap align-items-end gap-2 mb-3">
-      <?php tokenField(); ?>
-      <input type="hidden" name="original" value="<?= e($topic) ?>">
-      <label class="flex-grow-1"><?= e($topic) ?> · <?= $used ?> <?= $used === 1 ? 'course' : 'courses' ?><input class="form-control" name="name" value="<?= e($topic) ?>" maxlength="100" required></label>
-      <button class="btn btn-outline-light">Save</button>
-      <?php if (!$used): ?><button class="btn btn-outline-danger" name="delete" value="1" data-delete-confirm="Delete this topic?" formnovalidate>Delete</button><?php endif; ?>
-    </form>
-  <?php endforeach; ?>
+  <?php if (!$topics): ?>
+    <p class="mb-0">No topics yet.</p>
+  <?php else: ?>
+    <?php $usedTopics = array_column($catalog, 'topic'); ?>
+    <div class="table-responsive">
+      <table class="table table-dark align-middle mb-0">
+        <tbody>
+          <?php foreach ($topics as $topic): ?>
+            <?php $used = in_array($topic, $usedTopics, true); ?>
+            <tr>
+              <th scope="row"><?= e($topic) ?></th>
+              <td class="text-nowrap">
+                <form method="post" action="topics.php" class="d-flex gap-2">
+                  <?php tokenField(); ?>
+                  <input type="hidden" name="original" value="<?= e($topic) ?>">
+                  <a class="btn btn-sm btn-outline-light" href="topics.php?edit=<?= rawurlencode($topic) ?>" aria-label="Edit <?= e($topic) ?>">Edit</a>
+                  <button class="btn btn-link btn-sm text-decoration-underline remove-topic" name="delete" value="1" data-delete-confirm="<?= $used ? 'This topic is still used by a course.' : 'Delete this topic?' ?>" aria-label="Delete <?= e($topic) ?>" <?= $used ? 'data-delete-blocked' : '' ?>>Delete</button>
+                </form>
+              </td>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+  <?php endif; ?>
 </div>
 <?php require __DIR__ . '/footer.php'; ?>
