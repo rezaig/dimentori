@@ -15,7 +15,7 @@ if ($section === null) {
   $index = inputText($_POST, 'lecture_index');
   $exists = ctype_digit($index) && isset($lectures[$index]);
   $action = inputText($_POST, 'lecture_action');
-  if ($action === 'remove' && $exists && ($_POST['delete_confirmation'] ?? '') === 'delete') {
+  if ($action === 'remove' && $exists) {
     array_splice($lectures, (int) $index, 1);
     notifyAdmin('Lecture removed.', $lectureUrl);
   }
@@ -25,9 +25,7 @@ if ($section === null) {
     $lectures[$index] = $lecture[0];
     notifyAdmin('Lecture saved.', $lectureUrl . '#lecture-' . $index);
   }
-  $error = $action === 'remove' && $exists
-    ? 'Type delete to confirm lecture deletion.'
-    : 'The lecture could not be updated. Check its title and type, then try again.';
+  $error = 'The lecture could not be updated. Check its title and type, then try again.';
   http_response_code(422);
 }
 
@@ -95,7 +93,7 @@ if ($section === null):
       <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
         <button class="btn admin-primary btn-sm" type="submit" name="lecture_action" value="save" formnovalidate>Save lecture</button>
         <button class="btn btn-outline-light btn-sm cancel-lecture" type="button">Cancel</button>
-        <button class="btn btn-link btn-sm text-decoration-underline ms-auto remove-lecture" type="submit" name="lecture_action" value="remove" data-delete-requires-text data-delete-confirm="Remove this lecture?" formnovalidate>Remove lecture</button>
+        <button class="btn btn-link btn-sm text-decoration-underline ms-auto remove-lecture" type="submit" name="lecture_action" value="remove" data-delete-confirm="Remove this lecture?" formnovalidate>Remove lecture</button>
       </div>
     </div>
   </details>
