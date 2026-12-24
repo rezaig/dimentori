@@ -18,6 +18,10 @@ $course = $catalog[$id] ?? [
   'image' => 'thumb-1.webp', 'pricing' => 'Free', 'price' => '', 'sections' => [],
 ];
 
+$courseDetails = require __DIR__ . '/../data/course_details.php';
+$course['objectives'] ??= implode("\n", $courseDetails['objectives'][$id] ?? []);
+$course['requirements'] ??= $courseDetails['requirements'][$id] ?? '';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
   if ($id !== '' && ($_POST['delete_confirmation'] ?? '') === 'delete') {
     unset($catalog[$id]);
@@ -26,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
   $error = 'Type delete to confirm course deletion.';
   http_response_code(422);
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  foreach (['title', 'category', 'level', 'description', 'price'] as $field) {
+  foreach (['title', 'category', 'level', 'description', 'objectives', 'requirements', 'price'] as $field) {
     $course[$field] = inputText($_POST, $field);
   }
   $course['topics'] = inputChoices($_POST, 'topics');
@@ -82,7 +86,17 @@ require __DIR__ . '/header.php';
     <h2 class="h5 mb-3">Course details</h2>
     <div class="row g-3">
       <label class="col-12">Title<input class="form-control" name="title" value="<?= e($course['title']) ?>" required></label>
-      <label class="col-12">Description<textarea class="form-control" name="description" rows="3" required><?= e($course['description']) ?></textarea></label>
+      <div class="col-12">
+        <label for="course-description">Description</label>
+        <textarea id="course-description" class="form-control" name="description" rows="3" aria-label="Description" required><?= e($course['description']) ?></textarea>
+      </div>
+      <?php foreach (['objectives' => "What you'll learn", 'requirements' => 'Requirements'] as $field => $label): ?>
+        <div class="col-12">
+          <label for="course-<?= e($field) ?>"><?= e($label) ?></label>
+          <textarea id="course-<?= e($field) ?>" class="form-control" name="<?= e($field) ?>" rows="3"
+            data-plain-text><?= e($course[$field]) ?></textarea>
+        </div>
+      <?php endforeach; ?>
       <div class="col-12">
         <label class="d-block mb-2" for="thumbnail-upload">Thumbnail</label>
         <div class="thumbnail-dropzone position-relative" id="thumbnail-dropzone">

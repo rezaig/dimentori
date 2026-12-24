@@ -51,3 +51,38 @@
 .delete-dialog { width: min(28rem, calc(100% - 2rem)); color: #fff; }
 .delete-dialog::backdrop { background: rgb(0 0 0 / 65%); }
 .admin [data-tag-select][hidden] { display: none; }
+
+.admin .admin-editor-input {
+  font-family: inherit;
+  font-size: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.admin-editor-input[aria-invalid="true"] { border-color: var(--bs-danger); }
+.admin-editor-input code {
+  color: #fcea3f;
+  background: #3b2940;
+  border-radius: .25rem;
+  padding: .1em .3em;
+}
+
+.admin-editor-input .ql-code-block-container {
+  display: flow-root;
+  background: #3b2940;
+  border-radius: .25rem;
+  color: #fcea3f;
+  font-family: var(--bs-font-monospace);
+  padding: .5rem .75rem;
+}
+
+.admin-editor-input .ql-code-block-container > select {
+  background: #201424;
+  border: 1px solid #785f7b;
+  border-radius: .25rem;
+  color: #fff;
+  font-family: inherit;
+  position: static;
+  float: right;
+  margin-inline-start: .75rem;
+  padding: .15rem .35rem;
+}

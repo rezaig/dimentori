@@ -22,7 +22,10 @@ function addLecture(lecture, index = 'new') {
     }
   };
   const restore = () => {
-    for (const input of fields) input.value = lecture[input.dataset.field] ?? '';
+    for (const input of fields) {
+      input.value = lecture[input.dataset.field] ?? '';
+      input.dispatchEvent(new Event('restore-editor'));
+    }
     updateFields();
   };
   type.addEventListener('change', updateFields);
@@ -50,6 +53,7 @@ function addLecture(lecture, index = 'new') {
     }
   });
   lectures.append(row);
+  row.querySelectorAll('textarea').forEach(window.enhanceAdminTextarea);
   empty.hidden = true;
   return row;
 }
