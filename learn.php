@@ -21,6 +21,7 @@ $materialIcons = [
   'quiz' => 'fa-circle-question',
 ];
 $materialType = $material['type'];
+$usePlyr = $materialType === 'video';
 $courseId = 'javascript-fundamentals';
 $enrolled = isset($learningAccount['courses'][$courseId]);
 $action = $_POST['action'] ?? null;
@@ -96,8 +97,10 @@ include 'partials/nav.php';
             <h2 id="material-title" class="h3 mb-0"><?= escapeLearn($material['title']) ?></h2>
           </header>
           <?php if ($materialType === 'video'): ?>
-            <div class="ratio ratio-16x9 bg-dark">
-              <iframe src="https://www.youtube-nocookie.com/embed/<?= $videoId ?>?start=<?= $material['start'] ?>&amp;end=<?= $material['end'] ?>" title="<?= escapeLearn($material['title']) ?>" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <div class="learn-video-frame bg-dark">
+              <div id="learn-video" class="plyr__video-embed" data-start="<?= $material['start'] ?>" data-end="<?= $material['end'] ?>">
+                <iframe src="https://www.youtube-nocookie.com/embed/<?= $videoId ?>?start=<?= $material['start'] ?>&amp;end=<?= $material['end'] ?>" title="<?= escapeLearn($material['title']) ?>" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+              </div>
             </div>
             <div class="learn-content-body">
               <p class="mb-0"><?= escapeLearn($material['description']) ?></p>
@@ -196,4 +199,21 @@ include 'partials/nav.php';
   </div>
 </main>
 
+<?php if ($usePlyr): ?>
+  <script src="https://cdn.jsdelivr.net/npm/plyr@3.8.5/dist/plyr.min.js"></script>
+  <script>
+    const learnVideo = document.getElementById('learn-video');
+    if (typeof window.Plyr === 'function') {
+      new window.Plyr(learnVideo, {
+        ratio: '16:9',
+        title: learnVideo.querySelector('iframe').title,
+        youtube: {
+          noCookie: true,
+          start: Number(learnVideo.dataset.start),
+          end: Number(learnVideo.dataset.end)
+        }
+      });
+    }
+  </script>
+<?php endif; ?>
 <?php include 'partials/footer.php'; ?>

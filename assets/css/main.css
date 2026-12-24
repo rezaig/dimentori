@@ -416,6 +416,36 @@ a[href] {
     outline: none;
 }
 
+.learn-video-frame {
+  --plyr-color-main: var(--color-primary);
+  --plyr-video-controls-background: rgb(22 13 22 / 90%);
+  aspect-ratio: 16 / 9;
+}
+
+.learn-video-frame .plyr__control {
+  border-radius: 8px;
+}
+
+.learn-video-frame .plyr__controls > button.plyr__control,
+.learn-video-frame .plyr__menu > button.plyr__control {
+  padding: 9px 12px;
+}
+
+.learn-video-frame .plyr__control--overlaid {
+  padding: 18px 30px;
+}
+
+.learn-video-frame > .plyr__video-embed {
+  height: 100%;
+}
+
+.learn-video-frame > .plyr__video-embed > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .learn-content-body {
     padding: clamp(1rem, 3vw, 2rem);
 }
