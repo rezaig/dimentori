@@ -107,9 +107,15 @@ require __DIR__ . '/partials/nav.php';
         </div>
 
         <div class="account-settings-group">
-          <label class="form-label" for="profile-photo">Photo <span class="text-secondary fst-italic fw-normal">(Optional)</span></label>
-          <input class="form-control" type="file" id="profile-photo" name="photo"
-            accept="image/jpeg,image/png,image/webp" aria-describedby="profile-photo-help">
+          <label class="form-label" for="thumbnail-upload">Photo <span class="text-secondary fst-italic fw-normal">(Optional)</span></label>
+          <div class="profile-photo-dropzone position-relative" id="thumbnail-dropzone">
+            <input class="visually-hidden" type="file" id="thumbnail-upload" name="photo"
+              accept="image/jpeg,image/png,image/webp" aria-describedby="profile-photo-help">
+            <img class="profile-photo-preview" id="image-preview"
+              src="<?= accountEscape(profilePhotoUrl($learner)) ?>" alt="Profile photo preview">
+            <label class="stretched-link" for="thumbnail-upload">Choose or drop a profile photo</label>
+            <small id="thumbnail-filename" aria-live="polite" hidden></small>
+          </div>
           <p class="account-field-help" id="profile-photo-help">JPG, PNG, or WebP, up to 2 MB. Images are cropped to a square.</p>
         </div>
 
@@ -119,4 +125,5 @@ require __DIR__ . '/partials/nav.php';
   </div>
 </main>
 
+<script src="assets/js/image_upload.js"></script>
 <?php require __DIR__ . '/partials/footer.php'; ?>

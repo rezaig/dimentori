@@ -4,10 +4,18 @@ require __DIR__ . '/header.php';
 ?>
 
 <main class="auth-layout">
+  <a class="navbar-brand logo p-0 text-reset" href="home.php">
+    <img src="assets/img/logo.png" alt="">
+    Dimentori
+  </a>
   <section class="auth-panel" aria-labelledby="auth-heading">
     <a class="d-inline-block mb-3" href="home.php"><span aria-hidden="true">←</span> Back to home</a>
     <h1 id="auth-heading"><?= $authHeading ?></h1>
     <p class="auth-description"><?= $authDescription ?></p>
+
+    <?php if ($authPage === 'login'): ?>
+      <p>Demo account demo@dimentori.com / demo1234</p>
+    <?php endif; ?>
 
     <form method="post" id="auth-form" class="auth-form">
       <?php if ($authPage === 'login'): ?>

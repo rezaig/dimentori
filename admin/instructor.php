@@ -103,5 +103,5 @@ require __DIR__ . '/header.php';
   </fieldset>
   <button class="btn admin-primary">Save profile</button>
 </form>
-<script src="image_upload.js"></script>
+<script src="../assets/js/image_upload.js"></script>
 <?php require __DIR__ . '/footer.php'; ?>

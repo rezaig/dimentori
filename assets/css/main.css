@@ -113,7 +113,7 @@ a[href] {
 }
 .logo img {
     margin-right: .5rem;
-    width: 50px;
+    width: 40px;
 }
 
 .jumbotron {
@@ -1068,14 +1068,39 @@ a[href] {
     border-color: #bba8b7;
 }
 
-.account-settings-form input[type="file"] {
-    --file-input-padding-y: .5625rem;
-    padding-block: var(--file-input-padding-y);
+.profile-photo-dropzone {
+    display: grid;
+    justify-items: center;
+    gap: .35rem;
+    padding: 1rem;
+    border: 1px dashed #9c7795;
+    border-radius: .75rem;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
-.account-settings-form input[type="file"]::file-selector-button {
-    padding-block: var(--file-input-padding-y);
-    margin-block: calc(-1 * var(--file-input-padding-y));
+.profile-photo-dropzone label {
+    color: var(--color-primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-photo-dropzone:hover,
+.profile-photo-dropzone.is-dragging {
+    border-color: var(--color-primary);
+    background: #f7eaf3;
+}
+
+.profile-photo-dropzone:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.profile-photo-preview {
+    width: 5rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: .4rem;
 }
 
 .account-settings-form .form-control:focus {
