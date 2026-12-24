@@ -58,25 +58,6 @@ function thumbnailSource(array $course): string
   return $course['thumbnail'] ?? '../assets/img/' . $course['image'];
 }
 
-function notifyAdmin(string $message, string $page): void
-{
-  $_SESSION['notice'] = $message;
-  go($page);
-}
-
-function adminNotice(): void
-{
-  if (isset($_SESSION['notice'])) {
-    echo '<p class="alert alert-success" role="status">' . e($_SESSION['notice']) . '</p>';
-    unset($_SESSION['notice']);
-  }
-}
-
-function inputText(array $input, string $key): string
-{
-  return is_string($input[$key] ?? null) ? trim($input[$key]) : '';
-}
-
 function lectureTypes(): array
 {
   return ['video' => 'Video', 'text' => 'Text', 'quiz' => 'Quiz'];
