@@ -43,7 +43,7 @@
   }
 
   window.enhanceAdminTextarea = textarea => {
-    if (!window.Quill) return;
+    if (!window.Quill || textarea.hasAttribute('data-plain-text')) return;
 
     const container = document.createElement('div');
     container.className = 'admin-editor mt-1';
@@ -157,7 +157,7 @@
       ['Italic', 'italic', 'fa-italic'],
       ['Underline', 'underline', 'fa-underline'],
       ['Bullets', 'list', 'fa-list-ul', 'bullet'],
-      ...(textarea.id === 'course-description'
+      ...(textarea.form?.id === 'course-form'
         ? [numberedList]
         : [['Link', 'link', 'fa-link'], ['Code', 'code', 'fa-code']]),
     ];
