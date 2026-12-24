@@ -26,6 +26,7 @@
   --bs-btn-active-shadow: none;
 }
 .admin .form-control, .admin .form-select { background-color: #201424; border-color: #785f7b; color: #fff; }
+.admin .form-control::placeholder { color: #d7c6d9; opacity: 1; }
 .admin label > .form-control, .admin label > .form-select { margin-top: .35rem; }
 .admin summary { cursor: pointer; }
 .chart-frame { position: relative; height: clamp(16rem, 38vw, 24rem); }

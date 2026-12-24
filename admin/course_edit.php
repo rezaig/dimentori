@@ -170,5 +170,6 @@ require __DIR__ . '/header.php';
     </form>
   </dialog>
 <?php endif; ?>
-<script src="course_edit.js"></script>
+<script src="image_upload.js"></script>
+<script src="course_edit.js?v=<?= filemtime(__DIR__ . '/course_edit.js') ?>"></script>
 <?php require __DIR__ . '/footer.php'; ?>

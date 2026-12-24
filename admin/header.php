@@ -26,7 +26,7 @@
       </a>
       <?php if (!empty($_SESSION['admin'])): ?>
         <nav class="d-flex flex-wrap gap-3" aria-label="Admin navigation">
-          <?php foreach (['index.php' => 'Dashboard', 'courses.php' => 'Courses', 'categories.php' => 'Categories', 'topics.php' => 'Topics', 'users.php' => 'Users'] as $url => $label): ?>
+          <?php foreach (['index.php' => 'Dashboard', 'courses.php' => 'Courses', 'instructor.php' => 'Instructor', 'categories.php' => 'Categories', 'topics.php' => 'Topics', 'users.php' => 'Users'] as $url => $label): ?>
             <a href="<?= $url ?>" <?= ($active ?? '') === $url ? 'aria-current="page"' : '' ?>><?= $label ?></a>
           <?php endforeach; ?>
         </nav>
