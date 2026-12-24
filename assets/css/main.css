@@ -25,9 +25,12 @@ body {
     font-family: "Rubik", sans-serif;
     min-height: 100vh;
     background:
-        radial-gradient(circle at 21px 37px, rgb(238 226 255 / 24%) 0.7px, transparent 1.3px) 0 0 / 127px 149px,
-        radial-gradient(circle at 91px 115px, rgb(236 220 255 / 16%) 0.6px, transparent 1.2px) 0 0 / 197px 181px,
-        radial-gradient(circle at 136px 53px, rgb(210 219 255 / 20%) 0.8px, transparent 1.5px) 0 0 / 271px 229px,
+        radial-gradient(circle at 13% 27%, rgb(238 226 255 / 24%) .7px, transparent 1.3px) 0 0 / 211px 307px,
+        radial-gradient(circle at 72% 84%, rgb(236 220 255 / 15%) .5px, transparent 1.1px) 0 0 / 211px 307px,
+        radial-gradient(circle at 35% 62%, rgb(210 219 255 / 18%) .8px, transparent 1.4px) 0 0 / 293px 223px,
+        radial-gradient(circle at 88% 19%, rgb(238 226 255 / 21%) .6px, transparent 1.2px) 0 0 / 293px 223px,
+        radial-gradient(circle at 58% 31%, rgb(210 219 255 / 27%) 1px, transparent 1.6px) 0 0 / 421px 367px,
+        radial-gradient(circle at 24% 76%, rgb(236 220 255 / 14%) .5px, transparent 1.1px) 0 0 / 347px 419px,
         radial-gradient(ellipse 65rem 38rem at 18% 0, rgb(113 64 157 / 20%), transparent 72%) no-repeat,
         radial-gradient(ellipse 48rem 52rem at 96% 45%, rgb(70 81 151 / 15%), transparent 75%) no-repeat,
         linear-gradient(180deg, #29172e, #160d16);
@@ -89,7 +92,8 @@ a[href] {
 .container-inner-header .form-control[type="search"] {
     width: min(100%, 22rem);
     background-color: transparent;
-    border: 1px solid var(--color-primary);
+    border: 1px solid #e754aa;
+    box-shadow: 0 0 .75rem rgb(231 84 170 / 40%), inset 0 0 .4rem rgb(231 84 170 / 15%);
     color: #F8F6F7;
 }
 
@@ -98,8 +102,8 @@ a[href] {
 }
 
 .container-inner-header .form-control[type="search"]:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--color-primary) 34.90196%, transparent);
+    border-color: #ff9bd3;
+    box-shadow: 0 0 0 .2rem rgb(231 84 170 / 28%), 0 0 1rem rgb(231 84 170 / 65%);
 }
 
 .logo {
