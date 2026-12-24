@@ -29,6 +29,7 @@ if ($section === null) {
   http_response_code(422);
 }
 
+$enableCodeLanguages = $section !== null;
 require __DIR__ . '/header.php';
 if ($section === null):
 ?>
@@ -69,10 +70,12 @@ if ($section === null):
         <label class="col-md-6" data-types="video">Video duration (seconds)
           <input class="form-control" type="number" min="0" step="1" data-field="duration">
         </label>
-        <label class="col-12" data-types="video text">Content<textarea class="form-control" rows="3" data-field="content"></textarea></label>
-        <label class="col-12" data-types="quiz">Question
-          <textarea class="form-control" rows="2" data-field="question"></textarea>
-        </label>
+        <div class="col-12" data-types="video text">Content
+          <textarea class="form-control" rows="3" data-field="content" aria-label="Content"></textarea>
+        </div>
+        <div class="col-12" data-types="quiz">Question
+          <textarea class="form-control" rows="2" data-field="question" aria-label="Question"></textarea>
+        </div>
         <?php foreach (str_split('ABCD') as $option): ?>
           <label class="col-md-6" data-types="quiz">Option <?= $option ?>
             <input class="form-control" data-field="option_<?= strtolower($option) ?>">
@@ -86,9 +89,9 @@ if ($section === null):
             <?php endforeach; ?>
           </select>
         </label>
-        <label class="col-12" data-types="quiz">Explanation
-          <textarea class="form-control" rows="3" data-field="explanation"></textarea>
-        </label>
+        <div class="col-12" data-types="quiz">Explanation
+          <textarea class="form-control" rows="3" data-field="explanation" aria-label="Explanation"></textarea>
+        </div>
       </div>
       <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
         <button class="btn admin-primary btn-sm" type="submit" name="lecture_action" value="save" formnovalidate>Save lecture</button>
@@ -98,6 +101,6 @@ if ($section === null):
     </div>
   </details>
 </template>
-  <script src="lectures.js"></script>
+  <script src="lectures.js" defer></script>
 <?php endif; ?>
 <?php require __DIR__ . '/footer.php'; ?>

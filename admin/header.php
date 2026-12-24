@@ -7,7 +7,15 @@
   <link rel="icon" href="../favicon.ico">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link href="../assets/css/main.css" rel="stylesheet">
-  <link href="admin.css" rel="stylesheet">
+  <link href="../assets/vendor/quill/quill.core.css" rel="stylesheet">
+  <?php if (!empty($enableCodeLanguages)): ?>
+    <link href="../assets/vendor/highlight/github-dark.min.css" rel="stylesheet">
+    <script src="../assets/vendor/highlight/highlight.min.js" defer></script>
+  <?php endif; ?>
+  <link href="admin.css?v=<?= filemtime(__DIR__ . '/admin.css') ?>" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/48869cea93.js" crossorigin="anonymous"></script>
+  <script src="../assets/vendor/quill/quill.js" defer></script>
+  <script src="rich_text.js?v=<?= filemtime(__DIR__ . '/rich_text.js') ?>" defer></script>
 </head>
 <body class="admin">
   <header class="admin-header">

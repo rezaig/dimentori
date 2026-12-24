@@ -82,7 +82,10 @@ require __DIR__ . '/header.php';
     <h2 class="h5 mb-3">Course details</h2>
     <div class="row g-3">
       <label class="col-12">Title<input class="form-control" name="title" value="<?= e($course['title']) ?>" required></label>
-      <label class="col-12">Description<textarea class="form-control" name="description" rows="3" required><?= e($course['description']) ?></textarea></label>
+      <div class="col-12">
+        <label for="course-description">Description</label>
+        <textarea id="course-description" class="form-control" name="description" rows="3" aria-label="Description" required><?= e($course['description']) ?></textarea>
+      </div>
       <div class="col-12">
         <label class="d-block mb-2" for="thumbnail-upload">Thumbnail</label>
         <div class="thumbnail-dropzone position-relative" id="thumbnail-dropzone">
