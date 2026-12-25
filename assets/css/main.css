@@ -416,34 +416,38 @@ a[href] {
     outline: none;
 }
 
-.learn-video-frame {
+:is(.learn-video-frame, .course-preview-video) {
   --plyr-color-main: var(--color-primary);
   --plyr-video-controls-background: rgb(22 13 22 / 90%);
   aspect-ratio: 16 / 9;
 }
 
-.learn-video-frame .plyr__control {
+:is(.learn-video-frame, .course-preview-video) .plyr__control {
   border-radius: 8px;
 }
 
-.learn-video-frame .plyr__controls > button.plyr__control,
-.learn-video-frame .plyr__menu > button.plyr__control {
+:is(.learn-video-frame, .course-preview-video) .plyr__controls > button.plyr__control,
+:is(.learn-video-frame, .course-preview-video) .plyr__menu > button.plyr__control {
   padding: 9px 12px;
 }
 
-.learn-video-frame .plyr__control--overlaid {
+:is(.learn-video-frame, .course-preview-video) .plyr__control--overlaid {
   padding: 18px 30px;
 }
 
-.learn-video-frame > .plyr__video-embed {
+:is(.learn-video-frame, .course-preview-video > div) > .plyr__video-embed {
   height: 100%;
 }
 
-.learn-video-frame > .plyr__video-embed > iframe {
+:is(.learn-video-frame, .course-preview-video > div) > .plyr__video-embed > iframe {
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+.course-preview-video > div {
+  height: 100%;
 }
 
 .learn-content-body {

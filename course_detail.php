@@ -60,6 +60,7 @@ if ($isGoCourse) {
 $courseLength = $isGoCourse
   ? sprintf('%dh %02dm', intdiv($videoSeconds, 3600), intdiv($videoSeconds % 3600, 60))
   : '21h 45m';
+$usePlyr = $preview !== null;
 
 include 'partials/header.php';
 include 'partials/nav.php';
@@ -248,18 +249,44 @@ include 'partials/nav.php';
             <h2 class="h5 mb-0" id="course-preview-title"><?= escapeCourse($preview['title']) ?></h2>
             <form method="dialog"><button type="submit" class="btn-close btn-close-white" aria-label="Close preview" autofocus></button></form>
           </div>
-          <div class="ratio ratio-16x9 bg-dark">
-            <iframe data-src="<?= escapeCourse($previewUrl) ?>" title="<?= escapeCourse($preview['title']) ?>" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <div class="course-preview-video bg-dark">
+            <template>
+              <div class="plyr__video-embed" data-start="<?= $preview['start'] ?>" data-end="<?= $preview['end'] ?>">
+                <iframe src="<?= escapeCourse($previewUrl) ?>" title="<?= escapeCourse($preview['title']) ?>" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+              </div>
+            </template>
           </div>
         </dialog>
+        <script src="https://cdn.jsdelivr.net/npm/plyr@3.8.5/dist/plyr.min.js"></script>
         <script>
           const coursePreview = document.getElementById('course-preview');
-          const previewFrame = coursePreview.querySelector('iframe');
+          const previewVideo = coursePreview.querySelector('.course-preview-video');
+          const previewTemplate = previewVideo.querySelector('template');
+          let previewPlayer;
+          let previewMount;
           document.getElementById('course-preview-open').addEventListener('click', () => {
-            previewFrame.src = previewFrame.dataset.src;
             coursePreview.showModal();
+            previewMount = document.createElement('div');
+            const embed = previewTemplate.content.firstElementChild.cloneNode(true);
+            previewMount.append(embed);
+            previewVideo.append(previewMount);
+            if (typeof window.Plyr === 'function') {
+              previewPlayer = new window.Plyr(embed, {
+                ratio: '16:9',
+                title: embed.querySelector('iframe').title,
+                youtube: {
+                  noCookie: true,
+                  start: Number(embed.dataset.start),
+                  end: Number(embed.dataset.end)
+                }
+              });
+            }
           });
-          coursePreview.addEventListener('close', () => previewFrame.removeAttribute('src'));
+          coursePreview.addEventListener('close', () => {
+            previewPlayer?.destroy();
+            previewMount.remove();
+            previewPlayer = undefined;
+          });
         </script>
       <?php endif; ?>
     <?php endif; ?>
