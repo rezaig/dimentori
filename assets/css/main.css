@@ -232,7 +232,56 @@ a[href] {
 }
 
 .courses-heading-row {
-    margin-bottom: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.home-courses {
+    --course-strip-inset: calc(var(--bs-gutter-x, 1.5rem) * 0.5 + clamp(0.25rem, 4vw, 3.5rem));
+}
+
+.home-courses + .home-courses {
+    margin-top: 0;
+}
+
+.home-course-strip {
+    --course-gap: 1.5rem;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--course-gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--course-strip-inset));
+    padding: 1.25rem var(--course-strip-inset);
+    scroll-padding-inline: var(--course-strip-inset);
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+}
+
+.home-course-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.home-course-strip:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: -2px;
+}
+
+.home-course-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 576px) {
+    .home-course-slide {
+        flex-basis: calc((100% - var(--course-gap)) / 2);
+    }
+}
+
+@media (min-width: 992px) {
+    .home-course-slide {
+        flex-basis: calc((100% - 2 * var(--course-gap)) / 3);
+    }
 }
 
 .home-courses .course-card .card-body {

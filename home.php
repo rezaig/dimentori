@@ -21,13 +21,39 @@
 <section class="container-fluid home-section home-courses" aria-labelledby="courses-heading">
   <div class="container-inner">
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 courses-heading-row">
-      <h2 id="courses-heading" class="display-5 mb-0">Explore courses</h2>
+      <h2 id="courses-heading" class="display-5 mb-0">Programming courses</h2>
       <a class="d-inline-flex align-items-center gap-2 fs-5 text-yellow text-decoration-none text-nowrap" href="courses.php">
-        <span class="text-decoration-underline">All courses</span>
+        <span class="text-decoration-underline">Explore courses</span>
         <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
       </a>
     </div>
-    <?php include "partials/course_cards.php" ?>
+    <?php $courseStripHeadingId = 'courses-heading'; include "partials/course_cards.php"; ?>
+  </div>
+</section>
+
+<section class="container-fluid home-section home-courses" aria-labelledby="ai-agent-courses-heading">
+  <div class="container-inner">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 courses-heading-row">
+      <h2 id="ai-agent-courses-heading" class="display-5 mb-0">AI Agent courses</h2>
+      <a class="d-inline-flex align-items-center gap-2 fs-5 text-yellow text-decoration-none text-nowrap" href="courses.php">
+        <span class="text-decoration-underline">Explore courses</span>
+        <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
+      </a>
+    </div>
+    <?php $courseStripHeadingId = 'ai-agent-courses-heading'; include "partials/course_cards.php"; ?>
+  </div>
+</section>
+
+<section class="container-fluid home-section home-courses" aria-labelledby="google-ads-courses-heading">
+  <div class="container-inner">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 courses-heading-row">
+      <h2 id="google-ads-courses-heading" class="display-5 mb-0">Google Ads courses</h2>
+      <a class="d-inline-flex align-items-center gap-2 fs-5 text-yellow text-decoration-none text-nowrap" href="courses.php">
+        <span class="text-decoration-underline">Explore courses</span>
+        <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
+      </a>
+    </div>
+    <?php $courseStripHeadingId = 'google-ads-courses-heading'; include "partials/course_cards.php"; ?>
   </div>
 </section>
 
@@ -35,10 +61,6 @@
   <div class="container-inner">
     <header class="reason-learn-header">
       <h2 id="reason-heading" class="display-5 mb-0">Why learn with us?</h2>
-      <a class="d-inline-flex align-items-center gap-2 fs-5 text-yellow text-decoration-none text-nowrap" href="#courses-heading">
-        <span class="text-decoration-underline">Explore courses</span>
-        <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
-      </a>
     </header>
 
     <ul class="reason-learn-grid list-unstyled mb-0">
@@ -200,7 +222,7 @@
       </details>
       <details class="card faq-card">
         <summary>Which programming languages can I learn?</summary>
-        <p>The current catalog includes JavaScript and Go. Browse All courses to see the available topics.</p>
+        <p>The current catalog includes JavaScript and Go. Select Explore courses to see the available topics.</p>
       </details>
       <details class="card faq-card">
         <summary>What do I need to follow the lessons?</summary>
