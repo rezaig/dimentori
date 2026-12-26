@@ -18,6 +18,30 @@
   </div>
 </section>
 
+<nav class="container-fluid home-section home-categories" aria-label="Course categories">
+  <div class="container-inner">
+    <div class="row row-cols-1 row-cols-sm-3 g-3">
+      <?php
+      $categories = [
+        'courses-heading' => ['Programming', 'fa-code'],
+        'ai-agent-courses-heading' => ['AI Agent', 'fa-robot'],
+        'google-ads-courses-heading' => ['Google Ads', 'fa-bullhorn'],
+      ];
+      foreach ($categories as $headingId => [$category, $icon]): ?>
+        <div class="col">
+          <a class="btn btn-outline-brown home-category-card w-100 h-100 p-3 d-flex align-items-center justify-content-between gap-2 fw-semibold" href="#<?= $headingId ?>">
+            <span class="d-inline-flex align-items-center gap-2 fs-4 text-yellow">
+              <i class="fa-solid <?= $icon ?>" aria-hidden="true"></i>
+              <?= $category ?>
+            </span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</nav>
+
 <section class="container-fluid home-section home-courses" aria-labelledby="courses-heading">
   <div class="container-inner">
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 courses-heading-row">
