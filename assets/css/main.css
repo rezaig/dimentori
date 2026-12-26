@@ -151,8 +151,12 @@ a[href] {
 }
 
 /* Home sections */
+:root {
+    --home-promotion-bottom-gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
 .home-promotion > .container-inner {
-    margin-block: clamp(1rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.5rem);
+    margin-block: clamp(1rem, 3vw, 2rem) var(--home-promotion-bottom-gap);
 }
 
 .home-promotion-layout {
@@ -239,6 +243,20 @@ a[href] {
     --course-strip-inset: calc(var(--bs-gutter-x, 1.5rem) * 0.5 + clamp(0.25rem, 4vw, 3.5rem));
 }
 
+.home-categories {
+    padding-bottom: var(--home-promotion-bottom-gap);
+}
+
+.course-category-card {
+    box-shadow: 0 0 0.75rem color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+.course-category-card:hover,
+.course-category-card:focus-visible {
+    box-shadow: 0 0 1rem color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+
+.home-categories + .home-courses,
 .home-courses + .home-courses {
     margin-top: 0;
 }

@@ -18,6 +18,19 @@
   </div>
 </section>
 
+<nav class="container-fluid home-section home-categories" aria-label="Course categories">
+  <div class="container-inner">
+    <?php
+    $categoryLinks = [
+      'courses-heading' => '#courses-heading',
+      'ai-agent-courses-heading' => '#ai-agent-courses-heading',
+      'google-ads-courses-heading' => '#google-ads-courses-heading',
+    ];
+    include __DIR__ . '/partials/course_categories.php';
+    ?>
+  </div>
+</nav>
+
 <section class="container-fluid home-section home-courses" aria-labelledby="courses-heading">
   <div class="container-inner">
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 courses-heading-row">
