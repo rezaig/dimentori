@@ -247,12 +247,12 @@ a[href] {
     padding-bottom: var(--home-promotion-bottom-gap);
 }
 
-.home-category-card {
+.course-category-card {
     box-shadow: 0 0 0.75rem color-mix(in srgb, var(--color-primary) 20%, transparent);
 }
 
-.home-category-card:hover,
-.home-category-card:focus-visible {
+.course-category-card:hover,
+.course-category-card:focus-visible {
     box-shadow: 0 0 1rem color-mix(in srgb, var(--color-primary) 40%, transparent);
 }
 

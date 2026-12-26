@@ -1,16 +1,10 @@
 <?php
 $pageTitle = 'All courses';
 $courses = require __DIR__ . '/data/courses.php';
+$programmingTopics = ['JavaScript', 'Go', 'HTML', 'CSS', 'PHP', 'Python', 'SQL'];
+$topics = [...$programmingTopics, 'AI Agent', 'Google Ads'];
 $fields = [
-  'topic' => ['Topic', [
-    'JavaScript' => 'JavaScript',
-    'Go' => 'Go',
-    'HTML' => 'HTML',
-    'CSS' => 'CSS',
-    'PHP' => 'PHP',
-    'Python' => 'Python',
-    'SQL' => 'SQL',
-  ]],
+  'topic' => ['Topic', array_combine($topics, $topics)],
   'level' => ['Level', ['Beginner' => 'Beginner', 'Intermediate' => 'Intermediate', 'Advanced' => 'Advanced']],
   'price' => ['Price', ['Free' => 'Free', 'Paid' => 'Paid']],
 ];
@@ -56,17 +50,39 @@ include __DIR__ . '/partials/nav.php';
 
 <main class="container-fluid">
   <div class="container-inner">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-      <h1 class="display-5 mb-0">All courses</h1>
-      <div class="d-flex flex-wrap align-items-center gap-3">
-        <p class="mb-0"><?= $total ?> <?= $total === 1 ? 'course' : 'courses' ?></p>
-        <div class="btn-group course-layout d-none d-xl-inline-flex" role="group" aria-label="Course layout">
-          <?php foreach (['grid' => ['Grid', 'fa-table-cells-large'], 'list' => ['List', 'fa-list']] as $view => [$label, $icon]): ?>
-            <a class="btn <?= $layout === $view ? 'btn-brown active' : 'btn-outline-brown' ?>" href="<?= $url($view, $page) ?>" aria-label="<?= $label ?>" title="<?= $label ?>"<?= $layout === $view ? ' aria-current="true"' : '' ?>>
-              <i class="fa-solid <?= $icon ?>" aria-hidden="true"></i>
-            </a>
-          <?php endforeach; ?>
-        </div>
+    <h1 class="display-5 mb-4">All courses</h1>
+    <nav class="mb-5" aria-label="Course categories">
+      <?php
+      $categoryLinks = [];
+      $selectedCategoryId = null;
+      foreach ([
+        'courses-heading' => $programmingTopics,
+        'ai-agent-courses-heading' => ['AI Agent'],
+        'google-ads-courses-heading' => ['Google Ads'],
+      ] as $headingId => $categoryTopics) {
+        if ($selection['topic'] === $categoryTopics) {
+          $selectedCategoryId = $headingId;
+        }
+        $categoryLinks[$headingId] = 'courses.php?' . http_build_query([
+          'topic' => $categoryTopics,
+          'sort' => $sort,
+          'layout' => $layout,
+        ]);
+      }
+      include __DIR__ . '/partials/course_categories.php';
+      ?>
+    </nav>
+    <div class="d-flex flex-wrap justify-content-end align-items-center gap-3 mb-4">
+      <?php if ($selectedCategoryId !== null): ?>
+        <h2 class="display-5 me-auto mb-0"><?= $escape($courseCategories[$selectedCategoryId][0]) ?> courses</h2>
+      <?php endif; ?>
+      <p class="mb-0"><?= $total ?> <?= $total === 1 ? 'course' : 'courses' ?></p>
+      <div class="btn-group course-layout d-none d-xl-inline-flex" role="group" aria-label="Course layout">
+        <?php foreach (['grid' => ['Grid', 'fa-table-cells-large'], 'list' => ['List', 'fa-list']] as $view => [$label, $icon]): ?>
+          <a class="btn <?= $layout === $view ? 'btn-brown active' : 'btn-outline-brown' ?>" href="<?= $url($view, $page) ?>" aria-label="<?= $label ?>" title="<?= $label ?>"<?= $layout === $view ? ' aria-current="true"' : '' ?>>
+            <i class="fa-solid <?= $icon ?>" aria-hidden="true"></i>
+          </a>
+        <?php endforeach; ?>
       </div>
     </div>
     <div class="row g-4">

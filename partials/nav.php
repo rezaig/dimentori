@@ -35,7 +35,7 @@
     <div class="collapse navbar-collapse gap-3 order-3 order-xl-1" id="site-menu">
       <ul class="navbar-nav gap-xl-3">
         <li class="nav-item">
-          <a class="nav-link" href="/courses.php"<?= ($pageTitle ?? '') === 'All courses' ? ' aria-current="page"' : '' ?>>Courses</a>
+          <a class="nav-link" href="/courses.php"<?= ($pageTitle ?? '') === 'All courses' ? ' aria-current="page"' : '' ?>>All courses</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="/blog.php"<?= ($pageTitle ?? '') === 'Blog' ? ' aria-current="page"' : '' ?>>Blog</a>
