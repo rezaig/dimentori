@@ -2,7 +2,7 @@
 require __DIR__ . '/includes/account.php';
 
 if (currentLearner() !== null) {
-  header('Location: my_courses.php');
+  header('Location: my_learning.php');
   exit;
 }
 
@@ -30,7 +30,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         'courses' => ['javascript-fundamentals' => []],
       ];
       unset($_SESSION['account_token']);
-      header('Location: my_courses.php', true, 303);
+      header('Location: my_learning.php', true, 303);
       exit;
     }
 

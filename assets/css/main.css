@@ -1405,3 +1405,61 @@ a[href] {
 .subscription .btn:hover {
     background: #fff48c;
 }
+
+.learning-dashboard {
+    --completed: #63dfbb;
+    --unstarted: #b19bc1;
+}
+
+.learning-item {
+    display: grid;
+    grid-template-columns: min(32%, 11rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(.75rem, 2vw, 1.5rem);
+    padding: 1rem;
+}
+
+.learning-item img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: .75rem;
+}
+
+.learning-active { --status-color: var(--color-secondary); }
+.learning-complete { --status-color: var(--completed); }
+.learning-new { --status-color: var(--unstarted); }
+
+.learning-item .progress-bar,
+.learning-dot {
+    background: var(--status-color);
+}
+
+.learning-dot {
+    width: .75rem;
+    height: .75rem;
+    border-radius: 50%;
+}
+
+.learning-pie {
+    width: min(75%, 13rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--color-secondary) 0 var(--active-end),
+        var(--completed) var(--active-end) var(--completed-end),
+        var(--unstarted) var(--completed-end)
+    );
+}
+
+.learning-continue {
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--color-secondary);
+    --bs-btn-color: var(--color-secondary);
+    --bs-btn-hover-border-color: var(--color-secondary);
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-hover-color: var(--color-secondary);
+    --bs-btn-active-border-color: var(--color-secondary);
+    --bs-btn-active-bg: transparent;
+    --bs-btn-active-color: var(--color-secondary);
+}
