@@ -1107,12 +1107,6 @@ a[href] {
     }
 }
 
-.subscription-alert {
-    --bs-alert-bg: transparent;
-    --bs-alert-color: inherit;
-    --bs-alert-border-color: var(--color-secondary);
-    --bs-alert-link-color: var(--color-secondary);
-}
 
 .my-courses-grid .course-card {
     --bs-card-bg: #322139;

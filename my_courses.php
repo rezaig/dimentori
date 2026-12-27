@@ -22,12 +22,12 @@ require __DIR__ . '/partials/nav.php';
   <div class="container-inner">
     <h1 class="display-5 mb-4">My Courses</h1>
 
-    <div class="alert subscription-alert d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3 mb-4">
+    <div class="border border-white rounded-4 p-3 p-md-4 my-courses-secondary d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3 mb-4">
       <div class="me-auto">
         <strong class="d-block fs-4 mb-1">You have an active subscription.</strong>
         <p class="mb-0">My Courses only lists courses you purchased individually. Visit All Courses to explore courses included in your plan.</p>
       </div>
-      <a class="alert-link text-decoration-underline flex-shrink-0" href="courses.php">All Courses</a>
+      <a class="text-yellow text-decoration-underline flex-shrink-0" href="courses.php">All Courses</a>
     </div>
 
     <?php if (!$purchasedCourses): ?>
