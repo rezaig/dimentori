@@ -3,6 +3,15 @@ $pageTitle = 'All courses';
 $courses = require __DIR__ . '/data/courses.php';
 $programmingTopics = ['JavaScript', 'Go', 'HTML', 'CSS', 'PHP', 'Python', 'SQL'];
 $topics = [...$programmingTopics, 'AI Agent', 'Google Ads'];
+$topicsByCategory = [
+  'courses-heading' => $programmingTopics,
+  'ai-agent-courses-heading' => ['AI Agent'],
+  'google-ads-courses-heading' => ['Google Ads'],
+];
+$requestedCategory = $_GET['category'] ?? '';
+$selectedCategoryId = is_string($requestedCategory) && isset($topicsByCategory[$requestedCategory]) ? $requestedCategory : null;
+$categoryTopics = $topicsByCategory[$selectedCategoryId] ?? [];
+$categoryQuery = $selectedCategoryId === null ? [] : ['category' => $selectedCategoryId];
 $fields = [
   'topic' => ['Topic', array_combine($topics, $topics)],
   'level' => ['Level', ['Beginner' => 'Beginner', 'Intermediate' => 'Intermediate', 'Advanced' => 'Advanced']],
@@ -20,7 +29,10 @@ foreach ($fields as $name => [$label, $options]) {
   $selection[$name] = array_values(array_intersect(array_keys($options), $values));
 }
 $layout = ($_GET['layout'] ?? '') === 'list' ? 'list' : 'grid';
-$matchingCourses = array_filter($courses, static function ($course) use ($selection, $checkboxFields) {
+$matchingCourses = array_filter($courses, static function ($course) use ($categoryTopics, $selection, $checkboxFields) {
+  if ($categoryTopics && !in_array($course['topic'], $categoryTopics, true)) {
+    return false;
+  }
   foreach ($checkboxFields as $filter => $key) {
     if ($selection[$filter] && !in_array($course[$key], $selection[$filter], true)) {
       return false;
@@ -41,7 +53,7 @@ $visibleCourses = array_slice($matchingCourses, ($page - 1) * $perPage, $perPage
 
 $escape = static fn ($value) => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 $url = static fn ($view, $number) => 'courses.php?' . $escape(http_build_query(
-  $selection + ['sort' => $sort, 'layout' => $view, 'page' => $number]
+  $categoryQuery + $selection + ['sort' => $sort, 'layout' => $view, 'page' => $number]
 ));
 
 include __DIR__ . '/partials/header.php';
@@ -50,21 +62,13 @@ include __DIR__ . '/partials/nav.php';
 
 <main class="container-fluid">
   <div class="container-inner">
-    <h1 class="display-5 mb-4">All courses</h1>
+    <h1 class="h3 mb-2">Choose category:</h1>
     <nav class="mb-5" aria-label="Course categories">
       <?php
       $categoryLinks = [];
-      $selectedCategoryId = null;
-      foreach ([
-        'courses-heading' => $programmingTopics,
-        'ai-agent-courses-heading' => ['AI Agent'],
-        'google-ads-courses-heading' => ['Google Ads'],
-      ] as $headingId => $categoryTopics) {
-        if ($selection['topic'] === $categoryTopics) {
-          $selectedCategoryId = $headingId;
-        }
+      foreach (array_keys($topicsByCategory) as $headingId) {
         $categoryLinks[$headingId] = 'courses.php?' . http_build_query([
-          'topic' => $categoryTopics,
+          'category' => $headingId,
           'sort' => $sort,
           'layout' => $layout,
         ]);
@@ -73,9 +77,7 @@ include __DIR__ . '/partials/nav.php';
       ?>
     </nav>
     <div class="d-flex flex-wrap justify-content-end align-items-center gap-3 mb-4">
-      <?php if ($selectedCategoryId !== null): ?>
-        <h2 class="display-5 me-auto mb-0"><?= $escape($courseCategories[$selectedCategoryId][0]) ?> courses</h2>
-      <?php endif; ?>
+      <h2 class="display-5 me-auto mb-0"><?= $selectedCategoryId === null ? 'All courses' : $escape($courseCategories[$selectedCategoryId][0]) . ' courses' ?></h2>
       <p class="mb-0"><?= $total ?> <?= $total === 1 ? 'course' : 'courses' ?></p>
       <div class="btn-group course-layout d-none d-xl-inline-flex" role="group" aria-label="Course layout">
         <?php foreach (['grid' => ['Grid', 'fa-table-cells-large'], 'list' => ['List', 'fa-list']] as $view => [$label, $icon]): ?>
@@ -88,6 +90,9 @@ include __DIR__ . '/partials/nav.php';
     <div class="row g-4">
       <aside class="col-md-4 col-lg-3">
         <form method="get" action="courses.php" class="course-sort mb-3">
+          <?php if ($selectedCategoryId !== null): ?>
+            <input type="hidden" name="category" value="<?= $escape($selectedCategoryId) ?>">
+          <?php endif; ?>
           <input type="hidden" name="layout" value="<?= $layout ?>">
           <?php foreach ($selection as $name => $values): ?>
             <?php foreach ($values as $value): ?>
@@ -113,6 +118,9 @@ include __DIR__ . '/partials/nav.php';
             <i class="fa-solid fa-angle-down ms-auto" aria-hidden="true"></i>
           </summary>
           <form method="get" action="courses.php" class="course-filters" aria-labelledby="course-filters">
+            <?php if ($selectedCategoryId !== null): ?>
+              <input type="hidden" name="category" value="<?= $escape($selectedCategoryId) ?>">
+            <?php endif; ?>
             <input type="hidden" name="layout" value="<?= $layout ?>">
             <input type="hidden" name="sort" value="<?= $sort ?>">
             <?php foreach ($fields as $name => [$label, $options]): ?>
@@ -132,7 +140,7 @@ include __DIR__ . '/partials/nav.php';
             <?php endforeach; ?>
             <div class="d-flex flex-wrap align-items-center gap-3">
               <button class="btn btn-brown" type="submit">Apply filters</button>
-              <a class="btn btn-outline-light course-filter-reset" href="courses.php?layout=<?= $layout ?>&amp;sort=<?= $sort ?>">Reset</a>
+              <a class="btn btn-outline-light course-filter-reset" href="courses.php?<?= $escape(http_build_query($categoryQuery + ['layout' => $layout, 'sort' => $sort])) ?>">Reset</a>
             </div>
           </form>
         </details>
