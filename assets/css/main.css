@@ -1370,3 +1370,44 @@ a[href] {
         aspect-ratio: 4 / 3;
     }
 }
+
+.subscription {
+    max-width: 1080px;
+}
+
+.subscription-plan {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 1.6rem;
+    background: #ffffff08;
+    border: 2px solid #ffffff38;
+    border-radius: 1.25rem;
+    cursor: pointer;
+    accent-color: var(--color-secondary);
+}
+
+.subscription-plan:hover,
+.subscription-plan:has(:checked) {
+    border-color: var(--color-secondary);
+}
+
+.subscription-plan:has(:checked) {
+    background: linear-gradient(135deg, #ab076c77, #ab076c22);
+}
+
+.subscription-plan input {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.subscription .badge,
+.subscription .btn {
+    background: var(--color-secondary);
+    color: #29172e;
+    font-weight: 600;
+}
+
+.subscription .btn:hover {
+    background: #fff48c;
+}

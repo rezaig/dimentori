@@ -38,6 +38,9 @@
           <a class="nav-link" href="/courses.php"<?= ($pageTitle ?? '') === 'All courses' ? ' aria-current="page"' : '' ?>>All courses</a>
         </li>
         <li class="nav-item">
+          <a class="nav-link" href="/subscribe.php"<?= ($pageTitle ?? '') === 'Subscribe' ? ' aria-current="page"' : '' ?>>Subscribe</a>
+        </li>
+        <li class="nav-item">
           <a class="nav-link" href="/blog.php"<?= ($pageTitle ?? '') === 'Blog' ? ' aria-current="page"' : '' ?>>Blog</a>
         </li>
       </ul>
