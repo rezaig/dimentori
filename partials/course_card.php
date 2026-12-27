@@ -11,6 +11,8 @@
       <span class="d-inline-flex align-items-center gap-1"><i class="fa-solid fa-book" aria-hidden="true"></i> <?= $lessonCount ?> Lessons</span>
       <span class="d-inline-flex align-items-center gap-1"><i class="fa-solid fa-signal" aria-hidden="true"></i> <?= $level ?></span>
     </p>
-    <p class="course-card-description mt-2 mb-0"><?= htmlspecialchars($description, ENT_QUOTES, "UTF-8") ?></p>
+    <?php if ($showCourseDescription ?? true): ?>
+      <p class="course-card-description mt-2 mb-0"><?= htmlspecialchars($description, ENT_QUOTES, "UTF-8") ?></p>
+    <?php endif; ?>
   </div>
 </article>

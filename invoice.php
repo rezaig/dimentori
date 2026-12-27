@@ -13,7 +13,7 @@ require __DIR__ . '/partials/nav.php';
 
 <main class="container-fluid">
   <div class="container-inner">
-    <a class="learn-back d-print-none" href="purchase_history.php">← Back to Purchase History</a>
+    <a class="learn-back d-print-none" href="purchase_history.php">← Back to My Plan</a>
     <?php if ($purchase === null): ?>
       <h1 class="display-5 mt-3">Invoice not found</h1>
     <?php else: ?>

@@ -12,21 +12,19 @@ $percentages = [
   'working-with-javascript-arrays' => 30,
   'functions-in-go' => 100,
   'javascript-and-the-dom' => 100,
-  'error-handling-in-go' => 0,
 ];
 $javascript = courseProgress($learner['courses']['javascript-fundamentals'] ?? [], $lessons);
-if (isset($learner['courses']['javascript-fundamentals'])) {
+if ($javascript['percent'] > 0) {
   $percentages = ['javascript-fundamentals' => $javascript['percent']] + $percentages;
 }
 
-$groups = ['In progress' => [], 'Completed' => [], 'Not started' => []];
+$groups = ['In progress' => [], 'Completed' => []];
 foreach ($percentages as $id => $percent) {
-  $status = $percent === 100 ? 'Completed' : ($percent ? 'In progress' : 'Not started');
+  $status = $percent === 100 ? 'Completed' : 'In progress';
   $groups[$status][$id] = $percent;
 }
 $total = count($percentages);
 $activeEnd = count($groups['In progress']) * 100 / $total;
-$completedEnd = 100 - count($groups['Not started']) * 100 / $total;
 
 $pageTitle = 'My Learning';
 require __DIR__ . '/partials/header.php';
@@ -74,23 +72,15 @@ require __DIR__ . '/partials/nav.php';
         <h2 class="h4 mb-3" id="progress-summary-heading">Progress summary</h2>
         <aside class="my-courses-panel" aria-labelledby="progress-summary-heading">
           <p class="my-courses-secondary"><?= $total ?> courses</p>
-          <div class="learning-pie mx-auto my-4" aria-hidden="true" style="--active-end: <?= $activeEnd ?>%; --completed-end: <?= $completedEnd ?>%"></div>
+          <div class="learning-pie mx-auto my-4" aria-hidden="true" style="--active-end: <?= $activeEnd ?>%"></div>
           <ul class="list-unstyled mb-0">
             <?php foreach ($groups as $status => $items): ?>
               <li class="d-flex align-items-center gap-2 py-1">
-                <span class="learning-dot <?= ['In progress' => 'learning-active', 'Completed' => 'learning-complete', 'Not started' => 'learning-new'][$status] ?>"></span>
+                <span class="learning-dot <?= ['In progress' => 'learning-active', 'Completed' => 'learning-complete'][$status] ?>"></span>
                 <?= $status ?> <strong class="ms-auto"><?= count($items) ?></strong>
               </li>
             <?php endforeach; ?>
           </ul>
-          <?php if ($groups['Not started']): ?>
-            <hr>
-            <h3 class="h6">Start learning</h3>
-            <?php foreach ($groups['Not started'] as $id => $percent): ?>
-              <?php $url = $id === 'javascript-fundamentals' ? $javascript['next'] : 'course_detail.php?course=' . rawurlencode($id); ?>
-              <a class="learn-back d-block py-1" href="<?= accountEscape($url) ?>"><?= accountEscape($courses[$id][0]) ?></a>
-            <?php endforeach; ?>
-          <?php endif; ?>
         </aside>
       </div>
     </div>

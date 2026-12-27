@@ -1107,10 +1107,16 @@ a[href] {
     }
 }
 
-.card.my-course {
-    border-radius: .75rem;
-    background: #322139;
-    color: inherit;
+.subscription-alert {
+    --bs-alert-bg: transparent;
+    --bs-alert-color: inherit;
+    --bs-alert-border-color: var(--color-secondary);
+    --bs-alert-link-color: var(--color-secondary);
+}
+
+.my-courses-grid .course-card {
+    --bs-card-bg: #322139;
+    --color-primary: var(--color-secondary);
 }
 
 .my-course-progress {
@@ -1408,7 +1414,6 @@ a[href] {
 
 .learning-dashboard {
     --completed: #63dfbb;
-    --unstarted: #b19bc1;
 }
 
 .learning-item {
@@ -1428,7 +1433,6 @@ a[href] {
 
 .learning-active { --status-color: var(--color-secondary); }
 .learning-complete { --status-color: var(--completed); }
-.learning-new { --status-color: var(--unstarted); }
 
 .learning-item .progress-bar,
 .learning-dot {
@@ -1447,8 +1451,7 @@ a[href] {
     border-radius: 50%;
     background: conic-gradient(
         var(--color-secondary) 0 var(--active-end),
-        var(--completed) var(--active-end) var(--completed-end),
-        var(--unstarted) var(--completed-end)
+        var(--completed) var(--active-end) 100%
     );
 }
 

@@ -18,9 +18,10 @@
           <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
             <li><span class="dropdown-header"><?= accountEscape($navLearner['name']) ?></span></li>
             <li><a class="dropdown-item" href="my_learning.php"<?= ($pageTitle ?? '') === 'My Learning' ? ' aria-current="page"' : '' ?>>My Learning</a></li>
+            <li><a class="dropdown-item" href="my_courses.php"<?= ($pageTitle ?? '') === 'My Courses' ? ' aria-current="page"' : '' ?>>My Courses</a></li>
             <li><a class="dropdown-item" href="profile.php"<?= ($pageTitle ?? '') === 'Edit Profile' ? ' aria-current="page"' : '' ?>>Edit Profile</a></li>
             <li><a class="dropdown-item" href="account.php"<?= ($pageTitle ?? '') === 'Account Settings' ? ' aria-current="page"' : '' ?>>Account Settings</a></li>
-            <li><a class="dropdown-item" href="purchase_history.php"<?= ($pageTitle ?? '') === 'Purchase History' ? ' aria-current="page"' : '' ?>>Purchase History</a></li>
+            <li><a class="dropdown-item" href="purchase_history.php"<?= ($pageTitle ?? '') === 'My Plan' ? ' aria-current="page"' : '' ?>>My Plan</a></li>
             <li><hr class="dropdown-divider"></li>
             <li>
               <form action="account_session.php" method="post">

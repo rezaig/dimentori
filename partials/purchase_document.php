@@ -21,8 +21,8 @@
   <dl class="mb-4 border-top">
     <div class="d-flex justify-content-between gap-3 py-3">
       <dt>
-        <span class="d-block small">Course</span>
-        <span class="fw-normal"><?= accountEscape($purchase['course_title']) ?></span>
+        <span class="d-block small">Plan</span>
+        <span class="fw-normal"><?= accountEscape($purchase['plan_title']) ?></span>
       </dt>
       <dd class="mb-0 text-nowrap align-self-end"><?= accountEscape($purchase['total_price']) ?></dd>
     </div>
