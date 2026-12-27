@@ -1107,16 +1107,10 @@ a[href] {
     }
 }
 
-.my-course {
-    display: grid;
-    gap: 1rem;
-}
-
-.my-course-image {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+.card.my-course {
     border-radius: .75rem;
+    background: #322139;
+    color: inherit;
 }
 
 .my-course-progress {

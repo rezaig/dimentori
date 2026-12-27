@@ -33,9 +33,11 @@ require __DIR__ . '/partials/nav.php';
         $courseUrl = 'course_detail.php?' . http_build_query(['course' => $courseId]);
         ?>
         <div class="col">
-          <article class="my-courses-panel my-course h-100">
-            <img class="my-course-image" src="assets/img/<?= accountEscape($thumbnail) ?>" alt="">
-            <div>
+          <article class="card course-card my-course h-100">
+            <div class="ratio ratio-16x9">
+              <img class="object-fit-cover" src="assets/img/<?= accountEscape($thumbnail) ?>" alt="">
+            </div>
+            <div class="card-body">
               <p class="small my-courses-secondary mb-1"><?= accountEscape($level) ?></p>
               <h2 class="h3 mb-3"><?= accountEscape($title) ?></h2>
               <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2">
@@ -52,7 +54,7 @@ require __DIR__ . '/partials/nav.php';
                 <a class="btn btn-brown mb-2" href="certificate.php?course=<?= rawurlencode($courseId) ?>">View certificate</a>
                 <a class="learn-back d-block" href="<?= accountEscape($courseUrl) ?>">View course</a>
               <?php elseif ($progress['next'] !== null): ?>
-                <a class="btn btn-brown" href="<?= accountEscape($progress['next']) ?>">
+                <a class="btn btn-brown btn-lg w-100" href="<?= accountEscape($progress['next']) ?>">
                   <?= $progress['completed'] > 0 ? 'Continue learning' : 'Start learning' ?>
                 </a>
               <?php else: ?>
