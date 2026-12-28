@@ -1027,6 +1027,17 @@ a[href] {
     border-color: var(--course-filter-color);
 }
 
+.course-filters .form-check-input:focus {
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--color-secondary) 25%, transparent);
+}
+
+.course-filters .form-check-input:checked {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2329172e' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='m3 8 3 3 7-7'/%3E%3C/svg%3E");
+}
+
 .course-filters .btn-outline-light {
     --bs-btn-color: var(--course-filter-color);
     --bs-btn-border-color: var(--course-filter-color);
