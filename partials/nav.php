@@ -46,8 +46,14 @@
           <a class="nav-link" href="/blog.php"<?= ($pageTitle ?? '') === 'Blog' ? ' aria-current="page"' : '' ?>>Blog</a>
         </li>
       </ul>
-      <form class="my-3 my-xl-0 ms-xl-auto" role="search">
-        <input class="form-control form-control-lg input-circle" type="search" placeholder="Search for topics" aria-label="Search">
+      <form class="my-3 my-xl-0 ms-xl-auto position-relative site-search" role="search" action="search.php" method="get">
+        <input class="form-control form-control-lg input-circle" type="search" placeholder="Search for topics" aria-label="Search for topics" name="q" value="<?= accountEscape($searchQuery ?? '') ?>">
+        <button class="btn rounded-circle position-absolute top-50 end-0 translate-middle-y me-1 d-flex align-items-center justify-content-center p-0" type="submit" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"/>
+            <path d="m15 15 6 6"/>
+          </svg>
+        </button>
       </form>
       <?php if ($navLearner === null): ?>
         <div class="d-flex flex-wrap gap-2 site-account-links">

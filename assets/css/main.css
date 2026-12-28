@@ -64,6 +64,16 @@ a[href] {
     padding-right: 1.5rem;
 }
 
+.site-search {
+    width: min(100%, 22rem);
+}
+
+.site-search button {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-secondary);
+}
+
 .container-fluid {
     overflow: hidden;
 }
@@ -90,7 +100,7 @@ a[href] {
     padding-inline: 0;
 }
 .container-inner-header .form-control[type="search"] {
-    width: min(100%, 22rem);
+    padding-right: 3rem;
     background-color: transparent;
     border: 1px solid #e754aa;
     box-shadow: 0 0 .75rem rgb(231 84 170 / 40%), inset 0 0 .4rem rgb(231 84 170 / 15%);
