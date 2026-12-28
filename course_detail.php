@@ -99,8 +99,18 @@ include 'partials/nav.php';
           </div>
           <div class="course-detail-panel">
             <?php if (isset($course['checkout_price'])): ?>
-              <p class="h3 mb-3"><?= escapeCourse($course['checkout_price']) ?></p>
-              <a class="btn btn-brown btn-lg w-100 mb-4" href="checkout.php?course=<?= rawurlencode($courseId) ?>">Buy now</a>
+              <div class="text-center mb-4">
+                <p class="mb-2">
+                  <strong class="h3"><?= escapeCourse($course['checkout_price']) ?></strong>
+                  <span class="small ms-1">One-time payment</span>
+                </p>
+                <a class="btn btn-brown btn-lg w-100" href="checkout.php?course=<?= rawurlencode($courseId) ?>">Buy this course</a>
+                <div class="d-flex align-items-center gap-3 my-2 small" aria-hidden="true">
+                  <hr class="flex-grow-1">or<hr class="flex-grow-1">
+                </div>
+                <p class="mb-2">Subscribe for access to all courses.</p>
+                <a class="btn btn-yellow btn-lg w-100" href="subscribe.php">View subscription plans</a>
+              </div>
             <?php elseif ($lessons): ?>
               <a class="btn btn-brown btn-lg w-100 mb-4" href="learn.php">Start learning</a>
             <?php else: ?>

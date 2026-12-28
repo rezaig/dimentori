@@ -68,6 +68,15 @@ a[href] {
     color: var(--color-secondary) !important;
 }
 
+.btn-yellow {
+    --bs-btn-bg: var(--color-secondary);
+    --bs-btn-color: #29172e;
+    --bs-btn-hover-bg: var(--color-secondary);
+    --bs-btn-hover-color: #29172e;
+    --bs-btn-active-bg: var(--color-secondary);
+    --bs-btn-active-color: #29172e;
+}
+
 .input-circle {
     border-radius: 10rem;
     border: none;
