@@ -71,7 +71,7 @@ a[href] {
 .site-search button {
     width: 2.5rem;
     height: 2.5rem;
-    color: var(--color-secondary);
+    color: var(--color-primary);
 }
 
 .container-fluid {
