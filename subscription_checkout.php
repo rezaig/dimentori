@@ -7,10 +7,10 @@ if (!is_string($duration) || !isset($plans[$duration])) {
 }
 
 $months = (int) $duration;
-$durationLabel = $months === 1 ? '1 month' : $months . ' months';
+$durationLabel = $months . ' months';
 $rate = $plans[$months];
 $total = $rate * $months;
-$savings = ($plans[1] - $rate) * $months;
+$savings = ($plans[6] - $rate) * $months;
 $rupiah = static fn(int $amount): string => 'Rp ' . number_format($amount, 0, ',', '.');
 $pageTitle = 'Subscription checkout';
 require __DIR__ . '/partials/header.php';
@@ -21,7 +21,7 @@ require __DIR__ . '/partials/nav.php';
   <div class="container-inner">
     <a class="learn-back" href="subscribe.php?duration=<?= $months ?>">← Change plan</a>
     <h1 class="display-5 mt-3 mb-4">Subscription checkout</h1>
-    <div class="row g-4">
+    <div class="row g-4 justify-content-center">
       <section class="col-lg-7">
         <div class="my-courses-panel">
           <h2 class="h4">Dimentori · <?= $durationLabel ?></h2>
@@ -47,7 +47,7 @@ require __DIR__ . '/partials/nav.php';
             </div>
           </dl>
           <?php if ($savings > 0): ?>
-            <p class="text-yellow small">You save <?= $rupiah($savings) ?> compared with the 1-month rate.</p>
+            <p class="text-yellow small">You save <?= $rupiah($savings) ?> compared with the monthly rate of the 6-month plan.</p>
           <?php endif; ?>
           <button class="btn btn-brown btn-lg w-100" type="button" data-bs-toggle="collapse" data-bs-target="#payment-preview" aria-expanded="false" aria-controls="payment-preview">Proceed to payment</button>
           <div class="collapse" id="payment-preview">

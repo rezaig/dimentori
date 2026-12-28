@@ -15,17 +15,17 @@ include __DIR__ . '/partials/nav.php';
   </header>
   <form id="subscription-options" action="subscription_checkout.php" method="get">
     <h2 class="visually-hidden">Subscription duration</h2>
-    <div class="row g-4">
+    <div class="row g-4 justify-content-center">
       <?php foreach ($plans as $months => $rate): ?>
-        <?php $durationLabel = $months === 1 ? '1 month' : $months . ' months'; ?>
-        <div class="col-md-4">
+        <?php $durationLabel = $months . ' months'; ?>
+        <div class="col-md-6 col-lg-5">
           <label class="subscription-plan" data-summary="<?= $durationLabel ?> · Rp <?= number_format($rate * $months, 0, ',', '.') ?> total">
             <span class="d-flex align-items-center gap-2 fs-5">
               <input type="radio" name="duration" value="<?= $months ?>" <?= $months === (int) $selectedDuration ? 'checked' : '' ?>>
               <?= $durationLabel ?>
             </span>
-            <?php if ($rate < $plans[1]): ?>
-              <span class="badge rounded-pill position-absolute top-0 end-0 translate-middle-y me-3">Save <?= round(100 * (1 - $rate / $plans[1])) ?>%</span>
+            <?php if ($rate < $plans[6]): ?>
+              <span class="badge rounded-pill position-absolute top-0 end-0 translate-middle-y me-3">Save <?= round(100 * (1 - $rate / $plans[6])) ?>%</span>
             <?php endif; ?>
             <strong class="fs-3 mt-3">Rp <?= number_format($rate, 0, ',', '.') ?></strong> per month
             <span class="text-white-50 mt-2">Rp <?= number_format($rate * $months, 0, ',', '.') ?> total</span>
@@ -33,7 +33,7 @@ include __DIR__ . '/partials/nav.php';
         </div>
       <?php endforeach; ?>
     </div>
-    <p class="text-center small mt-3">Savings are based on the 1-month rate.</p>
+    <p class="text-center small mt-3">Savings are based on the monthly rate of the 6-month plan.</p>
   </form>
   <div class="text-center mb-5">
     <button class="btn btn-lg rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#plan-summary">Review plan</button>

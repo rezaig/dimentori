@@ -1,5 +1,5 @@
 <?php
-$plans = [1 => 100000, 6 => 85000, 12 => 70000];
+$plans = [6 => 85000, 12 => 70000];
 $benefits = [
   ['Full course library', 'Switch between programming, AI agents and Google Ads without buying each course separately.'],
   ['Self-paced lessons', 'Watch on your own schedule and replay tricky sections as often as you need during your plan.'],
