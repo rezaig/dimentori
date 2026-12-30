@@ -212,7 +212,7 @@ a[href] {
     position: relative;
     display: grid;
     align-items: end;
-    min-height: clamp(17rem, 30vw, 25rem);
+    min-height: clamp(20rem, 36vw, 31rem);
     padding: clamp(1rem, 4vw, 3rem);
 }
 
