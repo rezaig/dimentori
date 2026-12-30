@@ -1,4 +1,4 @@
-<div class="home-course-strip" tabindex="0" role="region" aria-labelledby="<?= htmlspecialchars($courseStripHeadingId, ENT_QUOTES, 'UTF-8') ?>">
+<div id="<?= htmlspecialchars($courseStripHeadingId, ENT_QUOTES, 'UTF-8') ?>-strip" class="home-course-strip" tabindex="0" role="region" aria-labelledby="<?= htmlspecialchars($courseStripHeadingId, ENT_QUOTES, 'UTF-8') ?>">
   <?php
   $courses = require __DIR__ . '/../data/courses.php';
   foreach ($courses as $courseId => $course):

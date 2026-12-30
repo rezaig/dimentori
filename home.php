@@ -31,44 +31,37 @@
   </div>
 </nav>
 
-<section class="container-fluid home-section home-courses" aria-labelledby="courses-heading">
-  <div class="container-inner">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 courses-heading-row">
-      <h2 id="courses-heading" class="display-5 mb-0">Programming courses</h2>
-      <a class="d-inline-flex align-items-center gap-2 fs-5 text-yellow text-decoration-none text-nowrap" href="courses.php">
-        <span class="text-decoration-underline">Explore courses</span>
-        <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
-      </a>
+<?php
+$courseSections = [
+  'courses-heading' => 'Programming courses',
+  'ai-agent-courses-heading' => 'AI Agent courses',
+  'google-ads-courses-heading' => 'Google Ads courses',
+];
+?>
+<?php foreach ($courseSections as $courseStripHeadingId => $heading): ?>
+  <section class="container-fluid home-section home-courses" aria-labelledby="<?= $courseStripHeadingId ?>">
+    <div class="container-inner">
+      <div class="d-flex align-items-center justify-content-between gap-3 courses-heading-row">
+        <div class="d-flex flex-wrap align-items-center column-gap-3 row-gap-2 courses-heading-main">
+          <h2 id="<?= $courseStripHeadingId ?>" class="display-5 text-break mb-0"><?= $heading ?></h2>
+          <a class="d-inline-flex align-items-center gap-2 fs-5 text-yellow text-decoration-none" href="courses.php">
+            <span class="text-decoration-underline">Explore courses</span>
+            <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="d-flex gap-1 flex-shrink-0" role="group" aria-label="Navigate <?= $heading ?>">
+          <button class="btn home-course-control rounded-circle" type="button" data-course-previous aria-controls="<?= $courseStripHeadingId ?>-strip" aria-label="Previous course" disabled>
+            <span aria-hidden="true">‹</span>
+          </button>
+          <button class="btn home-course-control rounded-circle" type="button" data-course-next aria-controls="<?= $courseStripHeadingId ?>-strip" aria-label="Next course" disabled>
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
     </div>
-  </div>
-  <?php $courseStripHeadingId = 'courses-heading'; include "partials/course_cards.php"; ?>
-</section>
-
-<section class="container-fluid home-section home-courses" aria-labelledby="ai-agent-courses-heading">
-  <div class="container-inner">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 courses-heading-row">
-      <h2 id="ai-agent-courses-heading" class="display-5 mb-0">AI Agent courses</h2>
-      <a class="d-inline-flex align-items-center gap-2 fs-5 text-yellow text-decoration-none text-nowrap" href="courses.php">
-        <span class="text-decoration-underline">Explore courses</span>
-        <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
-      </a>
-    </div>
-  </div>
-  <?php $courseStripHeadingId = 'ai-agent-courses-heading'; include "partials/course_cards.php"; ?>
-</section>
-
-<section class="container-fluid home-section home-courses" aria-labelledby="google-ads-courses-heading">
-  <div class="container-inner">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 courses-heading-row">
-      <h2 id="google-ads-courses-heading" class="display-5 mb-0">Google Ads courses</h2>
-      <a class="d-inline-flex align-items-center gap-2 fs-5 text-yellow text-decoration-none text-nowrap" href="courses.php">
-        <span class="text-decoration-underline">Explore courses</span>
-        <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
-      </a>
-    </div>
-  </div>
-  <?php $courseStripHeadingId = 'google-ads-courses-heading'; include "partials/course_cards.php"; ?>
-</section>
+    <?php include __DIR__ . '/partials/course_cards.php'; ?>
+  </section>
+<?php endforeach; ?>
 
 <section class="container-fluid home-section" aria-labelledby="reason-heading">
   <div class="container-inner">
@@ -265,40 +258,6 @@
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script>
-  new Swiper(".mySwiper1", {
-    slidesPerView: 5,
-    spaceBetween: 30,
-    navigation: {
-      nextEl: ".swiper-nav-next1",
-      prevEl: ".swiper-nav-prev1",
-    },
-  });
-  new Swiper(".mySwiper2", {
-    slidesPerView: 4,
-    spaceBetween: 30,
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
-    navigation: {
-      nextEl: ".swiper-nav-next2",
-      prevEl: ".swiper-nav-prev2",
-    },
-  });
-  new Swiper(".mySwiper3", {
-    slidesPerView: 4,
-    spaceBetween: 30,
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
-    navigation: {
-      nextEl: ".swiper-nav-next3",
-      prevEl: ".swiper-nav-prev3",
-    },
-  });
-</script>
+<script src="assets/js/main.js"></script>
 
 <?php include "partials/footer.php" ?>

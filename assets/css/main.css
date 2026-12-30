@@ -288,6 +288,35 @@ a[href] {
     margin-bottom: 0.5rem;
 }
 
+.courses-heading-main {
+    min-width: 0;
+}
+
+.home-course-control {
+    --bs-btn-color: var(--color-secondary);
+    --bs-btn-border-color: var(--color-secondary);
+    --bs-btn-hover-color: #29172e;
+    --bs-btn-hover-bg: var(--color-secondary);
+    --bs-btn-hover-border-color: var(--color-secondary);
+    --bs-btn-active-color: #29172e;
+    --bs-btn-active-bg: var(--color-secondary);
+    --bs-btn-active-border-color: var(--color-secondary);
+    --bs-btn-disabled-color: var(--color-secondary);
+    --bs-btn-disabled-border-color: var(--color-secondary);
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.home-course-control:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
 .home-courses {
     --course-strip-inset: max(
         calc(var(--bs-gutter-x) / 2 + var(--container-gutter)),
@@ -334,6 +363,12 @@ a[href] {
 
 .home-course-strip::-webkit-scrollbar {
     display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .home-course-strip {
+        scroll-behavior: smooth;
+    }
 }
 
 .home-course-strip:focus-visible {
