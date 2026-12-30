@@ -119,6 +119,19 @@ a[href] {
 .container-inner-header .nav-link {
     padding-inline: 0;
 }
+.site-nav .navbar-toggler {
+    color: var(--color-secondary);
+}
+.site-nav .navbar-toggler[aria-expanded="false"] .navbar-toggler-close-icon,
+.site-nav .navbar-toggler[aria-expanded="true"] .navbar-toggler-menu-icon {
+    display: none;
+}
+.site-nav .navbar-toggler:focus {
+    box-shadow: none;
+}
+.site-nav .navbar-toggler:focus-visible {
+    background-color: color-mix(in srgb, var(--color-secondary) 15%, transparent);
+}
 .container-inner-header .form-control[type="search"] {
     padding-right: 3rem;
     background-color: transparent;

@@ -5,8 +5,11 @@
       <img src="./assets/img/logo.png" alt="">
       Dimentori
     </a>
-    <button class="navbar-toggler order-2" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+    <button class="navbar-toggler border-0 p-0 order-2" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Toggle navigation">
+      <svg width="28" height="30" viewBox="0 0 28 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path class="navbar-toggler-menu-icon" d="M1 7h26M1 15h26M1 23h26"/>
+        <path class="navbar-toggler-close-icon" d="m4 5 20 20M24 5 4 25"/>
+      </svg>
     </button>
     <?php if ($navLearner !== null): ?>
       <div class="d-flex align-items-center justify-content-end gap-2 col-12 col-sm-auto order-2 order-sm-1 order-xl-2 ms-auto ms-xl-0 site-account-links">
