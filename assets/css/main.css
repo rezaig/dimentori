@@ -1406,10 +1406,6 @@ a[href] {
     }
 }
 
-.subscription {
-    max-width: 1080px;
-}
-
 .subscription-plan {
     display: flex;
     flex-direction: column;
