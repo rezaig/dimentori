@@ -40,8 +40,8 @@
         <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
       </a>
     </div>
-    <?php $courseStripHeadingId = 'courses-heading'; include "partials/course_cards.php"; ?>
   </div>
+  <?php $courseStripHeadingId = 'courses-heading'; include "partials/course_cards.php"; ?>
 </section>
 
 <section class="container-fluid home-section home-courses" aria-labelledby="ai-agent-courses-heading">
@@ -53,8 +53,8 @@
         <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
       </a>
     </div>
-    <?php $courseStripHeadingId = 'ai-agent-courses-heading'; include "partials/course_cards.php"; ?>
   </div>
+  <?php $courseStripHeadingId = 'ai-agent-courses-heading'; include "partials/course_cards.php"; ?>
 </section>
 
 <section class="container-fluid home-section home-courses" aria-labelledby="google-ads-courses-heading">
@@ -66,8 +66,8 @@
         <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
       </a>
     </div>
-    <?php $courseStripHeadingId = 'google-ads-courses-heading'; include "partials/course_cards.php"; ?>
   </div>
+  <?php $courseStripHeadingId = 'google-ads-courses-heading'; include "partials/course_cards.php"; ?>
 </section>
 
 <section class="container-fluid home-section" aria-labelledby="reason-heading">
