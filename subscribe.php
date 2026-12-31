@@ -44,7 +44,7 @@ include __DIR__ . '/partials/nav.php';
       <div class="row g-4">
         <?php foreach ($benefits as [$title, $description]): ?>
           <div class="col-md-6 d-flex gap-3">
-            <span class="text-yellow fs-5" aria-hidden="true">✓</span>
+            <i class="fa-solid fa-check text-yellow fs-5" aria-hidden="true"></i>
             <div>
               <h3 class="h5"><?= $title ?></h3>
               <p class="mb-0 opacity-75"><?= $description ?></p>
