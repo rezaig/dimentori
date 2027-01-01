@@ -68,7 +68,6 @@ include 'partials/nav.php';
 
 <main class="container-fluid overflow-visible">
   <div class="container-inner">
-    <a class="learn-back" href="home.php#courses-heading">← Back to courses</a>
     <?php if ($course === null): ?>
       <h1 class="display-5 mt-3">Course not found</h1>
       <p>Choose a course from the catalog.</p>

@@ -85,7 +85,6 @@ include 'partials/nav.php';
 <main class="container-fluid">
   <div class="container-inner">
     <header class="mb-4">
-      <a class="learn-back" href="course_detail.php?course=javascript-fundamentals">← Back to course details</a>
       <h1 class="display-5 mt-2 mb-0"><?= escapeLearn($pageTitle) ?></h1>
     </header>
 
