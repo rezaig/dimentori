@@ -4,6 +4,8 @@
 
 The project is currently a UI design mockup. Build and preview pages with the existing PHP templates and static sample data. Keep new features free of database dependencies, SQL queries, migrations, and application frameworks until implementation is explicitly requested. Reuse the existing Bootstrap styles and shared partials.
 
+Do not store mockup feature data on the server, including in PHP sessions, files, or databases. Use static sample data and simulate form actions in the browser without persisting changes.
+
 ## Project Structure
 
 Codementory is a PHP site with page templates at the repository root. Start with `home.php` for the landing page, `courses.php` and `courses_by_topic.php` for course listings, and `learn.php` for the learning view. Shared page headers, navigation, footers, and account modals live in `partials/`. Edit those files when a change should apply across pages.

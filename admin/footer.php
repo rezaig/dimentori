@@ -10,6 +10,28 @@
       </form>
     </dialog>
     <script>
+      document.querySelectorAll('[data-admin-menu]').forEach(toggle => {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+        function showMenu(open) {
+          menu.hidden = !open;
+          if (open) {
+            menu.classList.add('end-0');
+            if (menu.getBoundingClientRect().left < 0) menu.classList.remove('end-0');
+          }
+          toggle.setAttribute('aria-expanded', String(open));
+        }
+        toggle.addEventListener('click', () => showMenu(menu.hidden));
+        document.addEventListener('click', event => {
+          if (!menu.parentElement.contains(event.target)) showMenu(false);
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && !menu.hidden) {
+            showMenu(false);
+            toggle.focus();
+          }
+        });
+      });
+
       document.getElementById('logout-trigger').addEventListener('click', () => {
         document.getElementById('logout-dialog').showModal();
       });
@@ -31,6 +53,18 @@
     </form>
   </dialog>
   <script src="delete_confirmation.js"></script>
+  <?php if (in_array($active ?? '', ['blog.php', 'post_categories.php'], true)): ?>
+    <script>
+      document.addEventListener('submit', event => {
+        if (event.defaultPrevented || !event.target.hasAttribute('data-mock-form')) return;
+        event.preventDefault();
+        const notice = document.querySelector('[data-mock-notice]');
+        notice.textContent = 'Design preview. Changes are not saved.';
+        notice.hidden = false;
+        notice.scrollIntoView({ block: 'nearest' });
+      });
+    </script>
+  <?php endif; ?>
   <script src="tag_select.js"></script>
 </body>
 </html>

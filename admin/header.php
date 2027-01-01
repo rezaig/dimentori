@@ -26,8 +26,21 @@
       </a>
       <?php if (!empty($_SESSION['admin'])): ?>
         <nav class="d-flex flex-wrap gap-3" aria-label="Admin navigation">
-          <?php foreach (['index.php' => 'Dashboard', 'learners.php' => 'Learners', 'courses.php' => 'Courses', 'instructor.php' => 'Instructor', 'categories.php' => 'Categories', 'topics.php' => 'Topics', 'users.php' => 'Users'] as $url => $label): ?>
-            <a href="<?= $url ?>" <?= ($active ?? '') === $url ? 'aria-current="page"' : '' ?>><?= $label ?></a>
+          <a href="index.php" <?= ($active ?? '') === 'index.php' ? 'aria-current="page"' : '' ?>>Dashboard</a>
+          <a href="learners.php" <?= ($active ?? '') === 'learners.php' ? 'aria-current="page"' : '' ?>>Learners</a>
+          <?php foreach ([
+            'Course' => ['courses.php' => 'List courses', 'instructor.php' => 'Instructor', 'categories.php' => 'Categories', 'topics.php' => 'Topics'],
+            'Blog' => ['blog.php' => 'List posts', 'post_categories.php' => 'Category posts'],
+          ] as $label => $links): ?>
+            <?php $menuId = strtolower($label) . '-menu'; ?>
+            <div class="position-relative">
+              <button type="button" class="dropdown-toggle bg-transparent border-0 p-0 <?= isset($links[$active ?? '']) ? 'text-yellow' : 'text-reset' ?>" aria-expanded="false" aria-controls="<?= $menuId ?>" data-admin-menu><?= $label ?></button>
+              <div id="<?= $menuId ?>" class="admin-panel position-absolute top-100 end-0 z-3 mt-2 p-3 text-nowrap" hidden>
+                <?php foreach ($links as $url => $linkLabel): ?>
+                  <a class="d-block py-1" href="<?= $url ?>" <?= ($active ?? '') === $url ? 'aria-current="page"' : '' ?>><?= $linkLabel ?></a>
+                <?php endforeach; ?>
+              </div>
+            </div>
           <?php endforeach; ?>
         </nav>
         <button class="admin-logout d-inline-flex align-items-center gap-2" type="button" id="logout-trigger" aria-haspopup="dialog">
