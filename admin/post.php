@@ -1,11 +1,11 @@
 <?php
 require __DIR__ . '/blog_data.php';
-$title = 'Blog';
-$active = 'blog.php';
+$title = 'Posts';
+$active = 'post.php';
 require __DIR__ . '/header.php';
 ?>
 <div class="d-flex align-items-center justify-content-between mb-4">
-  <h1 class="mb-0">Blog</h1>
+  <h1 class="mb-0">Posts</h1>
   <a class="btn admin-primary" href="post_edit.php">New post</a>
 </div>
 <p class="alert alert-info" role="status" data-mock-notice hidden></p>

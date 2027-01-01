@@ -2,10 +2,10 @@
 require __DIR__ . '/blog_data.php';
 $id = inputText($_GET, 'id');
 if ($id !== '' && !isset($posts[$id])) {
-  go('blog.php');
+  go('post.php');
 }
 $title = $id === '' ? 'New post' : 'Edit post';
-$active = 'blog.php';
+$active = 'post.php';
 $enableCodeLanguages = true;
 $post = $posts[$id] ?? ['title' => '', 'category' => '', 'content' => '', 'summary' => '', 'status' => 'Draft'];
 require __DIR__ . '/header.php';
@@ -47,7 +47,7 @@ require __DIR__ . '/header.php';
       </label>
       <div class="d-flex gap-2">
         <button class="btn admin-primary">Save post</button>
-        <a class="btn btn-outline-light" href="blog.php">Cancel</a>
+        <a class="btn btn-outline-light" href="post.php">Cancel</a>
       </div>
     </div>
   </div>

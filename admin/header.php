@@ -29,8 +29,8 @@
           <a href="index.php" <?= ($active ?? '') === 'index.php' ? 'aria-current="page"' : '' ?>>Dashboard</a>
           <a href="learners.php" <?= ($active ?? '') === 'learners.php' ? 'aria-current="page"' : '' ?>>Learners</a>
           <?php foreach ([
-            'Course' => ['courses.php' => 'List courses', 'instructor.php' => 'Instructor', 'categories.php' => 'Categories', 'topics.php' => 'Topics'],
-            'Blog' => ['blog.php' => 'List posts', 'post_categories.php' => 'Category posts'],
+            'Course' => ['courses.php' => 'Courses', 'categories.php' => 'Categories', 'topics.php' => 'Topics', 'instructor.php' => 'Instructor'],
+            'Blog' => ['post.php' => 'Posts', 'post_categories.php' => 'Post categories'],
           ] as $label => $links): ?>
             <?php $menuId = strtolower($label) . '-menu'; ?>
             <div class="position-relative">
