@@ -5,7 +5,7 @@
   </div>
 
   <nav class="account-settings-nav" aria-label="Account navigation">
-    <a href="profile.php"<?= $pageTitle === 'Edit Profile' ? ' aria-current="page"' : '' ?>>Edit Profile</a>
-    <a href="account.php"<?= $pageTitle === 'Account Settings' ? ' aria-current="page"' : '' ?>>Account Settings</a>
+    <a href="profile.php"<?= $pageTitle === 'Edit profile' ? ' aria-current="page"' : '' ?>>Edit profile</a>
+    <a href="account.php"<?= $pageTitle === 'Account settings' ? ' aria-current="page"' : '' ?>>Account settings</a>
   </nav>
 </aside>

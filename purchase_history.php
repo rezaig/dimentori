@@ -6,7 +6,7 @@ if ($receiptId !== null && $receipt === null) {
   http_response_code(404);
 }
 
-$pageTitle = $receiptId === null ? 'Purchase History' : 'Receipt';
+$pageTitle = $receiptId === null ? 'Purchase history' : 'Receipt';
 require __DIR__ . '/partials/header.php';
 require __DIR__ . '/partials/nav.php';
 ?>
@@ -14,7 +14,7 @@ require __DIR__ . '/partials/nav.php';
 <main class="container-fluid">
   <div class="container-inner">
     <?php if ($receiptId !== null): ?>
-      <a class="learn-back d-print-none" href="purchase_history.php">← Back to Purchase History</a>
+      <a class="learn-back d-print-none" href="purchase_history.php">← Back to Purchase history</a>
       <?php if ($receipt === null): ?>
         <h1 class="display-5 mt-3">Receipt not found</h1>
       <?php else: ?>
@@ -26,7 +26,7 @@ require __DIR__ . '/partials/nav.php';
         ?>
       <?php endif; ?>
     <?php else: ?>
-      <h1 class="display-5 mb-4" id="purchase-history-heading">Purchase History</h1>
+      <h1 class="display-5 mb-4" id="purchase-history-heading">Purchase history</h1>
       <div class="my-courses-panel table-responsive position-relative" role="region" aria-labelledby="purchase-history-heading" tabindex="0">
         <table class="table purchase-history-table align-middle mb-0">
           <thead>

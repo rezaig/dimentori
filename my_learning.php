@@ -26,14 +26,14 @@ foreach ($percentages as $id => $percent) {
 $total = count($percentages);
 $activeEnd = count($groups['In progress']) * 100 / $total;
 
-$pageTitle = 'My Learning';
+$pageTitle = 'My learning';
 require __DIR__ . '/partials/header.php';
 require __DIR__ . '/partials/nav.php';
 ?>
 
 <main class="container-fluid">
   <div class="container-inner learning-dashboard">
-    <h1 class="display-5 mb-4">My Learning</h1>
+    <h1 class="display-5 mb-4">My learning</h1>
     <div class="row g-4">
       <div class="col-lg-8">
         <?php foreach (['In progress', 'Completed'] as $status): ?>

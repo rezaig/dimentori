@@ -13,19 +13,19 @@
     </button>
     <?php if ($navLearner !== null): ?>
       <div class="d-flex align-items-center justify-content-end gap-2 col-12 col-sm-auto order-2 order-sm-1 order-xl-2 ms-auto ms-xl-0 site-account-links">
-        <a class="btn btn-link-brown btn-lg" href="my_learning.php"<?= ($pageTitle ?? '') === 'My Learning' ? ' aria-current="page"' : '' ?>>My Learning</a>
+        <a class="btn btn-link-brown btn-lg" href="my_learning.php"<?= ($pageTitle ?? '') === 'My learning' ? ' aria-current="page"' : '' ?>>My learning</a>
         <div class="dropdown site-profile">
           <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
             <img class="rounded-circle object-fit-cover" src="<?= accountEscape(profilePhotoUrl($navLearner)) ?>" width="40" height="40" alt="">
           </button>
           <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
             <li><span class="dropdown-header"><?= accountEscape($navLearner['name']) ?></span></li>
-            <li><a class="dropdown-item" href="my_learning.php"<?= ($pageTitle ?? '') === 'My Learning' ? ' aria-current="page"' : '' ?>>My Learning</a></li>
-            <li><a class="dropdown-item" href="my_courses.php"<?= ($pageTitle ?? '') === 'My Courses' ? ' aria-current="page"' : '' ?>>My Courses</a></li>
-            <li><a class="dropdown-item" href="profile.php"<?= ($pageTitle ?? '') === 'Edit Profile' ? ' aria-current="page"' : '' ?>>Edit Profile</a></li>
-            <li><a class="dropdown-item" href="account.php"<?= ($pageTitle ?? '') === 'Account Settings' ? ' aria-current="page"' : '' ?>>Account Settings</a></li>
-            <li><a class="dropdown-item" href="my_plan.php"<?= ($pageTitle ?? '') === 'My Plan' ? ' aria-current="page"' : '' ?>>My Plan</a></li>
-            <li><a class="dropdown-item" href="purchase_history.php"<?= ($pageTitle ?? '') === 'Purchase History' ? ' aria-current="page"' : '' ?>>Purchase History</a></li>
+            <li><a class="dropdown-item" href="my_learning.php"<?= ($pageTitle ?? '') === 'My learning' ? ' aria-current="page"' : '' ?>>My learning</a></li>
+            <li><a class="dropdown-item" href="my_courses.php"<?= ($pageTitle ?? '') === 'My courses' ? ' aria-current="page"' : '' ?>>My courses</a></li>
+            <li><a class="dropdown-item" href="profile.php"<?= ($pageTitle ?? '') === 'Edit profile' ? ' aria-current="page"' : '' ?>>Edit profile</a></li>
+            <li><a class="dropdown-item" href="account.php"<?= ($pageTitle ?? '') === 'Account settings' ? ' aria-current="page"' : '' ?>>Account settings</a></li>
+            <li><a class="dropdown-item" href="my_plan.php"<?= ($pageTitle ?? '') === 'My plan' ? ' aria-current="page"' : '' ?>>My plan</a></li>
+            <li><a class="dropdown-item" href="purchase_history.php"<?= ($pageTitle ?? '') === 'Purchase history' ? ' aria-current="page"' : '' ?>>Purchase history</a></li>
             <li><hr class="dropdown-divider"></li>
             <li>
               <form action="account_session.php" method="post">
@@ -60,8 +60,8 @@
       </form>
       <?php if ($navLearner === null): ?>
         <div class="d-flex flex-wrap gap-2 site-account-links">
-          <a class="btn btn-link-brown btn-lg" href="signup.php">Sign Up</a>
-          <a class="btn btn-brown btn-lg" href="login.php">Login</a>
+          <a class="btn btn-link-brown btn-lg" href="signup.php">Sign up</a>
+          <a class="btn btn-brown btn-lg" href="login.php">Log in</a>
         </div>
       <?php endif; ?>
     </div>

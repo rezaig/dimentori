@@ -1,6 +1,6 @@
 <?php
 $authPage = 'signup';
-$authHeading = 'Create an account';
+$authHeading = 'Sign up';
 $authDescription = 'Create an account to start learning with Dimentori.';
 $authButton = 'Create account';
 $authFeedback = 'Account registration is currently unavailable.';

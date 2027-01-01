@@ -67,7 +67,7 @@ require __DIR__ . '/header.php';
 
       <p class="auth-switch">
         <?php if ($authPage === 'login'): ?>
-          New to Dimentori? <a href="signup.php">Create an account</a>
+          Don't have an account? <a href="signup.php">Sign up</a>
         <?php elseif ($authPage === 'signup'): ?>
           Already have an account? <a href="login.php">Log in</a>
         <?php else: ?>
