@@ -50,6 +50,18 @@ require __DIR__ . '/header.php';
         <a class="btn btn-outline-light" href="post.php">Cancel</a>
       </div>
     </div>
+    <?php if ($id !== ''): ?>
+      <details class="admin-panel mt-4">
+        <summary>Danger zone</summary>
+        <button class="btn btn-outline-danger mt-3" type="submit" form="delete-post" name="delete" value="<?= e($id) ?>"
+          data-delete-confirm="Delete “<?= e($post['title']) ?>”?">Delete post</button>
+      </details>
+    <?php endif; ?>
   </div>
 </form>
+<?php if ($id !== ''): ?>
+  <form id="delete-post" method="post" data-mock-form>
+    <?php tokenField(); ?>
+  </form>
+<?php endif; ?>
 <?php require __DIR__ . '/footer.php'; ?>
