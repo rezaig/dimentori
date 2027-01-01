@@ -29,6 +29,5 @@ require __DIR__ . '/header.php';
     <label>Password<input class="form-control" type="password" name="password" autocomplete="current-password" required></label>
     <button class="btn admin-primary">Log in</button>
   </form>
-  <a class="d-inline-block mt-4" href="../home.php">Back to the homepage</a>
 </div>
 <?php require __DIR__ . '/footer.php'; ?>
