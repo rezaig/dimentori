@@ -39,6 +39,7 @@ if ($isPost) {
   }
 }
 $title = $id === '' ? 'Add user' : 'Edit user';
+$showMockFormNotice = $id !== '';
 require __DIR__ . '/header.php';
 ?>
 <a class="d-inline-block mb-3" href="users.php"><span aria-hidden="true">←</span> Back to Users</a>
@@ -71,4 +72,14 @@ require __DIR__ . '/header.php';
     </div>
   </form>
 </div>
+<?php if ($id !== ''): ?>
+  <details class="admin-panel mt-4">
+    <summary>Danger zone</summary>
+    <form method="post" data-mock-form class="mt-3">
+      <button class="btn btn-outline-danger" type="submit"
+        data-delete-confirm="Delete “<?= e($user['name']) ?>”?" data-delete-requires-text>Delete user</button>
+    </form>
+    <p class="alert alert-info mt-3 mb-0" role="status" data-mock-notice hidden></p>
+  </details>
+<?php endif; ?>
 <?php require __DIR__ . '/footer.php'; ?>

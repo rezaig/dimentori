@@ -19,19 +19,20 @@ require __DIR__ . '/header.php';
     </thead>
     <tbody>
       <?php foreach ($learners as $id => $learner): ?>
+        <?php $detailUrl = 'learner_detail.php?id=' . rawurlencode($id); ?>
         <tr>
           <th scope="row">
             <div class="d-flex align-items-center gap-3">
               <?php require __DIR__ . '/learner_avatar.php'; ?>
               <div class="text-break">
-                <?= e($learner['full_name']) ?>
+                <a href="<?= e($detailUrl) ?>"><?= e($learner['full_name']) ?></a>
                 <span class="d-block small fw-normal"><?= e($learner['email']) ?></span>
               </div>
             </div>
           </th>
           <td class="text-center"><?= count($learner['purchases']) ?></td>
           <td class="text-end">
-            <a class="btn btn-sm btn-outline-light text-nowrap" href="learner_detail.php?id=<?= rawurlencode($id) ?>">View detail<span class="visually-hidden"> for <?= e($learner['full_name']) ?></span></a>
+            <a class="btn btn-sm btn-outline-light text-nowrap" href="<?= e($detailUrl) ?>">View<span class="visually-hidden"> <?= e($learner['full_name']) ?></span></a>
           </td>
         </tr>
       <?php endforeach; ?>

@@ -53,7 +53,7 @@
     </form>
   </dialog>
   <script src="delete_confirmation.js"></script>
-  <?php if (in_array($active ?? '', ['post.php', 'post_categories.php'], true)): ?>
+  <?php if (!empty($showMockFormNotice) || in_array($active ?? '', ['post.php', 'post_categories.php'], true)): ?>
     <script>
       document.addEventListener('submit', event => {
         if (event.defaultPrevented || !event.target.hasAttribute('data-mock-form')) return;
