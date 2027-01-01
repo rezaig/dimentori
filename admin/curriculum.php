@@ -45,7 +45,7 @@ require __DIR__ . '/header.php';
   <h1>Course not found</h1>
   <a href="courses.php">Back to courses</a>
 <?php else: ?>
-  <a href="<?= e($courseUrl) ?>">← Back to course</a>
+  <a href="<?= e($courseUrl) ?>">← Back to Course</a>
   <h1 class="mt-3">Manage curriculum</h1>
   <p class="admin-muted mb-4"><?= e($course['title']) ?></p>
   <?php adminNotice(); ?>

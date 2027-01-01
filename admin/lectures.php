@@ -36,7 +36,7 @@ if ($section === null):
   <h1>Section not found</h1>
   <a href="courses.php">Back to courses</a>
 <?php else: ?>
-  <a href="<?= e($curriculumUrl) ?>">← Back to curriculum</a>
+  <a href="<?= e($curriculumUrl) ?>">← Back to Curriculum</a>
   <h1 class="mt-3">Manage lectures</h1>
   <p class="admin-muted mb-4"><?= e($catalog[$id]['title']) ?> · <?= e($section['title']) ?></p>
   <?php adminNotice(); ?>

@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
 }
 require __DIR__ . '/header.php';
 ?>
-<a href="courses.php">← Courses</a>
+<a href="courses.php">← Back to Courses</a>
 <h1 class="mt-3 mb-4"><?= e($title) ?></h1>
 <?php adminNotice(); ?>
 <?php if (isset($error)): ?><p class="alert alert-danger" role="alert"><?= e($error) ?></p><?php endif; ?>
