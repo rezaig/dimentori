@@ -41,7 +41,7 @@ if ($isPost) {
 $title = $id === '' ? 'Add user' : 'Edit user';
 require __DIR__ . '/header.php';
 ?>
-<a class="d-inline-block mb-3" href="users.php">← Users</a>
+<a class="d-inline-block mb-3" href="users.php"><span aria-hidden="true">←</span> Back to Users</a>
 <h1 class="mb-4"><?= e($title) ?></h1>
 <?php if (isset($error)): ?><p class="alert alert-danger" role="alert"><?= e($error) ?></p><?php endif; ?>
 <div class="admin-panel">
