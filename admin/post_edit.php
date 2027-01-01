@@ -10,6 +10,7 @@ $enableCodeLanguages = true;
 $post = $posts[$id] ?? ['title' => '', 'category' => '', 'content' => '', 'summary' => '', 'status' => 'Draft'];
 require __DIR__ . '/header.php';
 ?>
+<a class="d-inline-block mb-3" href="post.php"><span aria-hidden="true">←</span> Back to Posts</a>
 <h1 class="mb-4"><?= e($title) ?></h1>
 <p class="alert alert-info" role="status" data-mock-notice hidden></p>
 <form method="post" data-mock-form class="row g-3">
@@ -45,6 +46,17 @@ require __DIR__ . '/header.php';
           <option <?= $post['status'] === 'Published' ? 'selected' : '' ?>>Published</option>
         </select>
       </label>
+      <div>
+        <label class="d-block mb-2" for="thumbnail-upload">Thumbnail</label>
+        <div class="thumbnail-dropzone position-relative" id="thumbnail-dropzone">
+          <input class="visually-hidden" type="file" id="thumbnail-upload" accept="image/jpeg,image/png,image/webp" aria-describedby="thumbnail-help">
+          <img class="admin-thumb<?= isset($post['image']) ? '' : ' d-none' ?>" id="image-preview"
+            <?php if (isset($post['image'])): ?>src="../<?= e($post['image']) ?>"<?php endif; ?> alt="Thumbnail preview">
+          <label class="stretched-link" for="thumbnail-upload">Choose or drop a thumbnail</label>
+          <small id="thumbnail-help">JPG, PNG, or WebP</small>
+          <small id="thumbnail-filename" aria-live="polite" hidden></small>
+        </div>
+      </div>
       <div class="d-flex gap-2">
         <button class="btn admin-primary">Save post</button>
         <a class="btn btn-outline-light" href="post.php">Cancel</a>
@@ -64,4 +76,5 @@ require __DIR__ . '/header.php';
     <?php tokenField(); ?>
   </form>
 <?php endif; ?>
+<script src="../assets/js/image_upload.js"></script>
 <?php require __DIR__ . '/footer.php'; ?>

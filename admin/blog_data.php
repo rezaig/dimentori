@@ -12,6 +12,7 @@ foreach (require __DIR__ . '/../data/blog_posts.php' as $slug => $source) {
     'title' => $source['title'],
     'category' => $source['topic'],
     'summary' => $source['summary'],
+    'image' => $source['image'],
     'content' => '<!--admin-rich-text-->' . implode('', $paragraphs),
     'status' => 'Published',
   ];
