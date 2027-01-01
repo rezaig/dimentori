@@ -21,16 +21,17 @@ require __DIR__ . '/header.php';
             <?php
             $sectionCount = count($course['sections']);
             $lectureCount = array_sum(array_map(static fn($section) => count($section['lectures']), $course['sections']));
+            $editUrl = 'course_edit.php?id=' . rawurlencode($id);
             ?>
             <tr>
               <th scope="row"><div class="d-flex align-items-center gap-2">
                 <img class="admin-thumb" src="<?= e(thumbnailSource($course)) ?>" alt="">
-                <span><?= e($course['title']) ?></span>
+                <a href="<?= e($editUrl) ?>"><?= e($course['title']) ?></a>
               </div></th>
               <td><?= e($course['category']) ?></td><td><?= e(implode(', ', $course['topics'])) ?></td><td><?= e($course['level']) ?></td>
               <td class="text-nowrap"><?= $course['pricing'] === 'Free' ? 'Free' : ($course['price'] === '' ? 'Not set' : 'Rp ' . number_format((int) $course['price'], 0, ',', '.')) ?></td>
               <td><?= $sectionCount ?> <?= $sectionCount === 1 ? 'section' : 'sections' ?><br><?= $lectureCount ?> <?= $lectureCount === 1 ? 'lecture' : 'lectures' ?></td>
-              <td><a class="btn btn-sm btn-outline-light" href="course_edit.php?id=<?= e($id) ?>" aria-label="Edit <?= e($course['title']) ?>">Edit</a></td>
+              <td><a class="btn btn-sm btn-outline-light" href="<?= e($editUrl) ?>" aria-label="Edit <?= e($course['title']) ?>">Edit</a></td>
             </tr>
           <?php endforeach; ?>
         </tbody>
