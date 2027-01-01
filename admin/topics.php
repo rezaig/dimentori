@@ -43,7 +43,7 @@ $isEditing = in_array($editTopic, $topics, true);
 require __DIR__ . '/header.php';
 ?>
 <h1>Topics</h1>
-<p class="admin-muted mb-4">Choose from these topics when adding or editing a course.</p>
+<p class="mb-4">Choose from these topics when adding or editing a course.</p>
 <?php adminNotice(); ?>
 <?php if (isset($error)): ?><p class="alert alert-danger" role="alert"><?= e($error) ?></p><?php endif; ?>
 <div class="admin-panel mb-3">

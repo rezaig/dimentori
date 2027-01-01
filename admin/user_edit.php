@@ -63,7 +63,7 @@ require __DIR__ . '/header.php';
     </label>
     <label class="col-md-6">Password
       <input class="form-control" type="password" name="password" autocomplete="new-password" <?= $id === '' ? 'required' : 'aria-describedby="password-help"' ?>>
-      <?php if ($id !== ''): ?><small id="password-help" class="admin-muted">Leave blank to keep the current password.</small><?php endif; ?>
+      <?php if ($id !== ''): ?><small id="password-help">Leave blank to keep the current password.</small><?php endif; ?>
     </label>
     <div class="col-12 d-flex gap-2">
       <button class="btn admin-primary"><?= $id === '' ? 'Add user' : 'Save changes' ?></button>

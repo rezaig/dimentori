@@ -47,7 +47,7 @@ require __DIR__ . '/header.php';
 <?php else: ?>
   <a href="<?= e($courseUrl) ?>">← Back to Course</a>
   <h1 class="mt-3">Manage curriculum</h1>
-  <p class="admin-muted mb-4"><?= e($course['title']) ?></p>
+  <p class="mb-4"><?= e($course['title']) ?></p>
   <?php adminNotice(); ?>
   <?php if (isset($error)): ?><p class="alert alert-danger" role="alert"><?= e($error) ?></p><?php endif; ?>
   <section class="admin-panel">
@@ -55,7 +55,7 @@ require __DIR__ . '/header.php';
       <h2 class="h5 mb-0">Sections</h2>
       <button class="btn btn-outline-light btn-sm" id="add-section" type="button">Add section</button>
     </div>
-    <?php if (!$course['sections']): ?><p class="admin-muted mt-3 mb-0">No sections yet.</p><?php endif; ?>
+    <?php if (!$course['sections']): ?><p class="mt-3 mb-0">No sections yet.</p><?php endif; ?>
     <div class="d-grid gap-3 mt-3">
       <?php foreach ($course['sections'] as $index => $section): ?>
         <details class="admin-section rounded border border-secondary p-3" id="section-<?= $index ?>">
@@ -65,7 +65,7 @@ require __DIR__ . '/header.php';
             <input type="hidden" name="section_index" value="<?= $index ?>">
             <label class="d-block">Section title<input class="form-control" name="title" value="<?= e($section['title']) ?>" required></label>
             <?php $count = count($section['lectures']); ?>
-            <p class="admin-muted mt-3 mb-0"><?= $count ?> <?= $count === 1 ? 'lecture' : 'lectures' ?></p>
+            <p class="mt-3 mb-0"><?= $count ?> <?= $count === 1 ? 'lecture' : 'lectures' ?></p>
             <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
               <a class="btn btn-outline-light btn-sm" href="lectures.php?id=<?= e(rawurlencode($id)) ?>&amp;section=<?= $index ?>">Manage lectures</a>
               <button class="btn admin-primary btn-sm" name="section_action" value="save">Save section</button>

@@ -21,7 +21,7 @@ require __DIR__ . '/header.php';
 ?>
 <div class="admin-panel login-panel mx-auto">
   <h1 class="h3">Admin login</h1>
-  <p class="admin-muted">Demo account <strong>admin@dimentori.test</strong> / <strong>demo-admin</strong></p>
+  <p>Demo account <strong>admin@dimentori.test</strong> / <strong>demo-admin</strong></p>
   <?php if (isset($error)): ?><p class="alert alert-danger" role="alert"><?= e($error) ?></p><?php endif; ?>
   <form method="post" class="d-grid gap-3">
     <?php tokenField(); ?>

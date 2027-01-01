@@ -5,7 +5,7 @@
   --bs-btn-color: #f3acd8;
   text-underline-offset: .3em;
 }
-.admin-header a { text-decoration: none; color: #e5d7e6; }
+.admin-header a { text-decoration: none; color: inherit; }
 .admin-header a[aria-current] { color: #fcea3f; }
 .admin-logout {
   padding: 0;
@@ -15,7 +15,6 @@
   text-underline-offset: .3em;
 }
 .admin-panel { background: #2b1d30; border: 1px solid #49364d; border-radius: 1rem; padding: clamp(1rem, 3vw, 1.75rem); }
-.admin-muted { color: #d7c6d9; }
 .login-panel { max-width: 28rem; }
 .admin .admin-primary {
   --bs-btn-bg: #fcea3f;

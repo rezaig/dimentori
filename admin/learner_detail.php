@@ -19,15 +19,15 @@ require __DIR__ . '/header.php';
     <?php require __DIR__ . '/learner_avatar.php'; ?>
     <div class="text-break">
       <h1 class="h3 mb-1"><?= e($learner['full_name']) ?></h1>
-      <p class="admin-muted"><?= e($learner['email']) ?></p>
+      <p><?= e($learner['email']) ?></p>
       <h2 class="h6 mb-1">Bio</h2>
-      <p class="mb-0 admin-muted"><?= $learner['biography'] === '' ? 'No bio provided.' : nl2br(e($learner['biography'])) ?></p>
+      <p class="mb-0"><?= $learner['biography'] === '' ? 'No bio provided.' : nl2br(e($learner['biography'])) ?></p>
     </div>
   </section>
   <section class="admin-panel">
     <h2 class="h5 mb-3" id="transaction-history">Transaction history</h2>
     <?php if (!$learner['purchases']): ?>
-      <p class="admin-muted mb-0">No transactions yet.</p>
+      <p class="mb-0">No transactions yet.</p>
     <?php else: ?>
       <table class="table table-dark align-middle learner-history mb-0" aria-labelledby="transaction-history">
         <thead>
@@ -43,11 +43,11 @@ require __DIR__ . '/header.php';
             <tr>
               <th scope="row">
                 <?= e($purchase['plan_title']) ?>
-                <span class="d-block small admin-muted fw-normal"><?= $purchase['type'] === 'Individual purchase' ? 'Course purchase' : e($purchase['type']) ?></span>
+                <span class="d-block small fw-normal"><?= $purchase['type'] === 'Individual purchase' ? 'Course purchase' : e($purchase['type']) ?></span>
               </th>
               <td>
                 <?= e($purchase['purchased_on']) ?>
-                <span class="d-block small admin-muted"><?= e($id) ?></span>
+                <span class="d-block small"><?= e($id) ?></span>
               </td>
               <td><?= e($purchase['payment_method']) ?></td>
               <td class="text-end text-nowrap fw-semibold"><?= e($purchase['total_price']) ?></td>

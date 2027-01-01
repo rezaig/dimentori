@@ -10,7 +10,7 @@ $purchases = $daily ? [7, 12, 9, 15, 11, 19, 16] : [35, 48, 45, 62, 78, 89];
 require __DIR__ . '/header.php';
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-  <div><h1>Dashboard</h1><p class="admin-muted mb-0">Registrations and purchases · 2026 demo data</p></div>
+  <div><h1>Dashboard</h1><p class="mb-0">Registrations and purchases · 2026 demo data</p></div>
   <nav class="btn-group" aria-label="Dashboard period">
     <a href="?period=day" class="btn <?= $daily ? 'admin-primary' : 'btn-outline-light' ?>" <?= $daily ? 'aria-current="page"' : '' ?>>Daily</a>
     <a href="?period=month" class="btn <?= !$daily ? 'admin-primary' : 'btn-outline-light' ?>" <?= !$daily ? 'aria-current="page"' : '' ?>>Monthly</a>
@@ -19,9 +19,9 @@ require __DIR__ . '/header.php';
 <div class="row g-3 mb-4">
   <?php foreach (['User registrations' => $users, 'Course purchases' => $purchases] as $label => $values): ?>
     <div class="col-sm-6"><section class="admin-panel h-100">
-      <h2 class="h6 admin-muted"><?= e($label) ?></h2>
+      <h2 class="h6"><?= e($label) ?></h2>
       <p class="display-5 mb-1"><?= array_sum($values) ?></p>
-      <p class="mb-0 admin-muted"><?= $daily ? 'December 1–7' : 'July–December' ?> 2026</p>
+      <p class="mb-0"><?= $daily ? 'December 1–7' : 'July–December' ?> 2026</p>
     </section></div>
   <?php endforeach; ?>
 </div>

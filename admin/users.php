@@ -9,7 +9,7 @@ require __DIR__ . '/header.php';
   <h1 class="mb-0">Users</h1>
   <a class="btn admin-primary" href="user_edit.php">Add user</a>
 </div>
-<p class="admin-muted">Manage demo users and assign their roles for this admin session.</p>
+<p>Manage demo users and assign their roles for this admin session.</p>
 <?php adminNotice(); ?>
 <div class="admin-panel">
   <h2 class="h5">User list</h2>

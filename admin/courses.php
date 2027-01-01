@@ -5,7 +5,7 @@ $title = 'Courses';
 require __DIR__ . '/header.php';
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-  <div><h1>Courses</h1><p class="admin-muted mb-0">Manage the course catalog, pricing, and content in this demo session.</p></div>
+  <div><h1>Courses</h1><p class="mb-0">Manage the course catalog, pricing, and content in this demo session.</p></div>
   <a class="btn admin-primary" href="course_edit.php">Add course</a>
 </div>
 <?php adminNotice(); ?>

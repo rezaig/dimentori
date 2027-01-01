@@ -84,7 +84,7 @@ require __DIR__ . '/header.php';
           <img class="admin-thumb<?= $photo === '' ? ' d-none' : '' ?>" id="image-preview"
             <?php if ($photo !== ''): ?>src="<?= e($photo) ?>"<?php endif; ?> alt="Profile photo preview">
           <label class="stretched-link" for="thumbnail-upload">Choose or drop a profile photo</label>
-          <small class="admin-muted" id="thumbnail-help">JPG, PNG, or WebP · Up to 2 MB</small>
+          <small  id="thumbnail-help">JPG, PNG, or WebP · Up to 2 MB</small>
           <small id="thumbnail-filename" aria-live="polite" hidden></small>
         </div>
       </div>

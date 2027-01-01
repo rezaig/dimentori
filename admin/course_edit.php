@@ -103,7 +103,7 @@ require __DIR__ . '/header.php';
           <input class="visually-hidden" type="file" name="thumbnail" id="thumbnail-upload" accept="image/jpeg,image/png,image/webp" aria-describedby="thumbnail-help">
           <img class="admin-thumb" id="image-preview" src="<?= e(thumbnailSource($course)) ?>" alt="Thumbnail preview">
           <label class="stretched-link" for="thumbnail-upload">Choose or drop a thumbnail</label>
-          <small class="admin-muted" id="thumbnail-help">JPG, PNG, or WebP · Up to 2 MB</small>
+          <small  id="thumbnail-help">JPG, PNG, or WebP · Up to 2 MB</small>
           <small id="thumbnail-filename" aria-live="polite" hidden></small>
         </div>
       </div>

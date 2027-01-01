@@ -25,7 +25,7 @@ require __DIR__ . '/header.php';
               <?php require __DIR__ . '/learner_avatar.php'; ?>
               <div class="text-break">
                 <?= e($learner['full_name']) ?>
-                <span class="d-block small fw-normal admin-muted"><?= e($learner['email']) ?></span>
+                <span class="d-block small fw-normal"><?= e($learner['email']) ?></span>
               </div>
             </div>
           </th>

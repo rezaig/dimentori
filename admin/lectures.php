@@ -38,7 +38,7 @@ if ($section === null):
 <?php else: ?>
   <a href="<?= e($curriculumUrl) ?>">← Back to Curriculum</a>
   <h1 class="mt-3">Manage lectures</h1>
-  <p class="admin-muted mb-4"><?= e($catalog[$id]['title']) ?> · <?= e($section['title']) ?></p>
+  <p class="mb-4"><?= e($catalog[$id]['title']) ?> · <?= e($section['title']) ?></p>
   <?php adminNotice(); ?>
   <?php if (isset($error)): ?><p class="alert alert-danger" role="alert"><?= e($error) ?></p><?php endif; ?>
   <form method="post" id="lecture-form">
@@ -51,7 +51,7 @@ if ($section === null):
         <h2 class="h5 mb-0">Lectures</h2>
         <button class="btn btn-outline-light btn-sm" type="button" id="add-lecture">Add lecture</button>
       </div>
-      <p class="admin-muted mt-3 mb-0" id="empty-lectures">No lectures yet.</p>
+      <p class="mt-3 mb-0" id="empty-lectures">No lectures yet.</p>
       <div id="lectures" class="d-grid gap-3 mt-3"></div>
     </section>
   </form>
