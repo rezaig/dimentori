@@ -42,6 +42,7 @@
               </div>
             </div>
           <?php endforeach; ?>
+          <a href="faq.php" <?= ($active ?? '') === 'faq.php' ? 'aria-current="page"' : '' ?>>FAQ</a>
           <a href="users.php" <?= ($active ?? '') === 'users.php' ? 'aria-current="page"' : '' ?>>Users</a>
         </nav>
         <button class="admin-logout d-inline-flex align-items-center gap-2" type="button" id="logout-trigger" aria-haspopup="dialog">

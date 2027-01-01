@@ -1,7 +1,7 @@
 .admin { color-scheme: dark; }
 .admin-header { background: #221426; border-bottom: 1px solid #49364d; }
 .admin a:not(.btn, .admin-header a) { color: #f3acd8; }
-.admin .remove-lecture, .admin .remove-section, .admin .remove-topic, .admin .remove-category {
+.admin .remove-lecture, .admin .remove-section, .admin .remove-topic, .admin .remove-category, .admin .remove-faq {
   --bs-btn-color: #f3acd8;
   text-underline-offset: .3em;
 }
@@ -35,6 +35,7 @@
 .admin .form-control::placeholder { color: #d7c6d9; opacity: 1; }
 .admin label > .form-control, .admin label > .form-select { margin-top: .35rem; }
 .admin summary { cursor: pointer; }
+.admin .faq-answer { white-space: pre-wrap; }
 .chart-frame { position: relative; height: clamp(16rem, 38vw, 24rem); }
 .admin-thumb { width: 4rem; aspect-ratio: 16 / 10; object-fit: cover; border-radius: .4rem; }
 .thumbnail-dropzone {

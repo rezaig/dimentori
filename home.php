@@ -214,30 +214,18 @@ $courseSections = [
   </div>
 </section>
 
+<?php $faqs = require __DIR__ . '/data/faqs.php'; ?>
 <section class="container-fluid home-section" aria-labelledby="faq-heading">
   <div class="container-inner">
     <h2 id="faq-heading" class="display-5 text-center home-section-title">Frequently Asked Questions</h2>
     <div class="faq-list d-grid gap-3 mx-auto">
-      <details class="card faq-card">
-        <summary>Where should I start if I’m new to coding?</summary>
-        <p>Pick a course marked Beginner. JavaScript Fundamentals covers variables and control flow, while Getting Started with Go walks you through writing your first Go program.</p>
-      </details>
-      <details class="card faq-card">
-        <summary>How do I know what a course covers?</summary>
-        <p>Each course card shows its lesson count, difficulty, and a description of the topics covered.</p>
-      </details>
-      <details class="card faq-card">
-        <summary>Which programming languages can I learn?</summary>
-        <p>The current catalog includes JavaScript and Go. Select Explore courses to see the available topics.</p>
-      </details>
-      <details class="card faq-card">
-        <summary>What do I need to follow the lessons?</summary>
-        <p>A browser and a code editor are enough to start with JavaScript. For Go exercises, you’ll also need to install Go on your computer.</p>
-      </details>
-      <details class="card faq-card">
-        <summary>When should I try an Intermediate course?</summary>
-        <p>Try one once you’re comfortable with basic syntax and can write a small program on your own. Pick a topic you’d like to practice, such as JavaScript arrays or Go error handling.</p>
-      </details>
+      <?php foreach ($faqs as $faq): ?>
+        <?php if (!$faq['visible']) continue; ?>
+        <details class="card faq-card">
+          <summary><?= htmlspecialchars($faq['question'], ENT_QUOTES, 'UTF-8') ?></summary>
+          <p class="text-break"><?= htmlspecialchars($faq['answer'], ENT_QUOTES, 'UTF-8') ?></p>
+        </details>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
