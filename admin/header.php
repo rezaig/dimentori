@@ -30,10 +30,10 @@
             <a href="<?= $url ?>" <?= ($active ?? '') === $url ? 'aria-current="page"' : '' ?>><?= $label ?></a>
           <?php endforeach; ?>
         </nav>
-        <form method="post" action="login.php">
-          <?php tokenField(); ?>
-          <button class="btn btn-outline-light btn-sm" name="logout" value="1">Log out</button>
-        </form>
+        <button class="admin-logout d-inline-flex align-items-center gap-2" type="button" id="logout-trigger" aria-haspopup="dialog">
+          <span class="text-decoration-underline">Logout</span>
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+        </button>
       <?php endif; ?>
     </div>
   </header>

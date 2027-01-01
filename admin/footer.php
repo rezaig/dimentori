@@ -1,4 +1,20 @@
   </main>
+  <?php if (!empty($_SESSION['admin'])): ?>
+    <dialog class="admin-panel logout-dialog" id="logout-dialog" aria-labelledby="logout-title" aria-describedby="logout-message">
+      <h2 class="h5" id="logout-title">Confirm logout</h2>
+      <p id="logout-message">Are you sure you want to log out?</p>
+      <form method="post" action="login.php" class="d-flex flex-wrap gap-2">
+        <?php tokenField(); ?>
+        <button class="btn btn-outline-light" type="submit" formmethod="dialog" autofocus>Cancel</button>
+        <button class="btn admin-primary" type="submit" name="logout" value="1">Logout</button>
+      </form>
+    </dialog>
+    <script>
+      document.getElementById('logout-trigger').addEventListener('click', () => {
+        document.getElementById('logout-dialog').showModal();
+      });
+    </script>
+  <?php endif; ?>
   <dialog class="admin-panel delete-dialog" id="delete-dialog" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-message">
     <h2 class="h5" id="delete-dialog-title">Confirm deletion</h2>
     <p id="delete-dialog-message"></p>
