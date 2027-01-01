@@ -3,6 +3,8 @@
 return [
   'build-your-first-javascript-project' => [
     'title' => 'Build your first JavaScript project',
+    'date' => '2026-12-21',
+    'author' => 'Dimentori Editorial',
     'topic' => 'JavaScript',
     'image' => 'assets/img/blog-javascript.webp',
     'summary' => 'Turn a blank page into a working habit tracker, one small feature at a time.',
@@ -14,6 +16,8 @@ return [
   ],
   'debug-with-a-smaller-example' => [
     'title' => 'Debug with a smaller example',
+    'date' => '2026-12-14',
+    'author' => 'Dimentori Editorial',
     'topic' => 'Developer workflow',
     'image' => 'assets/img/thumb-3.webp',
     'summary' => 'Shrink a bug down to the few lines that reproduce it, then test one assumption at a time.',
@@ -25,6 +29,8 @@ return [
   ],
   'make-css-layouts-that-adapt' => [
     'title' => 'Make CSS layouts that adapt',
+    'date' => '2026-12-07',
+    'author' => 'Dimentori Editorial',
     'topic' => 'CSS',
     'image' => 'assets/img/thumb-2.webp',
     'summary' => 'Build card grids that make room for real content, from narrow phones to wide monitors.',
@@ -36,6 +42,8 @@ return [
   ],
   'practice-coding-in-short-sessions' => [
     'title' => 'Practice coding in short sessions',
+    'date' => '2026-11-30',
+    'author' => 'Dimentori Editorial',
     'topic' => 'Learning habits',
     'image' => 'assets/img/thumb-4.webp',
     'summary' => 'Use a short routine to recall what you learned and turn it into something you can run.',

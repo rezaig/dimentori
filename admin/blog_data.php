@@ -10,6 +10,8 @@ foreach (require __DIR__ . '/../data/blog_posts.php' as $slug => $source) {
   }
   $posts[$slug] = [
     'title' => $source['title'],
+    'date' => $source['date'],
+    'author' => $source['author'],
     'category' => $source['topic'],
     'summary' => $source['summary'],
     'image' => $source['image'],

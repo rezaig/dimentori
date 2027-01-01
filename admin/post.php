@@ -17,6 +17,10 @@ require __DIR__ . '/header.php';
       <div class="text-break">
         <h2 class="h5 mb-1"><a href="post_edit.php?id=<?= rawurlencode($id) ?>"><?= e($post['title']) ?></a></h2>
         <span class="small"><?= e($post['category']) ?> · <?= e($post['status']) ?></span>
+        <p class="small mb-0">
+          <time datetime="<?= e($post['date']) ?>"><?= e((new DateTimeImmutable($post['date']))->format('M j, Y')) ?></time>
+          · By <?= e($post['author']) ?>
+        </p>
       </div>
       <a class="btn btn-sm btn-outline-light" href="post_edit.php?id=<?= rawurlencode($id) ?>">Edit</a>
     </div>
