@@ -13,5 +13,6 @@
     <?php endif; ?>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <script src="https://kit.fontawesome.com/48869cea93.js" crossorigin="anonymous"></script>
+    <script src="assets/js/main.js" defer></script>
   </head>
   <body>

@@ -66,5 +66,4 @@ include __DIR__ . '/partials/nav.php';
     </div>
   </div>
 </main>
-<script src="assets/js/main.js"></script>
 <?php include __DIR__ . '/partials/footer.php'; ?>

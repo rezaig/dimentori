@@ -258,6 +258,5 @@ $courseSections = [
   </div>
 </div>
 
-<script src="assets/js/main.js"></script>
 
 <?php include "partials/footer.php" ?>

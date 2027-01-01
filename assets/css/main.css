@@ -50,6 +50,14 @@ body::before {
         radial-gradient(circle at 24% 76%, rgb(236 220 255 / 14%) .5px, transparent 1.1px) 0 0 / 347px 419px;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    body::before {
+        bottom: calc(-1 * var(--star-scroll-travel, 0px));
+        transform: translate3d(0, var(--star-scroll-offset, 0px), 0);
+        will-change: transform;
+    }
+}
+
 a[href] {
     text-underline-offset: .3em;
 }
