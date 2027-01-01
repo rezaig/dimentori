@@ -14,6 +14,10 @@ require __DIR__ . '/partials/nav.php';
       <div class="blog-card-body">
         <p class="small text-yellow mb-2"><?= accountEscape($featured['topic']) ?></p>
         <h1 class="display-6 mb-3"><a class="blog-card-link stretched-link" href="blog_detail.php?post=<?= rawurlencode($featuredSlug) ?>"><?= accountEscape($featured['title']) ?></a></h1>
+        <p class="blog-muted small d-flex flex-wrap column-gap-3 row-gap-1 mb-2">
+          <span>Published on <time datetime="<?= accountEscape($featured['date']) ?>"><?= accountEscape(date('M j, Y', strtotime($featured['date']))) ?></time></span>
+          <span>Author: <?= accountEscape($featured['author']) ?></span>
+        </p>
         <p class="blog-muted mb-0"><?= accountEscape($featured['summary']) ?></p>
       </div>
     </article>
@@ -28,6 +32,10 @@ require __DIR__ . '/partials/nav.php';
               <div class="blog-card-body">
                 <p class="small text-yellow mb-2"><?= accountEscape($post['topic']) ?></p>
                 <h3 class="h4"><a class="blog-card-link stretched-link" href="blog_detail.php?post=<?= rawurlencode($slug) ?>"><?= accountEscape($post['title']) ?></a></h3>
+                <p class="blog-muted small d-flex flex-wrap column-gap-3 row-gap-1 mb-2">
+                  <span>Published on <time datetime="<?= accountEscape($post['date']) ?>"><?= accountEscape(date('M j, Y', strtotime($post['date']))) ?></time></span>
+                  <span>Author: <?= accountEscape($post['author']) ?></span>
+                </p>
                 <p class="blog-muted mb-0"><?= accountEscape($post['summary']) ?></p>
               </div>
             </article>

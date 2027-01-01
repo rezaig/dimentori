@@ -19,6 +19,10 @@ require __DIR__ . '/partials/nav.php';
         <header class="blog-reading-width mb-4">
           <p class="text-yellow mb-2"><?= accountEscape($post['topic']) ?></p>
           <h1 class="display-4 mb-3"><?= accountEscape($post['title']) ?></h1>
+          <p class="blog-muted small d-flex flex-wrap column-gap-3 row-gap-1 mb-2">
+            <span>Published on <time datetime="<?= accountEscape($post['date']) ?>"><?= accountEscape(date('M j, Y', strtotime($post['date']))) ?></time></span>
+            <span>Author: <?= accountEscape($post['author']) ?></span>
+          </p>
           <p class="blog-muted fs-5 mb-0"><?= accountEscape($post['summary']) ?></p>
         </header>
         <img class="blog-cover blog-article-cover blog-reading-width mb-5" src="<?= accountEscape($post['image']) ?>" alt="">
