@@ -1,19 +1,11 @@
 <?php
-require __DIR__ . '/includes/account.php';
-require __DIR__ . '/includes/course_progress.php';
-
-$learner = requireAccount();
-$courses = require __DIR__ . '/data/courses.php';
-require __DIR__ . '/data/javascript_fundamentals.php';
+require __DIR__ . '/includes/learning.php';
 
 // Sample percentages for catalog courses without interactive lessons.
 $percentages = [
   'getting-started-with-go' => 65,
   'working-with-javascript-arrays' => 30,
-  'functions-in-go' => 100,
-  'javascript-and-the-dom' => 100,
-];
-$javascript = courseProgress($learner['courses']['javascript-fundamentals'] ?? [], $lessons);
+] + array_fill_keys(array_keys($certificates), 100);
 if ($javascript['percent'] > 0) {
   $percentages = ['javascript-fundamentals' => $javascript['percent']] + $percentages;
 }
@@ -59,8 +51,8 @@ require __DIR__ . '/partials/nav.php';
                   </div>
                   <?php if ($status === 'In progress'): ?>
                     <a class="btn btn-sm learning-continue rounded-pill px-3 mt-2 fw-semibold" href="<?= accountEscape($interactive ? $javascript['next'] : $detail) ?>">Continue learning <i class="fa-solid fa-angle-right ms-1" aria-hidden="true"></i></a>
-                  <?php elseif ($interactive): ?>
-                    <a class="learn-back small" href="certificate.php?course=javascript-fundamentals">View certificate</a>
+                  <?php elseif (isset($certificates[$id])): ?>
+                    <a class="learn-back small" href="certificates.php?course=<?= rawurlencode($id) ?>">View certificate</a>
                   <?php endif; ?>
                 </div>
               </article>

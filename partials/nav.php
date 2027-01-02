@@ -22,6 +22,7 @@
             <li><span class="dropdown-header"><?= accountEscape($navLearner['name']) ?></span></li>
             <li><a class="dropdown-item" href="my_learning.php"<?= ($pageTitle ?? '') === 'My learning' ? ' aria-current="page"' : '' ?>>My learning</a></li>
             <li><a class="dropdown-item" href="my_courses.php"<?= ($pageTitle ?? '') === 'My courses' ? ' aria-current="page"' : '' ?>>My courses</a></li>
+            <li><a class="dropdown-item" href="certificates.php"<?= ($pageTitle ?? '') === 'Certificates' ? ' aria-current="page"' : '' ?>>Certificates</a></li>
             <li><a class="dropdown-item" href="profile.php"<?= ($pageTitle ?? '') === 'Edit profile' ? ' aria-current="page"' : '' ?>>Edit profile</a></li>
             <li><a class="dropdown-item" href="account.php"<?= ($pageTitle ?? '') === 'Account settings' ? ' aria-current="page"' : '' ?>>Account settings</a></li>
             <li><a class="dropdown-item" href="my_plan.php"<?= ($pageTitle ?? '') === 'My plan' ? ' aria-current="page"' : '' ?>>My plan</a></li>

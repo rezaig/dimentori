@@ -1204,6 +1204,102 @@ a[href] {
     outline-offset: 2px;
 }
 
+.certificates-table {
+    min-width: 0;
+}
+
+@media (max-width: 575.98px) {
+    .certificates-table {
+        font-size: clamp(.75rem, 3.75vw, .875rem);
+    }
+
+    .certificates-table > :not(caption) > * > * {
+        padding-inline: .25rem;
+    }
+}
+
+.certificate-view {
+    max-width: 52.625rem;
+    container-type: inline-size;
+}
+
+/* Scale the preview with the landscape PDF. */
+.certificate-preview {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    aspect-ratio: 842 / 595;
+    padding: 8%;
+    background: #fcf7ed;
+    color: #2e1a30;
+    outline: 2px solid #85295e;
+    outline-offset: -3.5cqw;
+    font-size: max(.7rem, 1.9cqw);
+    line-height: 1.25;
+    position: relative;
+}
+
+.certificate-preview::before {
+    content: "";
+    position: absolute;
+    inset: 4.6cqw;
+    border: 1px solid #c7913b;
+    pointer-events: none;
+}
+
+.certificate-brand {
+    gap: .4em;
+    color: #85295e;
+    font-size: max(.8rem, 2.4cqw);
+    font-weight: 500;
+}
+
+.certificate-brand img {
+    width: 2.2em;
+}
+
+@font-face {
+    font-family: "Cormorant Garamond";
+    src: url("../fonts/cormorant-garamond/certificate-title-semibold.ttf") format("truetype");
+    font-weight: 600;
+    font-display: swap;
+}
+
+.certificate-preview h1 {
+    margin: 4.5cqw 0 3.5cqw;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 5.7cqw;
+}
+
+.certificate-name {
+    margin: 1cqw 0 2cqw;
+    font-size: 5cqw;
+    overflow-wrap: anywhere;
+}
+
+.certificate-course {
+    margin: 1cqw 0;
+    font-size: max(.75rem, 3.1cqw);
+}
+
+.certificate-meta {
+    margin-top: 2cqw;
+    font-size: max(.625rem, 1.7cqw);
+    line-height: 1.5;
+}
+
+.certificate-signature {
+    width: max(5.5rem, 22cqw);
+}
+
+.certificate-signature svg {
+    display: block;
+    width: 100%;
+    color: #203862;
+    border-bottom: 1px solid #c7913b;
+    margin-bottom: .25em;
+}
+
 @media print {
     body:has(.purchase-document) {
         background: #fff;
