@@ -40,8 +40,6 @@ body::before {
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(circle at 17% 36%, #fffaff .65px, rgb(214 190 255 / 46%) 1.3px, rgb(192 151 255 / 13%) 3px, transparent 7px) 0 0 / 1998px 1894px,
-        radial-gradient(circle at 81% 68%, rgb(239 249 255 / 89%) .8px, rgb(173 209 255 / 32%) 1.6px, transparent 5px) 0 0 / 1472px 2302px,
         radial-gradient(circle at 13% 27%, rgb(238 226 255 / 24%) .7px, transparent 1.3px) 0 0 / 211px 307px,
         radial-gradient(circle at 72% 84%, rgb(236 220 255 / 15%) .5px, transparent 1.1px) 0 0 / 211px 307px,
         radial-gradient(circle at 35% 62%, rgb(210 219 255 / 18%) .8px, transparent 1.4px) 0 0 / 293px 223px,
