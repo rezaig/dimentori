@@ -66,7 +66,7 @@ include 'partials/header.php';
 include 'partials/nav.php';
 ?>
 
-<main class="container-fluid overflow-visible">
+<main class="container-fluid overflow-visible course-detail-main">
   <div class="container-inner">
     <?php if ($course === null): ?>
       <h1 class="display-5 mt-3">Course not found</h1>

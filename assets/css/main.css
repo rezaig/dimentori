@@ -941,6 +941,10 @@ a[href] {
     overflow: hidden;
 }
 
+.course-detail-main {
+    display: flow-root;
+}
+
 .course-detail-grid {
     display: grid;
     gap: clamp(1.5rem, 4vw, 3rem);
