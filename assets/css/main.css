@@ -125,9 +125,6 @@ a[href] {
     color: #F8F6F7 !important;
     border-bottom: 2px solid transparent !important;
 }
-.container-inner-header a:hover:not(.btn-link-brown, .logo, .site-notifications) {
-    border-bottom: 2px solid var(--color-primary) !important;
-}
 .container-inner-header .nav-link {
     padding-inline: 0;
 }
