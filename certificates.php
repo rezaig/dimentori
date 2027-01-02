@@ -8,6 +8,7 @@ if ($courseId !== null && $certificate === null) {
 }
 
 $pageTitle = 'Certificates';
+$preloadCertificateTitleFont = $certificate !== null;
 require __DIR__ . '/partials/header.php';
 require __DIR__ . '/partials/nav.php';
 ?>

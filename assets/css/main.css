@@ -1313,7 +1313,7 @@ a[href] {
     font-family: "Cormorant Garamond";
     src: url("../fonts/cormorant-garamond/certificate-title-semibold.ttf") format("truetype");
     font-weight: 600;
-    font-display: swap;
+    font-display: block;
 }
 
 .certificate-preview h1 {
