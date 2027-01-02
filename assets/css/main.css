@@ -125,7 +125,7 @@ a[href] {
     color: #F8F6F7 !important;
     border-bottom: 2px solid transparent !important;
 }
-.container-inner-header a:hover:not(.btn-link-brown, .logo) {
+.container-inner-header a:hover:not(.btn-link-brown, .logo, .site-notifications) {
     border-bottom: 2px solid var(--color-primary) !important;
 }
 .container-inner-header .nav-link {
@@ -1157,6 +1157,21 @@ a[href] {
     overflow: visible;
 }
 
+.site-notifications {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background-color: rgb(252 234 63 / 14%);
+    -webkit-tap-highlight-color: transparent;
+    font-size: 1.375rem;
+}
+
+.site-notifications:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
 .site-profile .dropdown-toggle {
     color: #F8F6F7;
 }
@@ -1176,6 +1191,45 @@ a[href] {
 
 .my-courses-secondary {
     color: #ded0e1;
+}
+
+.notifications {
+    --content-max-width: 56rem;
+}
+
+.notifications .nav-underline {
+    --bs-nav-link-color: #ded0e1;
+    --bs-nav-link-hover-color: var(--color-secondary);
+    --bs-nav-underline-link-active-color: var(--color-secondary);
+    border-bottom: 1px solid #72516f;
+}
+
+.notifications li + li {
+    border-top: 1px solid #72516f;
+}
+
+.notification-item:hover,
+.notification-item:focus-visible {
+    background: rgb(255 255 255 / 6%);
+}
+
+.notification-item:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: -3px;
+}
+
+.notification-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: rgb(231 84 170 / 16%);
+    color: #ff9bd3;
+    font-size: 1.125rem;
+}
+
+.notification-date {
+    color: #c7afca;
 }
 
 .purchase-history-table {
